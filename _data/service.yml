@@ -5,18 +5,20 @@ program_committee:
   - { venue: "NeurIPS", years: "2024–2026" }
   - { venue: "MICCAI", years: "2023–2026" }
   - { venue: "IJCAI", years: "2024–2026" }
-  - { venue: "WACV", years: "2025–2026" }
+  - { venue: "WACV", years: "2025–2027" }
   - { venue: "ICCV", years: "2025" }
   - { venue: "ICML", years: "2025" }
   - { venue: "ECCV", years: "2026" }
-  - { venue: "ICLR", years: "2026" }
+  - { venue: "ICLR", years: "2026–2027" }
   - { venue: "AISTATS", years: "2025–2026" }
   - { venue: "ECAI", years: "2025" }
-  - { venue: "AAAI", years: "2026" }
+  - { venue: "BMVC", years: "2026" }
+  - { venue: "AAAI", years: "2026–2027" }
+  - { venue: "IEEE BigData", years: "2026" }
 journals:
   - { venue: "Medical Physics", years: "2024–2025" }
   - { venue: "IEEE Trans. on Medical Imaging (TMI)", years: "2023–2025" }
-  - { venue: "Trans. on Machine Learning Research (TMLR)", years: "2024–2025" }
+  - { venue: "Trans. on Machine Learning Research (TMLR)", years: "2024–2026" }
   - { venue: "Computers in Biology and Medicine", years: "2025" }
   - { venue: "Journal of Medical Imaging", years: "2024" }
   - { venue: "Smart Health", years: "2023" }
