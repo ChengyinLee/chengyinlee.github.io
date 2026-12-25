@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" role="img">
+<defs><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#5a534a"/></marker>
+<g id="st"><rect width="270" height="190" rx="6" fill="#dfe5e6"/><path d="M0 40 95 78V110L0 150Z" fill="#c9bda8"/><path d="M270 90 160 100 176 100 270 130Z" fill="#a9b79a"/></g></defs>
+<rect width="800" height="450" fill="#fff"/>
+<g font-size="19" font-weight="600" fill="#15110c"><text x="30" y="42">Street photo and question</text><text x="500" y="42">Grounded answer</text></g>
+<g transform="translate(30 58)"><use href="#st"/><path d="M0 190V150L112 100H140L150 190Z" fill="#b9b3a8"/><path d="M150 190 140 100H172L270 160V190Z" fill="#8e8a84"/><rect x="66" y="66" width="7" height="92" fill="#4c463e"/></g>
+<g transform="translate(500 58)"><use href="#st"/><path d="M150 190 140 100H172L270 160V190Z" fill="#8e8a84"/><path d="M0 190V150L112 100H140L150 190Z" fill="#2f7d5b" fill-opacity=".7" stroke="#2f7d5b" stroke-width="2.5"/><rect x="63" y="63" width="13" height="98" fill="#9e1b2c" fill-opacity=".75" stroke="#9e1b2c" stroke-width="2.5"/></g>
+<g font-size="16" font-weight="600" fill="#fff"><rect x="590" y="206" width="54" height="26" rx="4" fill="#2f7d5b"/><text x="617" y="224" text-anchor="middle">path</text><rect x="584" y="92" width="104" height="26" rx="4" fill="#9e1b2c"/><text x="636" y="110" text-anchor="middle">pole, near</text></g>
+<rect x="30" y="276" width="270" height="64" rx="8" fill="#f1eee6"/><text x="46" y="315" font-size="18" fill="#15110c">Can I walk straight ahead?</text>
+<rect x="500" y="276" width="270" height="96" rx="8" fill="#f7e6e8"/><g font-size="18" fill="#15110c"><text x="516" y="306">The path is open, but a pole</text><text x="516" y="330">stands close on your left.</text><text x="516" y="354">Keep to the right.</text></g>
+<g stroke="#5a534a" stroke-width="2.5" fill="none" marker-end="url(#b)"><path d="M308 200H336"/><path d="M462 200H490"/></g>
+<rect x="344" y="156" width="112" height="88" rx="8" fill="#9e1b2c"/><g font-size="16" font-weight="600" fill="#fff" text-anchor="middle"><text x="400" y="187">Vision–</text><text x="400" y="207">language</text><text x="400" y="227">model</text></g>
+</svg>

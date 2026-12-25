@@ -1,0 +1,119 @@
+# Featured papers on the home page, in display order.
+# `result` lines come from each paper; `role` says what part Chengyin played.
+- id: prioradapt
+  name: "PriorAdapt"
+  title: "PriorAdapt: A Design Space for Reliability-Aware Prior Conditioning in Medical Image Segmentation"
+  authors: "Chengyin Li, Qisheng He, Doris N. Rusu, Rafi Ibn Sultan, Anna Lavrova, Anthony Doemer, Eric A. Mellon, Dongxiao Zhu, Kundan S. Thind"
+  venue: "AAAI 2027, to appear"
+  role: "First and co-corresponding author"
+  result: "Feeding a network an earlier contour can backfire: the simplest design scored below an image-only network in 11 of 15 tests with a degraded contour. Two designs that check the contour showed no meaningful drop."
+  image: "/images/papers/prioradapt.webp"
+  alt: "Line chart: with a clean prior all three designs beat the image-only floor, but simple concatenation falls below it when the prior is absent, shifted or eroded."
+  caption: "From the paper, Figure 3a"
+  code: "https://github.com/ChengyinLee/PriorAdapt"
+  bibtex: |
+    @inproceedings{li2027prioradapt,
+      title     = {{PriorAdapt}: A Design Space for Reliability-Aware Prior Conditioning in Medical Image Segmentation},
+      author    = {Li, Chengyin and He, Qisheng and Rusu, Doris N. and Sultan, Rafi Ibn and Lavrova, Anna and Doemer, Anthony and Mellon, Eric A. and Zhu, Dongxiao and Thind, Kundan S.},
+      booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+      year      = {2027}
+    }
+- id: cross-fraction
+  name: "Cross-Fraction Prior Learning"
+  title: "Cross-Fraction Prior Learning for Scalable Organ-at-Risk Segmentation in Abdominal MR-Guided Radiotherapy"
+  authors: "Chengyin Li, Doris N. Rusu, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Anthony Doemer, Dongxiao Zhu, Parag J. Parikh, Kundan Thind"
+  venue: "Medical Physics 2026"
+  role: "First author"
+  result: "Reusing the previous treatment’s scan and contours raised mean Dice from 83.8% to 87.2% with a 3D UNet, in under 1.6 seconds a case and with no retraining for each patient."
+  image: "/images/papers/crossfraction.svg"
+  alt: "Diagram: today’s MR scan and the previous treatment’s scan with contours pass through two encoders, are fused, and give today’s contours."
+  caption: "Simplified diagram"
+  paper: "https://doi.org/10.1002/mp.70648"
+  bibtex: |
+    @article{li2026crossfraction,
+      title   = {Cross-Fraction Prior Learning for Scalable Organ-at-Risk Segmentation in Abdominal {MR}-Guided Radiotherapy},
+      author  = {Li, Chengyin and Rusu, Doris N. and Sultan, Rafi Ibn and Bagher-Ebadian, Hassan and Doemer, Anthony and Zhu, Dongxiao and Parikh, Parag J. and Thind, Kundan},
+      journal = {Medical Physics},
+      volume  = {53},
+      number  = {9},
+      pages   = {e70648},
+      year    = {2026},
+      doi     = {10.1002/mp.70648}
+    }
+- id: mulmodseg
+  name: "MulModSeg"
+  title: "MulModSeg: Enhancing Unpaired Multi-Modal Medical Image Segmentation with Modality-Conditioned Text Embedding and Alternating Training"
+  authors: "Chengyin Li, Hui Zhu, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Prashant Khanduri, Indrin Chetty, Kundan Thind, Dongxiao Zhu"
+  venue: "WACV 2025"
+  role: "First author"
+  result: "One model learns from unpaired CT and MR scans. Telling it the scan type in text raised mean Dice from 82.5% to 87.1% on CT and from 81.9% to 85.3% on MR (AMOS, UNet)."
+  image: "/images/papers/mulmodseg.webp"
+  alt: "Method diagram: a vision encoder and decoder for CT or MR input, guided by text prompts that name the scan type and organ."
+  caption: "From the paper, Figure 1A"
+  paper: "https://arxiv.org/abs/2411.15576"
+  code: "https://github.com/ChengyinLee/MulModSeg_2024"
+  bibtex: |
+    @inproceedings{li2025mulmodseg,
+      title     = {{MulModSeg}: Enhancing Unpaired Multi-Modal Medical Image Segmentation with Modality-Conditioned Text Embedding and Alternating Training},
+      author    = {Li, Chengyin and Zhu, Hui and Sultan, Rafi Ibn and Bagher-Ebadian, Hassan and Khanduri, Prashant and Chetty, Indrin and Thind, Kundan and Zhu, Dongxiao},
+      booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+      year      = {2025}
+    }
+- id: autoprosam
+  name: "AutoProSAM"
+  title: "AutoProSAM: Automated Prompting SAM for 3D Multi-Organ Segmentation"
+  authors: "Chengyin Li, Prashant Khanduri, Yao Qiang, Rafi Ibn Sultan, Indrin Chetty, Dongxiao Zhu"
+  venue: "WACV 2025"
+  role: "First author"
+  result: "Adapts the Segment Anything Model to 3D CT with no hand-drawn prompts, reaching 88.7% mean Dice on AMOS against 83.1% for a fully fine-tuned MedSAM."
+  image: "/images/papers/autoprosam.webp"
+  alt: "Method diagram: a frozen image encoder with small trainable depth adapters, an automatic prompt generator and a mask decoder."
+  caption: "From the paper, Figure 2A and 2B"
+  paper: "https://arxiv.org/abs/2308.14936"
+  code: "https://github.com/ChengyinLee/AutoProSAM_2024"
+  bibtex: |
+    @inproceedings{li2025autoprosam,
+      title     = {{AutoProSAM}: Automated Prompting {SAM} for {3D} Multi-Organ Segmentation},
+      author    = {Li, Chengyin and Khanduri, Prashant and Qiang, Yao and Sultan, Rafi Ibn and Chetty, Indrin and Zhu, Dongxiao},
+      booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+      year      = {2025}
+    }
+- id: focalunetr
+  name: "FocalUNETR"
+  title: "FocalUNETR: A Focal Transformer for Boundary-aware Prostate Segmentation using CT Images"
+  authors: "Chengyin Li, Yao Qiang, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Prashant Khanduri, Indrin J. Chetty, Dongxiao Zhu"
+  venue: "MICCAI 2023"
+  role: "First author"
+  result: "Learning the prostate’s blurry edge as a second task raised Dice on an institutional CT dataset to 89.2%, against 86.3% for the best earlier method tested."
+  image: "/images/papers/focalunetr.webp"
+  alt: "Method diagram: a focal transformer encoder and convolutional decoder with two outputs, the prostate mask and its boundary."
+  caption: "Method overview from the paper"
+  paper: "https://link.springer.com/chapter/10.1007/978-3-031-43898-1_57"
+  code: "https://github.com/ChengyinLee/FocalUNETR"
+  bibtex: |
+    @inproceedings{li2023focalunetr,
+      title     = {{FocalUNETR}: A Focal Transformer for Boundary-Aware Prostate Segmentation Using {CT} Images},
+      author    = {Li, Chengyin and Qiang, Yao and Sultan, Rafi Ibn and Bagher-Ebadian, Hassan and Khanduri, Prashant and Chetty, Indrin J. and Zhu, Dongxiao},
+      booktitle = {Medical Image Computing and Computer Assisted Intervention (MICCAI)},
+      year      = {2023},
+      doi       = {10.1007/978-3-031-43898-1_57}
+    }
+- id: walkgpt
+  name: "WalkGPT"
+  title: "WalkGPT: Grounded Vision–Language Conversation with Depth-Aware Segmentation for Pedestrian Navigation"
+  authors: "Rafi Ibn Sultan, Hui Zhu, Xiangyu Zhou, Chengyin Li, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu"
+  venue: "CVPR 2026"
+  role: "Co-author"
+  result: "Answers a pedestrian’s question about a street photo, marking safe and harmful features and how far away they are. It comes with PAVE, a benchmark of 41,000 images."
+  image: "/images/papers/walkgpt.svg"
+  alt: "Diagram: a street photo and a question go into a vision–language model, which answers and marks the path and a nearby pole."
+  caption: "Simplified diagram"
+  paper: "https://arxiv.org/abs/2603.10703"
+  code: "https://github.com/rafiibnsultan/WalkGPT"
+  bibtex: |
+    @inproceedings{sultan2026walkgpt,
+      title     = {{WalkGPT}: Grounded Vision--Language Conversation with Depth-Aware Segmentation for Pedestrian Navigation},
+      author    = {Sultan, Rafi Ibn and Zhu, Hui and Zhou, Xiangyu and Li, Chengyin and Khanduri, Prashant and Brocanelli, Marco and Zhu, Dongxiao},
+      booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+      year      = {2026}
+    }

@@ -133,13 +133,11 @@ section,footer{scroll-margin-top:64px}
 .service .sep{color:var(--rule);padding:0 7px}
 
 /* News */
-.news{max-height:340px;overflow-y:auto;padding-right:8px;-webkit-mask-image:linear-gradient(to bottom,#000 93%,transparent);mask-image:linear-gradient(to bottom,#000 93%,transparent)}
+.news{margin:0}
 .news__item{display:grid;grid-template-columns:56px 1fr;gap:13px;padding:7px 0;border-bottom:1px solid var(--rule)}
 .news__date{font-family:var(--sans);font-size:.76rem;font-weight:700;letter-spacing:.02em;color:var(--accent);padding-top:2px}
 .news__text{font-family:var(--serif);font-size:.97rem;line-height:1.45;color:var(--text)}
 .news__text strong{font-weight:600}
-.news::-webkit-scrollbar{width:6px}
-.news::-webkit-scrollbar-thumb{background:var(--rule);border-radius:6px}
 
 /* Education / Experience */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:44px}
@@ -164,7 +162,7 @@ section,footer{scroll-margin-top:64px}
 
 /* Responsive */
 @media (max-width:860px){ .two-col{grid-template-columns:1fr;gap:4px} .rgrid{grid-template-columns:1fr;gap:0} .rcard{border-top:1px solid var(--rule);padding:16px 0} .rcard:first-child{border-top:0} }
-@media (max-width:768px){
+@media (max-width:860px){
   .nav__links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--surface);border-bottom:1px solid var(--rule);padding:8px;display:none}
   .nav__links.open{display:flex}
   .nav__links a{padding:11px}
@@ -187,3 +185,36 @@ section,footer{scroll-margin-top:64px}
 .disclosure__h[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .disclosure__body{padding-top:.5em}
 .disclosure__body[hidden]{display:none}
+
+/* Home page: contact line, research links, featured papers */
+.hero__blurb{max-width:58ch;color:var(--text)}
+.hero__contact{margin:14px 0 0;font-size:.97rem;color:var(--muted)}
+.rcard{display:flex;flex-direction:column}
+.rcard__papers{display:flex;flex-wrap:wrap;gap:4px 16px;margin:auto 0 0;padding-top:12px;font-family:var(--sans);font-size:.8rem;font-weight:600}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 36px;margin-top:1.4em}
+.feat{display:flex;flex-direction:column;min-width:0;scroll-margin-top:78px}
+.feat:target .feat__plate{border-color:var(--accent)}
+.feat__fig{margin:0 0 14px}
+.feat__plate{background:#fff;border:1px solid var(--rule);border-radius:4px;aspect-ratio:16/9;padding:12px;display:grid;place-items:center;overflow:hidden}
+.feat__plate img{width:100%;height:100%;min-height:0;object-fit:contain}
+.feat__fig figcaption{font-family:var(--sans);font-size:.72rem;color:var(--faint);margin-top:6px}
+.feat__meta{display:flex;flex-wrap:wrap;gap:2px 12px;margin:0 0 5px;font-family:var(--sans);font-size:.78rem}
+.feat__venue{font-weight:700;color:var(--accent)}
+.feat__role{color:var(--muted)}
+.feat__title{font-weight:600;font-size:1.16rem;line-height:1.28;margin:0 0 .4em;text-wrap:pretty}
+.feat__result{margin:0 0 .55em;font-size:1rem;line-height:1.5}
+.feat__authors{margin:0;font-size:.88rem;line-height:1.45;color:var(--muted)}
+.feat__authors .me{color:var(--accent);font-weight:600}
+.feat__links{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font-family:var(--sans);font-size:.79rem;font-weight:600;line-height:1;color:var(--accent);background:transparent;border:1px solid var(--rule);border-radius:4px;padding:9px 14px;cursor:pointer}
+.btn:hover,.btn[aria-expanded="true"]{border-color:var(--accent);background:var(--accent-soft);text-decoration:none}
+.bib{margin-top:10px}
+.bib[hidden],.news[hidden]{display:none}
+.bib pre{margin:0;padding:12px 14px;background:var(--surface-2);border-radius:4px;overflow-x:auto;font-size:.76rem;line-height:1.5;color:var(--text)}
+.textbtn{font-family:var(--sans);font-size:.79rem;font-weight:600;color:var(--accent);background:none;border:0;padding:10px 0;cursor:pointer}
+.textbtn:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,pre:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.hero__inner{align-items:start}
+.nav__brand,.nav__links a,.hlink{white-space:nowrap}
+@media (max-width:860px){.rcard__papers{margin-top:0}}
+@media (max-width:760px){.feats{grid-template-columns:minmax(0,1fr);gap:38px}.btn{padding:12px 16px}}

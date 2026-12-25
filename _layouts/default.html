@@ -42,6 +42,7 @@
     "sameAs": [
       "{{ author.googlescholar }}",
       "https://www.linkedin.com/in/{{ author.linkedin }}",
+      "https://github.com/{{ author.github }}",
       "{{ author.dblp }}"
     ]
   }
@@ -52,6 +53,7 @@
 {% capture ic_mail %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>{% endcapture %}
 {% capture ic_scholar %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/></svg>{% endcapture %}
 {% capture ic_linkedin %}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>{% endcapture %}
+{% capture ic_github %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>{% endcapture %}
 {% capture ic_cv %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>{% endcapture %}
 {% capture ic_dblp %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h13M4 12h16M4 18h10"/></svg>{% endcapture %}
 
@@ -60,11 +62,12 @@
     <a class="nav__brand" href="#top">{{ author.name }}</a>
     <nav class="nav__links" id="navlinks">
       <a href="#about">About</a>
-      <a href="#news">News</a>
       <a href="#research">Research</a>
+      <a href="#papers">Papers</a>
+      <a href="#news">News</a>
       <a href="#publications">Publications</a>
-      <a href="#awards">Awards</a>
       <a href="#service">Service</a>
+      <a href="#background">Background</a>
       <a class="nav__cv" href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">CV</a>
     </nav>
     <div class="nav__actions">
@@ -89,13 +92,15 @@
         <p class="hero__title">{{ author.title }}</p>
         <p class="hero__blurb">{{ author.blurb }}</p>
         <div class="hero__links">
+          <a class="hlink hlink--cv" href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">{{ ic_cv }}<span>Curriculum Vitae</span></a>
           <a class="hlink" href="mailto:{{ author.email }}">{{ ic_mail }}<span>Email</span></a>
           <a class="hlink" href="{{ author.googlescholar }}" target="_blank" rel="noopener">{{ ic_scholar }}<span>Google Scholar</span></a>
+          {% if author.github %}<a class="hlink" href="https://github.com/{{ author.github }}" target="_blank" rel="noopener">{{ ic_github }}<span>GitHub</span></a>{% endif %}
           <a class="hlink" href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener">{{ ic_linkedin }}<span>LinkedIn</span></a>
           {% if author.dblp %}<a class="hlink" href="{{ author.dblp }}" target="_blank" rel="noopener">{{ ic_dblp }}<span>DBLP</span></a>{% endif %}
           {% if author.orcid %}<a class="hlink" href="{{ author.orcid }}" target="_blank" rel="noopener"><span>ORCID</span></a>{% endif %}
-          <a class="hlink hlink--cv" href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">{{ ic_cv }}<span>Curriculum Vitae</span></a>
         </div>
+        {% if author.contact_line %}<p class="hero__contact">{{ author.contact_line }} <a href="mailto:{{ author.email }}">{{ author.email }}</a></p>{% endif %}
       </div>
       <div class="hero__avatar">
         <img src="{{ author.avatar | relative_url }}" alt="{{ author.name }}" width="200" height="200">
@@ -111,22 +116,7 @@
     </div>
   </section>
 
-  <section class="section alt" id="news">
-    <div class="container narrow">
-      <p class="eyebrow">News</p>
-      <h2 class="section__title">Recent updates</h2>
-      <div class="news">
-        {% for item in site.data.news %}
-        <div class="news__item">
-          <span class="news__date">{{ item.date }}</span>
-          <span class="news__text">{{ item.text }}</span>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="research">
+  <section class="section alt" id="research">
     <div class="container">
       <p class="eyebrow">Research</p>
       <h2 class="section__title">Areas of focus</h2>
@@ -136,37 +126,71 @@
           <span class="rcard__idx">{{ forloop.index | prepend: '0' }}</span>
           <h3 class="rcard__title">{{ r.title }}</h3>
           <p class="rcard__text">{{ r.text }}</p>
+          {% if r.papers %}<p class="rcard__papers">{% for p in r.papers %}<a href="{{ p.href }}"{% unless p.href contains '#' %} target="_blank" rel="noopener"{% endunless %}>{{ p.name }}</a>{% endfor %}</p>{% endif %}
         </div>
         {% endfor %}
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="publications">
+  <section class="section" id="papers">
+    <div class="container">
+      <p class="eyebrow">Featured papers</p>
+      <h2 class="section__title">Six papers to start with</h2>
+      <div class="feats">
+        {% for f in site.data.featured %}
+        <article class="feat" id="paper-{{ f.id }}">
+          <figure class="feat__fig">
+            <div class="feat__plate"><img src="{{ f.image | relative_url }}" alt="{{ f.alt }}" loading="lazy"></div>
+            <figcaption>{{ f.caption }}</figcaption>
+          </figure>
+          <p class="feat__meta"><span class="feat__venue">{{ f.venue }}</span><span class="feat__role">{{ f.role }}</span></p>
+          <h3 class="feat__title">{{ f.title }}</h3>
+          <p class="feat__result">{{ f.result }}</p>
+          <p class="feat__authors">{{ f.authors | replace: 'Chengyin Li', '<strong class="me">Chengyin Li</strong>' }}</p>
+          <div class="feat__links">
+            {% if f.paper %}<a class="btn" href="{{ f.paper }}" target="_blank" rel="noopener" aria-label="Paper: {{ f.name }}">Paper</a>{% endif %}
+            {% if f.code %}<a class="btn" href="{{ f.code }}" target="_blank" rel="noopener" aria-label="Code: {{ f.name }}">Code</a>{% endif %}
+            <button class="btn" type="button" data-bib="bib-{{ f.id }}" aria-expanded="false" aria-controls="bib-{{ f.id }}" aria-label="BibTeX: {{ f.name }}">BibTeX</button>
+          </div>
+          <div class="bib" id="bib-{{ f.id }}" hidden>
+            <pre tabindex="0">{{ f.bibtex | escape }}</pre>
+            <button class="textbtn" type="button" data-copy="bib-{{ f.id }}">Copy BibTeX</button>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="news">
+    <div class="container narrow">
+      <p class="eyebrow">News</p>
+      <h2 class="section__title">Recent updates</h2>
+      <div class="news">
+        {% for item in site.data.news limit:5 %}
+        <div class="news__item"><span class="news__date">{{ item.date }}</span><span class="news__text">{{ item.text }}</span></div>
+        {% endfor %}
+      </div>
+      {% if site.data.news.size > 5 %}
+      <div class="news" id="newsMore" hidden>
+        {% for item in site.data.news offset:5 %}
+        <div class="news__item"><span class="news__date">{{ item.date }}</span><span class="news__text">{{ item.text }}</span></div>
+        {% endfor %}
+      </div>
+      <button class="textbtn" type="button" data-more="newsMore" aria-expanded="false" aria-controls="newsMore" data-less="Show the latest five">Show all {{ site.data.news.size }} updates</button>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="section" id="publications">
     <div class="container narrow">
       <p class="eyebrow">Publications</p>
-      <h2 class="section__title">Publications</h2>
+      <h2 class="section__title">All publications</h2>
       <p class="section__lead">My name is shown in <span class="me-inline">red</span>. See also <a href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a> and my <a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">CV</a>.</p>
 
       <div class="disclosure">
-        <button class="disclosure__h" data-target="selList" aria-expanded="true">Selected<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="disclosure__body" id="selList">
-          <ol class="pubs">
-            {% for pub in site.data.selected %}
-            <li class="pub">
-              <span class="pub__tag">{{ pub.year }}</span>
-              <div class="pub__body">
-                <span class="pub__title">{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</span>
-                <span class="pub__cite">{{ pub.authors | replace: 'Chengyin Li', '<strong class="me">Chengyin Li</strong>' }}. <span class="pub__venue">{{ pub.venue }}</span>, {{ pub.year }}.{% if pub.note %} <span class="pub__note">{{ pub.note }}</span>{% endif %}</span>
-              </div>
-            </li>
-            {% endfor %}
-          </ol>
-        </div>
-      </div>
-
-      <div class="disclosure">
-        <button class="disclosure__h" data-target="fullList" aria-expanded="false">Full list<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button class="disclosure__h" data-target="fullList" aria-expanded="false">{% assign n = 0 %}{% for g in site.data.publications %}{% assign n = n | plus: g.items.size %}{% endfor %}Full list ({{ n }})<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="disclosure__body" id="fullList" hidden>
           {% for g in site.data.publications %}
           <div class="pubgroup">
@@ -189,7 +213,7 @@
     </div>
   </section>
 
-  <section class="section" id="awards">
+  <section class="section alt" id="awards">
     <div class="container narrow">
       <p class="eyebrow">Honors</p>
       <h2 class="section__title">Awards &amp; recognition</h2>
@@ -204,10 +228,10 @@
     </div>
   </section>
 
-  <section class="section alt" id="service">
+  <section class="section" id="service">
     <div class="container narrow">
-      <p class="eyebrow">Peer Review &amp; Service</p>
-      <h2 class="section__title">Judging the work of others</h2>
+      <p class="eyebrow">Service</p>
+      <h2 class="section__title">Peer review and service</h2>
       <p class="section__lead">I regularly evaluate submissions for the field's leading conferences and journals as a program-committee member, reviewer, and editor.</p>
       <dl class="service">
         <dt>Editorial</dt>
@@ -224,7 +248,7 @@
     </div>
   </section>
 
-  <section class="section" id="background">
+  <section class="section alt" id="background">
     <div class="container two-col">
       <div>
         <p class="eyebrow">Education</p>
@@ -254,6 +278,7 @@
       <div class="footer__links">
         <a href="mailto:{{ author.email }}" aria-label="Email">{{ ic_mail }}</a>
         <a href="{{ author.googlescholar }}" target="_blank" rel="noopener" aria-label="Google Scholar">{{ ic_scholar }}</a>
+        {% if author.github %}<a href="https://github.com/{{ author.github }}" target="_blank" rel="noopener" aria-label="GitHub">{{ ic_github }}</a>{% endif %}
         <a href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ ic_linkedin }}</a>
         {% if author.dblp %}<a href="{{ author.dblp }}" target="_blank" rel="noopener" aria-label="DBLP">{{ ic_dblp }}</a>{% endif %}
         <a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener" aria-label="CV">{{ ic_cv }}</a>

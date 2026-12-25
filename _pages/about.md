@@ -8,8 +8,6 @@ redirect_from:
   - /about.html
 ---
 
-I am a researcher in AI for healthcare, working on medical image analysis. Since 2019, I have developed deep-learning methods that aim to be rigorous, generalizable, and clinically relevant, spanning multi-modal learning, medical foundation models, 2D/3D CT and MR segmentation, and adaptive radiotherapy. I currently work in the Department of Radiation Oncology at Henry Ford Health, where my research focuses on medical image analysis for radiation therapy.
+I am a researcher in the Department of Radiation Oncology at Henry Ford Health. I build segmentation methods that make use of a patient’s earlier scans and stay dependable when that information is wrong or missing. My work also covers learning across CT and MR, medical foundation models, and the fairness and explainability of deep networks.
 
-I received my Ph.D. in Computer Science from Wayne State University, where I was advised by Prof. Dongxiao Zhu. My work has appeared at venues including CVPR, NeurIPS, ECCV, WACV, MICCAI, IJCAI, TMLR, and Medical Physics.
-
-I am always glad to connect with others working on medical image analysis and clinical AI, so please feel free to reach out.
+I received my Ph.D. in Computer Science from Wayne State University, advised by Prof. Dongxiao Zhu, and the department’s highest honor, the Michael E. Conrad Award. My work has appeared or been accepted at venues including CVPR, ICLR, NeurIPS, ECCV, AAAI, WACV, MICCAI, IJCAI, TMLR, and Medical Physics.

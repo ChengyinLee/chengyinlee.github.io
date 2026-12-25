@@ -14,8 +14,9 @@ author:
   title            : "AI Researcher in Medical Imaging, Adaptive Radiotherapy, and Foundation Models"
   affiliation      : "Department of Radiation Oncology, Henry Ford Health"
   location         : "Detroit, MI, USA"
-  avatar           : "/images/chengyin_web.png"
-  blurb            : "My research develops deep-learning methods for medical image analysis, focusing on 3D CT/MR segmentation, adaptive radiotherapy, and medical foundation models."
+  avatar           : "/images/chengyin_close.jpg"
+  blurb            : "I develop reliable deep-learning methods for medical image segmentation and adaptive radiotherapy, with first-author papers at AAAI, MICCAI, WACV and Medical Physics."
+  contact_line     : "I’m glad to talk about research and collaboration:"
   email            : "cli6@hfhs.org"
   googlescholar    : "https://scholar.google.com/citations?user=GeL7DtsAAAAJ&hl=en"
   github           : "ChengyinLee"
@@ -24,15 +25,15 @@ author:
   orcid            :   # add your ORCID iD URL here to show the link
   cv               : "/chengyin_cv.pdf"
 
-# Headline metrics (Google Scholar, June 2026). `citations` auto-updates
+# Headline metrics (Google Scholar, September 2026). `citations` auto-updates
 # if the optional Scholar-crawler GitHub Action is enabled (see README).
 metrics:
   show             : true    # collapsible metrics band (set false to remove entirely)
-  citations        : 599
-  hindex           : 10
+  citations        : 643
+  hindex           : 11
   i10index         : 12
   publications     : "20+"
-  updated          : "June 2026"
+  updated          : "December 2026"
 
 # Reading Files
 include:

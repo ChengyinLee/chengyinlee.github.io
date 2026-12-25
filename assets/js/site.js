@@ -33,6 +33,30 @@
     });
   });
 
+  document.querySelectorAll('[data-more]').forEach(function(btn){
+    var all=btn.textContent;
+    btn.addEventListener('click',function(){
+      var body=document.getElementById(btn.getAttribute('data-more')), open=body.hidden;
+      body.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.textContent=open?btn.getAttribute('data-less'):all;
+    });
+  });
+
+  document.querySelectorAll('[data-bib]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var body=document.getElementById(btn.getAttribute('data-bib')), open=body.hidden;
+      body.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pre=document.getElementById(btn.getAttribute('data-copy')).querySelector('pre');
+      function say(t){btn.textContent=t;setTimeout(function(){btn.textContent='Copy BibTeX';},2500);}
+      function pick(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);say('Selected. Press copy.');}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pre.textContent.trim()).then(function(){say('Copied');},pick);}else{pick();}
+    });
+  });
+
   try{
     var links={},secs=[];
     document.querySelectorAll('.nav__links a[href^="#"]').forEach(function(a){
