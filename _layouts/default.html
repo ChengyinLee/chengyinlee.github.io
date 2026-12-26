@@ -141,7 +141,7 @@
         {% for f in site.data.featured %}
         <article class="feat" id="paper-{{ f.id }}">
           <figure class="feat__fig">
-            <div class="feat__plate"><img src="{{ f.image | relative_url }}" alt="{{ f.alt }}" loading="lazy"></div>
+            <button class="feat__plate" type="button" data-zoom aria-label="Enlarge figure: {{ f.name }}"><img src="{{ f.image | relative_url }}" alt="{{ f.alt }}" loading="lazy"></button>
             <figcaption>{{ f.caption }}</figcaption>
           </figure>
           <p class="feat__meta"><span class="feat__venue">{{ f.venue }}</span><span class="feat__role">{{ f.role }}</span></p>
@@ -186,12 +186,10 @@
   <section class="section" id="publications">
     <div class="container narrow">
       <p class="eyebrow">Publications</p>
-      <h2 class="section__title">All publications</h2>
+      {% assign n = 0 %}{% for g in site.data.publications %}{% assign n = n | plus: g.items.size %}{% endfor %}<h2 class="section__title">Full list of papers ({{ n }})</h2>
       <p class="section__lead">My name is shown in <span class="me-inline">red</span>. See also <a href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a> and my <a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">CV</a>.</p>
 
-      <div class="disclosure">
-        <button class="disclosure__h" data-target="fullList" aria-expanded="false">{% assign n = 0 %}{% for g in site.data.publications %}{% assign n = n | plus: g.items.size %}{% endfor %}Full list ({{ n }})<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="disclosure__body" id="fullList" hidden>
+      <div id="fullList">
           {% for g in site.data.publications %}
           <div class="pubgroup">
             <h3 class="pubgroup__h">{{ g.group }}</h3>
@@ -208,7 +206,6 @@
             </ol>
           </div>
           {% endfor %}
-        </div>
       </div>
     </div>
   </section>
@@ -288,6 +285,7 @@
   </footer>
 
 </main>
+<dialog class="zoom" id="zoom" aria-label="Enlarged figure"><button class="zoom__close" type="button" autofocus>Close</button><div class="zoom__scroll"><img alt=""></div></dialog>
 <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
 </body>
 </html>

@@ -8,15 +8,18 @@
   role: "First and co-corresponding author"
   result: "Feeding a network an earlier contour can backfire: the simplest design scored below an image-only network in 11 of 15 tests with a degraded contour. Two designs that check the contour showed no meaningful drop."
   image: "/images/papers/prioradapt.webp"
-  alt: "Line chart: with a clean prior all three designs beat the image-only floor, but simple concatenation falls below it when the prior is absent, shifted or eroded."
-  caption: "From the paper, Figure 3a"
+  alt: "Head and neck MR scans of one patient and Dice scores of 23 patients. With a clean earlier contour the simplest design finds the tumor, but with a shifted or absent contour it falls below a network that uses the scan alone."
+  caption: "Figure S1 from the paper. Scan: HNTS-MRG 2024, <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a>"
+  paper: "https://arxiv.org/abs/2612.35931"
   code: "https://github.com/ChengyinLee/PriorAdapt"
   bibtex: |
     @inproceedings{li2027prioradapt,
       title     = {{PriorAdapt}: A Design Space for Reliability-Aware Prior Conditioning in Medical Image Segmentation},
       author    = {Li, Chengyin and He, Qisheng and Rusu, Doris N. and Sultan, Rafi Ibn and Lavrova, Anna and Doemer, Anthony and Mellon, Eric A. and Zhu, Dongxiao and Thind, Kundan S.},
       booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-      year      = {2027}
+      year      = {2027},
+      eprint    = {2612.35931},
+      archivePrefix = {arXiv}
     }
 - id: cross-fraction
   name: "Cross-Fraction Prior Learning"
@@ -25,9 +28,9 @@
   venue: "Medical Physics 2026"
   role: "First author"
   result: "Reusing the previous treatment’s scan and contours raised mean Dice from 83.8% to 87.2% with a 3D UNet, in under 1.6 seconds a case and with no retraining for each patient."
-  image: "/images/papers/crossfraction.svg"
-  alt: "Diagram: today’s MR scan and the previous treatment’s scan with contours pass through two encoders, are fused, and give today’s contours."
-  caption: "Simplified diagram"
+  image: "/images/papers/crossfraction.webp"
+  alt: "Method diagram: the current scan and the supporting scan with its contours follow two paths through a U-shaped network, joined by fusion blocks at every level."
+  caption: "Figure 2 from the paper"
   paper: "https://doi.org/10.1002/mp.70648"
   bibtex: |
     @article{li2026crossfraction,
@@ -48,8 +51,8 @@
   role: "First author"
   result: "One model learns from unpaired CT and MR scans. Telling it the scan type in text raised mean Dice from 82.5% to 87.1% on CT and from 81.9% to 85.3% on MR (AMOS, UNet)."
   image: "/images/papers/mulmodseg.webp"
-  alt: "Method diagram: a vision encoder and decoder for CT or MR input, guided by text prompts that name the scan type and organ."
-  caption: "From the paper, Figure 1A"
+  alt: "Method diagram: a vision encoder and decoder for CT or MR input, guided by text prompts that name the scan type and organ, with training that alternates CT and MR."
+  caption: "Figure 1 from the paper"
   paper: "https://arxiv.org/abs/2411.15576"
   code: "https://github.com/ChengyinLee/MulModSeg_2024"
   bibtex: |
@@ -67,8 +70,8 @@
   role: "First author"
   result: "Adapts the Segment Anything Model to 3D CT with no hand-drawn prompts, reaching 88.7% mean Dice on AMOS against 83.1% for a fully fine-tuned MedSAM."
   image: "/images/papers/autoprosam.webp"
-  alt: "Method diagram: a frozen image encoder with small trainable depth adapters, an automatic prompt generator and a mask decoder."
-  caption: "From the paper, Figure 2A and 2B"
+  alt: "Method diagram: SAM blocks with depth adapters in four stages, an automatic prompt generator and a mask decoder."
+  caption: "Figure 2 from the paper"
   paper: "https://arxiv.org/abs/2308.14936"
   code: "https://github.com/ChengyinLee/AutoProSAM_2024"
   bibtex: |
@@ -87,7 +90,7 @@
   result: "Learning the prostate’s blurry edge as a second task raised Dice on an institutional CT dataset to 89.2%, against 86.3% for the best earlier method tested."
   image: "/images/papers/focalunetr.webp"
   alt: "Method diagram: a focal transformer encoder and convolutional decoder with two outputs, the prostate mask and its boundary."
-  caption: "Method overview from the paper"
+  caption: "Figure 1 from the paper"
   paper: "https://link.springer.com/chapter/10.1007/978-3-031-43898-1_57"
   code: "https://github.com/ChengyinLee/FocalUNETR"
   bibtex: |
@@ -105,9 +108,9 @@
   venue: "CVPR 2026"
   role: "Co-author"
   result: "Answers a pedestrian’s question about a street photo, marking safe and harmful features and how far away they are. It comes with PAVE, a benchmark of 41,000 images."
-  image: "/images/papers/walkgpt.svg"
-  alt: "Diagram: a street photo and a question go into a vision–language model, which answers and marks the path and a nearby pole."
-  caption: "Simplified diagram"
+  image: "/images/papers/walkgpt.webp"
+  alt: "Method diagram: a pixel encoder, a multi-scale query projector and a large language model turn a street photo and a question into an answer, while a calibrated text projector and pixel decoder draw the matching masks."
+  caption: "Figure 2 from the paper. Photo: <a href=\"https://google-research-datasets.github.io/sanpo_dataset/\">SANPO</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>"
   paper: "https://arxiv.org/abs/2603.10703"
   code: "https://github.com/rafiibnsultan/WalkGPT"
   bibtex: |

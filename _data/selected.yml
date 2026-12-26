@@ -3,6 +3,7 @@
   authors: "Chengyin Li, Qisheng He, Doris N. Rusu, Rafi Ibn Sultan, Anna Lavrova, Anthony Doemer, Eric A. Mellon, Dongxiao Zhu, Kundan S. Thind"
   venue: "AAAI"
   year: 2027
+  url: "https://arxiv.org/abs/2612.35931"
 - title: "SpatialCORE: Confidence-Aware Grounded Spatial Reasoning in Large Vision-Language Models"
   authors: "Rafi Ibn Sultan, Xiangyu Zhou, Md. Sajid Alam Chowdhury, Chengyin Li, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu"
   venue: "ICLR"

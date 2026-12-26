@@ -42,6 +42,15 @@
     });
   });
 
+  var zoom=document.getElementById('zoom');
+  if(zoom&&zoom.showModal){
+    var zImg=zoom.querySelector('img');
+    document.querySelectorAll('[data-zoom]').forEach(function(btn){
+      btn.addEventListener('click',function(){var i=btn.querySelector('img');zImg.src=i.currentSrc||i.src;zImg.alt=i.alt;zoom.showModal();});
+    });
+    zoom.addEventListener('click',function(e){if(e.target===zoom||e.target.closest('.zoom__close'))zoom.close();});
+  }
+
   document.querySelectorAll('[data-bib]').forEach(function(btn){
     btn.addEventListener('click',function(){
       var body=document.getElementById(btn.getAttribute('data-bib')), open=body.hidden;
