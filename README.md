@@ -14,13 +14,16 @@ Almost all content lives in plain data files — no need to touch HTML/CSS to up
 | Bio / intro | `_pages/about.md` |
 | Name, title, links, headline metrics | `_config.yml` (`author:` and `metrics:`) |
 | Selected list (order + which papers) | `_data/selected.yml` |
-| Full publication list | `_data/publications.yml` |
+| Full publication list and filter topics | `_data/publications.yml` |
 | News feed | `_data/news.yml` |
 | Awards | `_data/awards.yml` |
 | Peer review / service | `_data/service.yml` |
-| Talks | `_data/talks.yml` |
+| Talks and oral papers | `_data/talks.yml` |
 | Education / experience | `_data/education.yml`, `_data/experience.yml` |
 | Research areas | `_data/research.yml` |
+| Treatment-day figure and future directions | `_data/program.yml` |
+| Before/after accuracy chart | `_data/results.yml` |
+| "Looking for positions" line (hidden when empty) | `availability` in `_config.yml` |
 | CV PDF | replace `chengyin_cv.pdf` at the repo root |
 
 Design lives in `assets/css/style.css`, layout in `_layouts/default.html`,

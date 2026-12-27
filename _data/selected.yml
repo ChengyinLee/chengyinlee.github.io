@@ -40,7 +40,7 @@
   year: 2025
   url: "https://arxiv.org/abs/2411.15576"
 - title: "AutoProSAM: Automated Prompting SAM for 3D Multi-Organ Segmentation"
-  authors: "Chengyin Li, Prashant Khanduri, Yao Qiang, Rafi Ibn Sultan, Indrin Chetty, Dongxiao Zhu"
+  authors: "Chengyin Li, Rafi Ibn Sultan, Prashant Khanduri, Yao Qiang, Indrin Chetty, Dongxiao Zhu"
   venue: "WACV"
   year: 2025
   url: "https://arxiv.org/abs/2308.14936"

@@ -1,8 +1,8 @@
 editor:
   - "Guest Editor, JAIKE: Journal of Artificial Intelligence and Knowledge Engineering (2025)"
 program_committee:
-  - { venue: "CVPR", years: "2024–2026" }
-  - { venue: "NeurIPS", years: "2024–2026" }
+  - { venue: "CVPR", years: "2024–2027" }
+  - { venue: "NeurIPS", years: "2023–2026" }
   - { venue: "MICCAI", years: "2023–2026" }
   - { venue: "IJCAI", years: "2024–2026" }
   - { venue: "WACV", years: "2025–2027" }
@@ -14,6 +14,7 @@ program_committee:
   - { venue: "ECAI", years: "2025" }
   - { venue: "BMVC", years: "2026" }
   - { venue: "AAAI", years: "2026–2027" }
+  - { venue: "ICMLA", years: "2026" }
   - { venue: "IEEE BigData", years: "2026" }
 journals:
   - { venue: "Medical Physics", years: "2024–2025" }
@@ -24,4 +25,4 @@ journals:
   - { venue: "Smart Health", years: "2023" }
   - { venue: "Scientific Reports (Nature Portfolio)", years: "2021" }
 teaching:
-  - "Graduate Teaching Assistant, Computer &amp; Information Engineering, The Chinese University of Hong Kong (Shenzhen), 2017–2018"
+  - "Graduate Teaching Assistant, Computer &amp; Information Engineering, The Chinese University of Hong Kong (Shenzhen), 2017–2018. Course: Data Mining (2018), taught by Prof. Dongxiao Zhu (visiting professor)"

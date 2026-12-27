@@ -1,0 +1,7 @@
+# "Results at a glance" chart. Mean Dice (%), copied from the tables in each paper.
+# `base` is the same network without the new idea, or the strongest other method in the table.
+- { id: cross-fraction, name: "Cross-Fraction Prior Learning", task: "Abdominal organs, MR", base: 83.78, ours: 87.22, versus: "Same 3D UNet without the earlier scan" }
+- { id: mulmodseg, name: "MulModSeg", task: "Abdominal organs, CT", base: 82.50, ours: 87.14, versus: "Same UNet without text prompts" }
+- { id: mulmodseg, name: "MulModSeg", task: "Abdominal organs, MR", base: 81.91, ours: 85.33, versus: "Same UNet without text prompts" }
+- { id: autoprosam, name: "AutoProSAM", task: "Abdominal organs, CT", base: 87.43, ours: 88.65, versus: "nnU-Net, the strongest other method" }
+- { id: focalunetr, name: "FocalUNETR", task: "Prostate, CT", base: 86.25, ours: 89.23, versus: "Swin-UNet, the strongest other method" }

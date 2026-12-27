@@ -1,99 +1,122 @@
 # Full categorized publication list (matches CV, newest-first within each group).
+# `topics` drives the filter buttons: medical, foundation, trust, other (space-separated).
 - group: "Peer-Reviewed Conferences & Proceedings"
   tag: "C"
   items:
     - title: "PriorAdapt: A Design Space for Reliability-Aware Prior Conditioning in Medical Image Segmentation"
+      code: "https://github.com/ChengyinLee/PriorAdapt"
+      topics: "medical"
       authors: "Chengyin Li, Qisheng He, Doris N. Rusu, Rafi Ibn Sultan, Anna Lavrova, Anthony Doemer, Eric A. Mellon, Dongxiao Zhu, Kundan S. Thind"
       venue: "AAAI"
       year: 2027
       url: "https://arxiv.org/abs/2612.35931"
     - title: "SpatialCORE: Confidence-Aware Grounded Spatial Reasoning in Large Vision-Language Models"
+      code: "https://github.com/rafiibnsultan/SpatialCORE"
+      topics: "foundation"
       authors: "Rafi Ibn Sultan, Xiangyu Zhou, Md. Sajid Alam Chowdhury, Chengyin Li, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu"
       venue: "ICLR"
       year: 2027
       url: "https://arxiv.org/abs/2609.38716"
     - title: "Soft Spatial Reasoning"
+      code: "https://github.com/rafiibnsultan/Soft_Spatial_Reasoning"
+      topics: "foundation"
       authors: "Rafi Ibn Sultan, Md. Sajid Alam Chowdhury, Saleh Zare Zade, Chengyin Li, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu"
       venue: "ICLR"
       year: 2027
       url: "https://arxiv.org/abs/2609.38717"
     - title: "WalkGPT: Grounded Vision–Language Conversation with Depth-Aware Segmentation for Pedestrian Navigation"
+      code: "https://github.com/rafiibnsultan/WalkGPT"
+      topics: "foundation"
       authors: "Rafi Ibn Sultan, Hui Zhu, Xiangyu Zhou, Chengyin Li, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu"
       venue: "CVPR"
       year: 2026
       url: "https://arxiv.org/abs/2603.10703"
     - title: "MedPlex: Deep Vision-Language Co-Adaptation for Clinically Grounded Medical Segmentation"
+      code: "https://github.com/rafiibnsultan/MedPlex"
+      topics: "medical foundation"
       authors: "Rafi Ibn Sultan, Hui Zhu, Chengyin Li, Dongxiao Zhu"
       venue: "BMVC"
       year: 2026
       url: "https://arxiv.org/abs/2608.13690"
     - title: "GeoSAM: Fine-Tuning SAM with Multi-Modal Prompts for Mobility Infrastructure Segmentation"
+      code: "https://github.com/rafiibnsultan/geosam"
+      topics: "foundation"
       authors: "Rafi Ibn Sultan, Chengyin Li, Hui Zhu, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu"
       venue: "ECAI"
       year: 2025
       url: "https://arxiv.org/abs/2311.11319"
-    - title: "Leveraging Prior Fractions to Improve Segmentation in Fractionated Adaptive Radiotherapy"
-      authors: "Chengyin Li, Doris Rusu, Jennifer Dolan, Parag J. Parikh, Kundan Thind"
-      venue: "COMP Annual Scientific Meeting (ASM)"
-      year: 2025
-      note: "Oral"
     - title: "MulModSeg: Enhancing Unpaired Multi-Modal Medical Image Segmentation with Modality-Conditioned Text Embedding and Alternating Training"
+      code: "https://github.com/ChengyinLee/MulModSeg_2024"
+      topics: "medical foundation"
       authors: "Chengyin Li, Hui Zhu, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Prashant Khanduri, Indrin Chetty, Kundan Thind, Dongxiao Zhu"
       venue: "WACV"
       year: 2025
       url: "https://arxiv.org/abs/2411.15576"
     - title: "AutoProSAM: Automated Prompting SAM for 3D Multi-Organ Segmentation"
-      authors: "Chengyin Li, Prashant Khanduri, Yao Qiang, Rafi Ibn Sultan, Indrin Chetty, Dongxiao Zhu"
+      code: "https://github.com/ChengyinLee/AutoProSAM_2024"
+      topics: "medical foundation"
+      authors: "Chengyin Li, Rafi Ibn Sultan, Prashant Khanduri, Yao Qiang, Indrin Chetty, Dongxiao Zhu"
       venue: "WACV"
       year: 2025
       url: "https://arxiv.org/abs/2308.14936"
     - title: "On the Implementation and Evaluation of Loss Functions for Robust Multiple Anatomy Segmentation on CT Images"
+      topics: "medical"
       authors: "Chengyin Li, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Yao Qiang, Kundan Thind, Dongxiao Zhu, Indrin Chetty"
       venue: "Int'l Conf. on Computers in Radiation Therapy (ICCR)"
       year: 2024
       url: "https://www.iccr2024.org/papers/526351.pdf"
     - title: "FocalUNETR: A Focal Transformer for Boundary-aware Prostate Segmentation using CT Images"
+      code: "https://github.com/ChengyinLee/FocalUNETR"
+      topics: "medical"
       authors: "Chengyin Li, Yao Qiang, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Prashant Khanduri, Indrin J. Chetty, Dongxiao Zhu"
       venue: "MICCAI"
       year: 2023
       url: "https://link.springer.com/chapter/10.1007/978-3-031-43898-1_57"
     - title: "Coupling User Preference with External Rewards to Enable Driver-centered and Resource-aware EV Charging Recommendation"
+      topics: "other"
       authors: "Chengyin Li, Zheng Dong, Nathan Fisher, Dongxiao Zhu"
       venue: "ECML-PKDD"
       year: 2022
       note: "Oral"
       url: "https://arxiv.org/abs/2210.12693"
     - title: "Interpretability-aware Vision Transformer"
+      topics: "trust"
       authors: "Yao Qiang, Chengyin Li, Prashant Khanduri, Dongxiao Zhu"
       venue: "IJCNN"
       year: 2025
       url: "https://arxiv.org/abs/2309.08035"
     - title: "Fairness-aware Vision Transformer via Debiased Self-Attention"
+      topics: "trust"
       authors: "Yao Qiang, Chengyin Li, Prashant Khanduri, Dongxiao Zhu"
       venue: "ECCV"
       year: 2024
       url: "https://arxiv.org/abs/2301.13803"
     - title: "Evaluation of the Segment Anything Model (SAM) for Brain Tumor Segmentation"
+      topics: "medical foundation"
       authors: "Mohammad Peivandi, Jason Zhang, Michael Lu, Chengyin Li, Dongxiao Zhu, Zhifeng Kou"
       venue: "ISBI"
       year: 2024
       url: "https://doi.org/10.1109/ISBI56570.2024.10635848"
     - title: "Negative Flux Aggregation to Estimate Feature Attributions"
+      topics: "trust"
       authors: "Xin Li, Deng Pan, Chengyin Li, Yao Qiang, Dongxiao Zhu"
       venue: "IJCAI"
       year: 2023
       url: "https://arxiv.org/abs/2301.06989"
     - title: "Counterfactual Interpolation Augmentation (CIA): A Unified Approach to Enhance Fairness and Explainability of DNN"
+      topics: "trust"
       authors: "Yao Qiang, Chengyin Li, Marco Brocanelli, Dongxiao Zhu"
       venue: "IJCAI"
       year: 2022
       url: "https://www.ijcai.org/proceedings/2022/0103.pdf"
     - title: "AttCAT: Explaining Transformers via Attentive Class Activation Tokens"
+      topics: "trust"
       authors: "Yao Qiang, Deng Pan, Chengyin Li, Xin Li, Rhongho Jang, Dongxiao Zhu"
       venue: "NeurIPS"
       year: 2022
       url: "https://proceedings.neurips.cc/paper_files/paper/2022/file/20e45668fefa793bd9f2edf19be12c4b-Paper-Conference.pdf"
     - title: "COVID-MobileXpert: On-device COVID-19 Patient Triage and Follow-up Using Chest X-rays"
+      topics: "medical"
       authors: "Xin Li, Chengyin Li, Dongxiao Zhu"
       venue: "BIBM"
       year: 2020
@@ -102,31 +125,39 @@
   tag: "J"
   items:
     - title: "Cross-Fraction Prior Learning for Scalable Organ-at-Risk Segmentation in Abdominal MR-Guided Radiotherapy"
+      topics: "medical"
       authors: "Chengyin Li, Doris N. Rusu, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Anthony Doemer, Dongxiao Zhu, Parag J. Parikh, Kundan Thind"
       venue: "Medical Physics"
       year: 2026
       url: "https://doi.org/10.1002/mp.70648"
     - title: "A Neighborhood Attention Transformer Network for Enhanced 3D Segmentation of the Left Anterior Descending Artery"
+      preprint: "https://arxiv.org/abs/2608.12274"
+      code: "https://github.com/rafiibnsultan/NA_UNETR"
+      topics: "medical"
       authors: "Rafi Ibn Sultan, Chengyin Li, Yiannos Demetriou, Ahmed I. Ghanem, Joshua P. Kim, Justine Cunningham, Hassan Bagher-Ebadian, Dongxiao Zhu, Kundan Thind"
       venue: "Medical Physics"
       year: 2026
       url: "https://doi.org/10.1002/mp.70653"
     - title: "On Federated Compositional Optimization: Algorithms, Analysis, and Guarantees"
+      topics: "trust"
       authors: "Prashant Khanduri, Chengyin Li, Rafi Ibn Sultan, Aditi Sarker, Yao Qiang, Joerg Kliewer, Dongxiao Zhu"
       venue: "Transactions on Machine Learning Research (TMLR)"
       year: 2026
       url: "https://openreview.net/pdf/5bbd1c8d4dc901aad896d7da28ad0eaf531efb4e.pdf"
     - title: "Enhancing CT Image Segmentation Accuracy Through Ensemble Loss Function Optimization"
+      topics: "medical"
       authors: "Chengyin Li, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Yao Qiang, Kundan Thind, Dongxiao Zhu, Indrin J. Chetty"
       venue: "Medical Physics"
       year: 2025
       url: "https://doi.org/10.1002/mp.17848"
     - title: "A New Architecture Combining Convolutional and Transformer-Based Networks for Automatic 3D Multi-Organ Segmentation on CT Images"
+      topics: "medical"
       authors: "Chengyin Li, Hassan Bagher-Ebadian, Rafi Ibn Sultan, Mohamed Elshaikh, Benjamin Movsas, Dongxiao Zhu, Indrin J. Chetty"
       venue: "Medical Physics"
       year: 2023
       url: "https://aapm.onlinelibrary.wiley.com/doi/10.1002/mp.16750"
     - title: "Putting the ‘mi’ in Omics: Discovering miRNA Biomarkers for Pediatric Precision Care"
+      topics: "medical"
       authors: "Chengyin Li, Rhea E. Sullivan, Dongxiao Zhu, Steven D. Hicks"
       venue: "Pediatric Research"
       year: 2022
@@ -135,10 +166,12 @@
   tag: "W"
   items:
     - title: "Proximal Compositional Optimization for Distributionally Robust Learning"
+      topics: "trust"
       authors: "Prashant Khanduri, Chengyin Li, Rafi Ibn Sultan, Yao Qiang, Joerg Kliewer, Dongxiao Zhu"
       venue: "ICML New Frontiers in Adversarial ML Workshop"
       year: 2023
     - title: "Saliency-guided Adversarial Training for Learning Generalizable Features with Applications to Medical Imaging Classification"
+      topics: "medical trust"
       authors: "Xin Li, Yao Qiang, Chengyin Li, Sijia Liu, Dongxiao Zhu"
       venue: "ICML New Frontiers in Adversarial ML Workshop"
       year: 2022
@@ -146,22 +179,32 @@
   tag: "A"
   items:
     - title: "Disentangling Patient-Specific Canonical Anatomy and Deformation Manifolds for Improved MRI-Guided Adaptive Radiotherapy Segmentation"
+      topics: "medical"
       authors: "Chengyin Li, Rafi Ibn Sultan, Doris N. Rusu, Hassan Bagher-Ebadian, Anthony J. Doemer, Dongxiao Zhu, Parag Parikh, Kundan S. Thind"
       venue: "Joint AAPM | COMP Annual Meeting"
       year: 2026
       note: "Snap Oral"
     - title: "Enhancing Adaptive Radiotherapy Segmentation with a 3D U-Net Framework and Prior Fraction Information"
+      topics: "medical"
       authors: "Chengyin Li, Doris N. Rusu, Jennifer L. Dolan, Parag J. Parikh, Kundan S. Thind"
       venue: "AAPM Annual Meeting · Medical Physics 52(10)"
       year: 2025
     - title: "NA-UNETR: A Neighborhood Attention Transformer Network for Enhanced 3D Segmentation of the Left Anterior Descending Artery"
+      topics: "medical"
       authors: "Rafi Ibn Sultan, Chengyin Li, Ahmed I. Ghanem, Joshua P. Kim, Hassan Bagher-Ebadian, Dongxiao Zhu, Kundan S. Thind"
       venue: "AAPM Annual Meeting · Medical Physics 52(10)"
       year: 2025
+    - title: "Leveraging Prior Fractions to Improve Segmentation in Fractionated Adaptive Radiotherapy"
+      topics: "medical"
+      authors: "Chengyin Li, Doris Rusu, Jennifer Dolan, Parag J. Parikh, Kundan Thind"
+      venue: "COMP Annual Scientific Meeting (ASM)"
+      year: 2025
+      note: "Oral"
 - group: "Preprints"
   tag: "P"
   items:
     - title: "BiPVL-Seg: Bidirectional Progressive Vision-Language Fusion with Global-Local Alignment for Medical Image Segmentation"
+      topics: "medical foundation"
       authors: "Rafi Ibn Sultan, Hui Zhu, Chengyin Li, Dongxiao Zhu"
       venue: "arXiv:2503.23534"
       year: 2025

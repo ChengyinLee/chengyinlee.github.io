@@ -66,6 +66,25 @@
     });
   });
 
+  var bar=document.getElementById('pubFilters');
+  if(bar){
+    var pubs=[].slice.call(document.querySelectorAll('#fullList .pub')), status=document.getElementById('pubStatus');
+    var hit=function(li,f){return f==='all'||li.getAttribute('data-topics').split(' ').indexOf(f)>-1;};
+    var btns=[].slice.call(bar.querySelectorAll('[data-filter]'));
+    btns.forEach(function(b){
+      var f=b.getAttribute('data-filter');
+      b.textContent+=' ('+pubs.filter(function(li){return hit(li,f);}).length+')';
+      b.addEventListener('click',function(){
+        btns.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
+        var n=0;
+        pubs.forEach(function(li){var on=hit(li,f);li.hidden=!on;if(on)n++;});
+        document.querySelectorAll('#fullList .pubgroup').forEach(function(g){g.hidden=!g.querySelector('.pub:not([hidden])');});
+        status.textContent=f==='all'?'':'Showing '+n+' of '+pubs.length+' papers';
+      });
+    });
+    bar.hidden=false;
+  }
+
   try{
     var links={},secs=[];
     document.querySelectorAll('.nav__links a[href^="#"]').forEach(function(a){

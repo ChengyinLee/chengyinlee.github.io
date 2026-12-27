@@ -1,6 +1,21 @@
+# kind: invited, or oral (a paper chosen for an oral presentation)
 - year: "2024"
+  kind: invited
   title: "Medical Image Segmentation with Transformers"
   host: "Computer Science Seminar, Wayne State University"
 - year: "2024"
+  kind: invited
   title: "AI for Medical Image Segmentation"
   host: "BBC Virtual Seminar, Karmanos Cancer Institute"
+- year: "2026"
+  kind: oral
+  title: "Disentangling Patient-Specific Canonical Anatomy and Deformation Manifolds for Improved MRI-Guided Adaptive Radiotherapy Segmentation"
+  host: "Joint AAPM | COMP Annual Meeting (snap oral)"
+- year: "2025"
+  kind: oral
+  title: "Leveraging Prior Fractions to Improve Segmentation in Fractionated Adaptive Radiotherapy"
+  host: "71st COMP Annual Scientific Meeting"
+- year: "2022"
+  kind: oral
+  title: "Coupling User Preference with External Rewards to Enable Driver-centered and Resource-aware EV Charging Recommendation"
+  host: "ECML-PKDD"

@@ -65,7 +65,7 @@
 - id: autoprosam
   name: "AutoProSAM"
   title: "AutoProSAM: Automated Prompting SAM for 3D Multi-Organ Segmentation"
-  authors: "Chengyin Li, Prashant Khanduri, Yao Qiang, Rafi Ibn Sultan, Indrin Chetty, Dongxiao Zhu"
+  authors: "Chengyin Li, Rafi Ibn Sultan, Prashant Khanduri, Yao Qiang, Indrin Chetty, Dongxiao Zhu"
   venue: "WACV 2025"
   role: "First author"
   result: "Adapts the Segment Anything Model to 3D CT with no hand-drawn prompts, reaching 88.7% mean Dice on AMOS against 83.1% for a fully fine-tuned MedSAM."
@@ -77,7 +77,7 @@
   bibtex: |
     @inproceedings{li2025autoprosam,
       title     = {{AutoProSAM}: Automated Prompting {SAM} for {3D} Multi-Organ Segmentation},
-      author    = {Li, Chengyin and Khanduri, Prashant and Qiang, Yao and Sultan, Rafi Ibn and Chetty, Indrin and Zhu, Dongxiao},
+      author    = {Li, Chengyin and Sultan, Rafi Ibn and Khanduri, Prashant and Qiang, Yao and Chetty, Indrin and Zhu, Dongxiao},
       booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
       year      = {2025}
     }

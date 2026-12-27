@@ -17,7 +17,9 @@ author:
   avatar           : "/images/chengyin_close.jpg"
   blurb            : "I develop reliable deep-learning methods for medical image segmentation and adaptive radiotherapy, with first-author papers at AAAI, MICCAI, WACV and Medical Physics."
   contact_line     : "I’m glad to talk about research and collaboration:"
+  availability     : ""   # e.g. "I am looking for faculty positions starting in fall 2027." Leave empty to hide.
   email            : "cli6@hfhs.org"
+  email_personal   : "li.chengyin.csphd@gmail.com"
   googlescholar    : "https://scholar.google.com/citations?user=GeL7DtsAAAAJ&hl=en"
   github           : "ChengyinLee"
   linkedin         : "chengyin-li-a4262862"
@@ -25,13 +27,13 @@ author:
   orcid            :   # add your ORCID iD URL here to show the link
   cv               : "/chengyin_cv.pdf"
 
-# Headline metrics (Google Scholar, September 2026). `citations` auto-updates
+# Headline metrics (Google Scholar, December 2026). `citations` auto-updates
 # if the optional Scholar-crawler GitHub Action is enabled (see README).
 metrics:
-  show             : true    # collapsible metrics band (set false to remove entirely)
-  citations        : 643
+  show             : true    # citation row under the links (set false to remove)
+  citations        : 695
   hindex           : 11
-  i10index         : 12
+  i10index         : 14
   publications     : "20+"
   updated          : "December 2026"
 
