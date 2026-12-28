@@ -181,33 +181,8 @@
 
   <section class="section" id="papers">
     <div class="container">
-      <p class="eyebrow">Featured papers</p>
-      <h2 class="section__title">Six papers to start with</h2>
-      {% assign lo = 80 %}{% assign span = 10.0 %}
-      <figure class="dumb" aria-labelledby="dumbTitle">
-        <h3 class="dumb__title" id="dumbTitle">Segmentation accuracy, before and after each method</h3>
-        <p class="dumb__sub">Mean Dice score (%), higher is better. Each row is a separate test, so compare within a row only.</p>
-        <p class="dumb__legend"><span><i class="dot dot--base"></i>Comparison</span><span><i class="dot dot--ours"></i>With the paper’s method</span></p>
-        <div class="dumb__plot">
-          {% for r in site.data.results %}{% assign a = r.base | minus: lo | times: 100 | divided_by: span %}{% assign b = r.ours | minus: lo | times: 100 | divided_by: span %}
-          <div class="dumb__row">
-            <div class="dumb__label"><a href="#paper-{{ r.id }}">{{ r.name }}</a><span>{{ r.task }}</span></div>
-            <div class="dumb__track" tabindex="0" role="img" aria-label="{{ r.name }}, {{ r.task }}: {{ r.ours | round: 1 }}% against {{ r.base | round: 1 }}% for {{ r.versus }}">
-              <i class="dumb__bar" style="left:{{ a }}%;width:{{ b | minus: a }}%"></i>
-              <i class="dot dot--base" style="left:{{ a }}%"></i><i class="dot dot--ours" style="left:{{ b }}%"></i>
-              <b class="dumb__val" style="left:{{ b }}%">{{ r.ours | round: 1 }}</b>
-              <span class="dumb__tip">{{ r.base | round: 1 }}% → {{ r.ours | round: 1 }}%<br>Compared with: {{ r.versus }}</span>
-            </div>
-          </div>
-          {% endfor %}
-          <div class="dumb__row dumb__axis" aria-hidden="true"><div></div><div class="dumb__ticks"><span style="left:0%">80</span><span style="left:50%">85</span><span style="left:100%">90</span></div></div>
-        </div>
-        <details class="dumb__table"><summary>Show the numbers</summary>
-          <div class="tablewrap"><table><thead><tr><th>Method</th><th>Task</th><th>Compared with</th><th>Comparison</th><th>Method</th></tr></thead><tbody>
-          {% for r in site.data.results %}<tr><td>{{ r.name }}</td><td>{{ r.task }}</td><td>{{ r.versus }}</td><td>{{ r.base | round: 1 }}</td><td>{{ r.ours | round: 1 }}</td></tr>
-          {% endfor %}</tbody></table></div>
-        </details>
-      </figure>
+      <p class="eyebrow">Papers</p>
+      <h2 class="section__title">Selected papers</h2>
       <div class="feats">
         {% for f in site.data.featured %}
         <article class="feat" id="paper-{{ f.id }}">

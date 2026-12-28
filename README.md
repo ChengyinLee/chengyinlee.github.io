@@ -22,7 +22,6 @@ Almost all content lives in plain data files — no need to touch HTML/CSS to up
 | Education / experience | `_data/education.yml`, `_data/experience.yml` |
 | Research areas | `_data/research.yml` |
 | Treatment-day figure and future directions | `_data/program.yml` |
-| Before/after accuracy chart | `_data/results.yml` |
 | "Looking for positions" line (hidden when empty) | `availability` in `_config.yml` |
 | CV PDF | replace `chengyin_cv.pdf` at the repo root |
 
