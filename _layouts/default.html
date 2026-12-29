@@ -53,13 +53,11 @@
   <a class="rail__id" href="#top"><img src="{{ author.avatar | relative_url }}" alt="" width="44" height="44"><strong>{{ author.name }}</strong></a>
   <nav class="rail__nav" id="navlinks" aria-label="Sections">
     <span class="rail__mark" id="railMark" aria-hidden="true"></span>
-    <a href="#top">Home</a>
     <a href="#about">About</a>
     <a href="#research">Research</a>
-    <a href="#papers">Papers</a>
+    <a href="#papers">Publications</a>
     <a href="#news">News</a>
-    <a href="#publications">Publications</a>
-    <a href="#service">Talks</a>
+    <a href="#service">Teaching</a>
     <a href="#background">Background</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -77,8 +75,8 @@
   <section class="hero">
     <div class="hero__text">
       <h1>{{ author.name }}{% if author.name_cn %} <span lang="zh">{{ author.name_cn }}</span>{% endif %}</h1>
-      <p class="hero__title">{{ author.title }}</p>
-      <p class="hero__aff">{{ author.affiliation }}</p>
+      <p class="hero__lead">{{ author.blurb }}</p>
+      <p class="hero__role">{{ author.title }}<br>{{ author.affiliation }}</p>
       {% if author.availability and author.availability != "" %}<p class="hero__avail">{{ author.availability }}</p>{% endif %}
       <div class="links">
         <a class="pill pill--main" href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">Curriculum Vitae</a>
@@ -172,21 +170,6 @@
     </div>
   </section>
 
-  <section class="band split" id="news">
-    <h2>News</h2>
-    <div>
-      <ul class="news">
-        {% for item in site.data.news limit:4 %}<li><time>{{ item.date }}</time><span>{{ item.text }}</span></li>{% endfor %}
-      </ul>
-      {% if site.data.news.size > 4 %}
-      <ul class="news" id="newsMore" hidden>
-        {% for item in site.data.news offset:4 %}<li><time>{{ item.date }}</time><span>{{ item.text }}</span></li>{% endfor %}
-      </ul>
-      <button class="textbtn" type="button" data-more="newsMore" aria-expanded="false" aria-controls="newsMore" data-less="Show fewer">Show all {{ site.data.news.size }} updates</button>
-      {% endif %}
-    </div>
-  </section>
-
   <section class="band split pubs-sec" id="publications">
     {% assign n = 0 %}{% for g in site.data.publications %}{% assign n = n | plus: g.items.size %}{% endfor %}
     <div class="split__side">
@@ -225,21 +208,31 @@
     </div>
   </section>
 
-  <section class="band split" id="awards">
-    <h2>Awards</h2>
-    <ul class="rows">
-      {% for a in site.data.awards %}<li><time>{{ a.year }}</time><div><h3>{{ a.title }}</h3>{% if a.note %}<p>{{ a.note }}</p>{% endif %}</div></li>{% endfor %}
-    </ul>
+  <section class="band split" id="news">
+    <h2>News</h2>
+    <div>
+      <ul class="news">
+        {% for item in site.data.news limit:4 %}<li><time>{{ item.date }}</time><span>{{ item.text }}</span></li>{% endfor %}
+      </ul>
+      {% if site.data.news.size > 4 %}
+      <ul class="news" id="newsMore" hidden>
+        {% for item in site.data.news offset:4 %}<li><time>{{ item.date }}</time><span>{{ item.text }}</span></li>{% endfor %}
+      </ul>
+      <button class="textbtn" type="button" data-more="newsMore" aria-expanded="false" aria-controls="newsMore" data-less="Show fewer">Show all {{ site.data.news.size }} updates</button>
+      {% endif %}
+    </div>
   </section>
 
   <section class="band split" id="service">
-    <h2>Talks, teaching and service</h2>
+    <h2>Teaching, talks and service</h2>
     <div>
+      {% if site.data.service.teaching %}<h3 class="sub">Teaching</h3>
+      <p class="plain">{% for t in site.data.service.teaching %}{{ t }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>{% endif %}
+      <h3 class="sub">Talks</h3>
       <ul class="rows">
         {% assign talks = site.data.talks | sort: 'year' | reverse %}{% for t in talks %}<li><time>{{ t.year }}</time><div><h3>{{ t.title }}</h3><p>{% if t.kind == 'invited' %}Invited talk{% else %}Oral{% endif %}, {{ t.host }}</p></div></li>{% endfor %}
       </ul>
       <dl class="service">
-        {% if site.data.service.teaching %}<dt>Teaching</dt><dd>{% for t in site.data.service.teaching %}{{ t }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd>{% endif %}
         <dt>Editorial</dt><dd>{% for e in site.data.service.editor %}{{ e }}{% unless forloop.last %}; {% endunless %}{% endfor %}</dd>
         <dt>Program committee and conference reviewer</dt><dd class="tags">{% for p in site.data.service.program_committee %}<span>{{ p.venue }} <small>{{ p.years }}</small></span>{% endfor %}</dd>
         <dt>Journal reviewer</dt><dd class="tags">{% for j in site.data.service.journals %}<span>{{ j.venue }} <small>{{ j.years }}</small></span>{% endfor %}</dd>
@@ -254,6 +247,13 @@
     <div><h2>Education</h2>
       <ol class="path">{% for ed in site.data.education %}<li><time>{{ ed.period }}</time><h3>{{ ed.degree }}</h3><p>{{ ed.org }}{% if ed.extra %}<br><small>{{ ed.extra }}</small>{% endif %}{% if ed.thesis %}<br><small>Dissertation: “{{ ed.thesis }}”</small>{% endif %}</p></li>{% endfor %}</ol>
     </div>
+  </section>
+
+  <section class="band split" id="awards">
+    <h2>Awards</h2>
+    <ul class="rows">
+      {% for a in site.data.awards %}<li><time>{{ a.year }}</time><div><h3>{{ a.title }}</h3>{% if a.note %}<p>{{ a.note }}</p>{% endif %}</div></li>{% endfor %}
+    </ul>
   </section>
 
   <footer class="foot" id="contact">

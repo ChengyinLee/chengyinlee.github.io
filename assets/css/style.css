@@ -59,8 +59,8 @@ main{margin-left:calc(var(--side) + var(--rail) + var(--gut));margin-right:var(-
 
 /* first screen */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:32px;align-items:center;min-height:min(100svh,800px);padding-block:40px}
-.hero__title{margin-top:22px;font-size:21px;line-height:1.42;letter-spacing:-.01em;max-width:19em;text-wrap:balance}
-.hero__aff{margin-top:12px;color:var(--muted);text-wrap:balance}
+.hero__lead{margin-top:24px;font-size:25px;line-height:1.36;letter-spacing:-.016em;max-width:17em;text-wrap:balance}
+.hero__role{margin-top:20px;font-size:16px;color:var(--muted);max-width:27em;text-wrap:pretty}
 .hero__avail{margin-top:14px}
 .hero .links{margin-top:36px}
 .hero .more{margin-top:20px}
@@ -207,7 +207,10 @@ input[type=range]::-moz-range-track{background:var(--rule);border-radius:9px;hei
 .pub em{color:var(--ink)}
 .pubs-sec .textbtn{margin-top:36px}
 
-.service{margin-top:44px}
+.sub{font-size:17px;margin-bottom:8px}.sub:not(:first-child){margin-top:48px}
+.plain{font-size:15px;color:var(--muted)}
+.sub+.rows li:first-child{padding-top:8px}
+.service{margin-top:28px}
 .service dt{font-weight:600;font-size:17px}
 .service dd+dt{margin-top:32px}
 .service dd{margin-top:8px;color:var(--muted);font-size:15px}
@@ -255,7 +258,7 @@ input[type=range]::-moz-range-track{background:var(--rule);border-radius:9px;hei
 }
 @media(max-width:680px){
   .hero{padding-block:36px 24px}
-  .hero__title{font-size:20px}
+  .hero__lead{font-size:22px}
   .scene{height:auto;min-height:0}
   .atlas{position:relative;inset:auto;height:min(108vw,520px);overflow:hidden}
   .scene__side{position:static;transform:none;flex-direction:column;gap:10px;margin-top:8px}
