@@ -46,7 +46,7 @@
   }
   function move(v) { range.value = v; shift = { x: v * .9, y: v * .55 }; trust(); }
   function trust() {
-    var d = Math.hypot(shift.x, shift.y); say.textContent = d < 14 ? 'It matches today’s kidney, so it is used all the way round.' : d < 75 ? 'Yellow parts still fit today’s kidney and are used. Gray parts no longer fit and are ignored.' : 'It no longer fits. It is ignored, and the scan alone decides.';
+    var d = Math.hypot(shift.x, shift.y); say.textContent = d < 14 ? 'The contour matches today’s kidney, so all of it is used.' : d < 75 ? 'Yellow parts match today’s kidney and are used. Gray parts do not match and are ignored.' : 'The contour no longer matches, so it is ignored and only today’s scan is used.';
   }
 
   function stroke(path, col, lw, a) { g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = lw / cam.s; g.stroke(path); }
@@ -111,7 +111,7 @@
     cv.addEventListener('click', function (e) {
       if (!asking) return; var p = at(e), x = p.x, y = p.y; auto = false; clearTimeout(timer); clearTimeout(reveal); list.classList.remove('is-auto');
       if (hit(kid.raw, x - shift.x, y - shift.y) || hit(kid.raw, x, y)) return set('check', true, true);
-      var o = parts.filter(function (q) { return !q.bone && q.a >= 2600 && hit(q.raw, x, y); })[0]; ask.innerHTML = o ? 'That one still fits. <b>Try another.</b>' : 'Tap one of the <b>yellow outlines</b>.';
+      var o = parts.filter(function (q) { return !q.bone && q.a >= 2600 && hit(q.raw, x, y); })[0]; ask.innerHTML = o ? 'That contour still matches. <b>Try another.</b>' : 'Select one of the <b>yellow contours</b>.';
     });
     cv.addEventListener('pointerdown', function (e) { if (step !== 'check' || asking) return; auto = false; clearTimeout(timer); list.classList.remove('is-auto'); drag = at(e); drag.sx = shift.x; drag.sy = shift.y; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
     cv.addEventListener('pointermove', function (e) { if (asking) cv.style.cursor = 'pointer'; else if (step === 'check') cv.style.cursor = drag ? 'grabbing' : 'grab'; else cv.style.cursor = ''; if (!drag) return; var p = at(e); shift = { x: Math.max(-150, Math.min(150, drag.sx + p.x - drag.x)), y: Math.max(-130, Math.min(130, drag.sy + p.y - drag.y)) }; trust(); wake(); });

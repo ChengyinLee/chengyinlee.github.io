@@ -7,8 +7,8 @@
   authors: "Chengyin Li, Qisheng He, Doris N. Rusu, Rafi Ibn Sultan, Anna Lavrova, Anthony Doemer, Eric A. Mellon, Dongxiao Zhu, Kundan S. Thind"
   venue: "AAAI 2027, to appear"
   role: "First and co-corresponding author"
-  claim: "An earlier contour helps only when it can be trusted"
-  result: "Networks that check it first stay reliable when it is shifted or missing."
+  claim: "Earlier contours help, but models need safeguards"
+  result: "We compare three ways to add an earlier contour to a network. The two designs that can reduce its influence showed no meaningful drop below the image-only model, even when the contour was shifted or missing."
   image: "/images/papers/prioradapt.webp"
   image_size: [2400, 591]
   alt: "Method diagram: three ways to give a segmentation network an earlier contour. The first joins it to the scan at the input, the second adds a small encoder that joins at the bottleneck, and the third also gates it voxel by voxel in the decoder."
@@ -30,8 +30,8 @@
   authors: "Chengyin Li, Doris N. Rusu, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Anthony Doemer, Dongxiao Zhu, Parag J. Parikh, Kundan Thind"
   venue: "Medical Physics 2026"
   role: "First author"
-  claim: "The last treatment can guide today’s contours"
-  result: "Uses the previous scan and its contours to outline today’s MR scan, in under 1.6 seconds and with no retraining for each patient."
+  claim: "Earlier treatment sessions improve today’s segmentation"
+  result: "The network uses an earlier scan and its contours to segment abdominal organs on today’s MR scan. It takes under 1.6 seconds and needs no retraining for each patient."
   image: "/images/papers/crossfraction.webp"
   image_size: [2000, 991]
   alt: "Method diagram: the current scan and the supporting scan with its contours follow two paths through a U-shaped network, joined by fusion blocks at every level."
@@ -54,8 +54,8 @@
   authors: "Chengyin Li, Hui Zhu, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Prashant Khanduri, Indrin Chetty, Kundan Thind, Dongxiao Zhu"
   venue: "WACV 2025"
   role: "First author"
-  claim: "One model can learn CT and MR without paired scans"
-  result: "A text prompt names the scan type, and training alternates between the two."
+  claim: "One model can segment CT and MR without paired scans"
+  result: "Text prompts tell the network which type of scan it is seeing, and training alternates between CT and MR."
   image: "/images/papers/mulmodseg.webp"
   thumb: "/images/papers/mulmodseg-part.webp"   # the part shown on the card; a click opens the whole figure
   thumb_size: [890, 600]
@@ -77,8 +77,8 @@
   authors: "Chengyin Li, Rafi Ibn Sultan, Prashant Khanduri, Yao Qiang, Indrin Chetty, Dongxiao Zhu"
   venue: "WACV 2025"
   role: "First author"
-  claim: "Segment Anything can outline 3D CT without a click"
-  result: "The model makes its own prompts, so nobody has to mark the organs first."
+  claim: "The Segment Anything Model can segment 3D CT without manual prompts"
+  result: "We adapt the model to 3D and let it learn its own prompts, so no expert has to provide them."
   image: "/images/papers/autoprosam.webp"
   thumb: "/images/papers/autoprosam-part.webp"   # the part shown on the card; a click opens the whole figure
   thumb_size: [704, 526]
@@ -100,8 +100,8 @@
   authors: "Chengyin Li, Yao Qiang, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Prashant Khanduri, Indrin J. Chetty, Dongxiao Zhu"
   venue: "MICCAI 2023"
   role: "First author"
-  claim: "A blurry edge is worth learning on its own"
-  result: "The edge of the prostate is hard to see on CT. This transformer learns it as a second task."
+  claim: "Learning the boundary improves prostate segmentation on CT"
+  result: "The boundary of the prostate is unclear on CT, so the network learns it as a second task."
   image: "/images/papers/focalunetr.webp"
   thumb: "/images/papers/focalunetr-part.webp"   # the part shown on the card; a click opens the whole figure
   thumb_size: [660, 344]
@@ -124,8 +124,8 @@
   authors: "Chengyin Li, Hassan Bagher-Ebadian, Rafi Ibn Sultan, Mohamed Elshaikh, Benjamin Movsas, Dongxiao Zhu, Indrin J. Chetty"
   venue: "Medical Physics 2023"
   role: "First author"
-  claim: "Outlining organs in 3D takes both detail and context"
-  result: "A convolutional network sees the detail, and a transformer sees the wider scan."
+  claim: "3D organ segmentation benefits from both local detail and global context"
+  result: "A convolutional network and a Swin transformer work in parallel, and their features are fused to segment organs on CT."
   image: "/images/papers/swinattunet.webp"
   thumb: "/images/papers/swinattunet-part.webp"   # the part shown on the card; a click opens the whole figure
   thumb_size: [678, 446]

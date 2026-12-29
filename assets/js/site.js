@@ -45,7 +45,7 @@
       var box=document.getElementById(btn.getAttribute('data-copy')), pre=box.querySelector('pre')||box;
       function say(t){btn.textContent=t;setTimeout(function(){btn.textContent=label;},2500);}
       function pick(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);say('Selected. Press copy.');}
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pre.textContent.trim()).then(function(){say('Copied');},pick);}else{pick();}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pre.textContent.replace(/\u00a0/g,' ').trim()).then(function(){say('Copied');},pick);}else{pick();}
     });
   });
 

@@ -1,7 +1,7 @@
 # Full categorized publication list (matches CV, newest-first within each group).
 # `short` is the label in the left column; add it when `venue` is long, and the full venue is then shown after the authors.
 # `topics` drives the filter buttons: medical, foundation, trust, other (space-separated).
-- group: "Peer-Reviewed Conferences & Proceedings"
+- group: "Peer-Reviewed Conference Papers"
   tag: "C"
   items:
     - title: "PriorAdapt: A Design Space for Reliability-Aware Prior Conditioning in Medical Image Segmentation"
@@ -166,7 +166,7 @@
       venue: "Pediatric Research"
       year: 2022
       url: "https://doi.org/10.1038/s41390-022-02206-5"
-- group: "Workshops"
+- group: "Peer-Reviewed Workshops"
   tag: "W"
   items:
     - title: "Proximal Compositional Optimization for Distributionally Robust Learning"
@@ -183,7 +183,7 @@
       short: "ICML Workshop"
       year: 2022
       url: "https://arxiv.org/abs/2209.04326"
-- group: "Conference Abstracts"
+- group: "Peer-Reviewed Conference Abstracts"
   tag: "A"
   items:
     - title: "Disentangling Patient-Specific Canonical Anatomy and Deformation Manifolds for Improved MRI-Guided Adaptive Radiotherapy Segmentation"

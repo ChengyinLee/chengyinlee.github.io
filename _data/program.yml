@@ -1,30 +1,30 @@
 # Research program: the treatment-day figure and the future directions on the home page.
-lead: "Radiotherapy is often given over several sessions, and organs move in between. How can a model learn from the last scan, and stay safe when that scan misleads it?"
+lead: "Radiotherapy is often given over several sessions, and organs move and change shape between them. I study how earlier scans and contours can guide the segmentation of each new scan, and how to limit their influence when they no longer match."
 steps:
   - art: prior
-    title: "Start from earlier sessions"
-    text: "Reuse the patient’s previous scan and contours."
+    title: "Start from an earlier session"
+    text: "Use the patient’s earlier scan and contours to guide the model."
     papers: [{ name: "Cross-Fraction", href: "#paper-cross-fraction" }]
   - art: check
-    title: "Check that information"
-    text: "Notice when an earlier contour is shifted or missing."
+    title: "Check the earlier contours"
+    text: "Reduce their influence when they are shifted, outdated or missing."
     papers: [{ name: "PriorAdapt", href: "#paper-prioradapt" }]
   - art: segment
-    title: "Outline today’s organs"
-    text: "Segment CT or MR in 3D, down to blurry edges."
+    title: "Segment today’s scan"
+    text: "Segment organs on CT or MR, including boundaries that are hard to see."
     papers: [{ name: "MulModSeg", href: "#paper-mulmodseg" }, { name: "AutoProSAM", href: "#paper-autoprosam" }, { name: "FocalUNETR", href: "#paper-focalunetr" }]
   - art: explain
-    title: "Explain and audit"
-    text: "Show what drove a model’s output, and test it for bias."
+    title: "Explain and test the model"
+    text: "Show what drove a prediction, and test for bias."
     papers: [{ name: "AttCAT", href: "https://proceedings.neurips.cc/paper_files/paper/2022/file/20e45668fefa793bd9f2edf19be12c4b-Paper-Conference.pdf" }, { name: "FairViT", href: "https://arxiv.org/abs/2301.13803" }]
   - art: review
-    title: "Clinician reviews"
-    text: "The care team corrects and approves the contours."
-loop: "Today’s approved contours become the starting point for the next session"
+    title: "Clinician review"
+    text: "The clinical team edits and approves the contours."
+loop: "The approved contours can then guide the next session"
 directions:
-  - title: "Reliable across hospitals"
-    text: "Test on new scanners, hospitals and tumor sites, and train across hospitals without moving patient data."
-  - title: "From contours to decisions"
-    text: "Combine imaging with clinical and molecular data to support treatment decisions."
-  - title: "Models clinicians can question"
-    text: "Show a reviewer which outlines need a closer look, and why."
+  - title: "Generalization across hospitals"
+    text: "Validate models on new scanners, hospitals and tumor sites, and train across institutions without moving patient data."
+  - title: "Support for treatment decisions"
+    text: "Combine imaging with clinical and molecular data to help guide treatment."
+  - title: "More focused clinician review"
+    text: "Show reviewers which contours need a closer look, and why."

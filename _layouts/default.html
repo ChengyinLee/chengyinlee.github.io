@@ -101,7 +101,7 @@
         </div>
         <input type="range" id="atlasSlice" min="0" max="405" value="250" aria-label="Scan position, from hips to neck">
       </div>
-      <p class="scene__note"><button type="button" id="atlasPlay" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M4 2.5v11l9-5.5z"/></svg><span>Pause</span></button> A real CT scan. Drag to turn it. <a href="#credits">Source</a></p>
+      <p class="scene__note"><button type="button" id="atlasPlay" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M4 2.5v11l9-5.5z"/></svg><span>Pause</span></button> Rendered from a real CT scan. Drag to rotate. <a href="#credits">Source</a></p>
     </div>
   </section>
 
@@ -132,11 +132,11 @@
 
   {% assign prog = site.data.program %}
   <section class="band story" id="research">
-    <div class="head"><h2>One treatment, many scans</h2><p>{{ prog.lead }}</p></div>
+    <div class="head"><h2>Segmentation that adapts during treatment</h2><p>{{ prog.lead }}</p></div>
     <div class="story__in">
       <div class="story__fig">
         <canvas id="story" data-src="{{ '/assets/anatomy/' | relative_url }}" width="1200" height="860" role="img" aria-label="One CT slice through the abdomen, shown at each of the five steps."></canvas>
-        <div class="story__trust" id="trust" hidden><p class="story__ask" id="ask" role="status">Most earlier contours fit today’s scan. One does not. <b>Can you find it?</b></p><button type="button" id="askShow">Show me</button><label for="trustShift">Move the earlier contour</label><input type="range" id="trustShift" min="-100" max="100" value="34"><p id="trustText" role="status"></p></div>
+        <div class="story__trust" id="trust" hidden><p class="story__ask" id="ask" role="status">One earlier contour no longer matches today’s scan. <b>Can you find it?</b></p><button type="button" id="askShow">Show me</button><label for="trustShift">Move the earlier contour</label><input type="range" id="trustShift" min="-100" max="100" value="34"><p id="trustText" role="status"></p></div>
       </div>
       <ol class="steps" id="steps">
         {% for s in prog.steps %}
@@ -144,11 +144,11 @@
         {% endfor %}
       </ol>
     </div>
-    <p class="story__note">{{ prog.loop }}. The figure is an illustration on a public CT scan, not a result from my models.</p>
+    <p class="story__note">{{ prog.loop }}. This figure is an illustration on a public CT scan, not output from my models.</p>
   </section>
 
   <section class="band areas" id="areas">
-    <h2>Questions I work on</h2>
+    <h2>Research questions</h2>
     <div class="areas__grid">
       {% for r in site.data.research %}
       <article class="area">
@@ -163,7 +163,7 @@
   </section>
 
   <section class="band next">
-    <h2>Where this is going</h2>
+    <h2>Future directions</h2>
     <ul>{% for d in prog.directions %}<li><h3>{{ d.title }}</h3><p>{{ d.text }}</p></li>{% endfor %}</ul>
   </section>
 
@@ -204,7 +204,7 @@
     </div>
     <div>
       <div class="years" id="years" hidden></div>
-      <p class="years__note" id="yearsNote" hidden>One block per publication, colored by its main area (gray: other). Some belong to two areas.</p>
+      <p class="years__note" id="yearsNote" hidden>Each block is one publication, colored by its main area (gray: other). Some papers belong to two areas.</p>
       <div class="filters" id="pubFilters" role="group" aria-label="Filter papers" hidden>
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="first" aria-pressed="false">First author</button>
