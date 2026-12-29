@@ -144,11 +144,11 @@
       </article>
       {% endfor %}
     </div>
-    <p class="areas__also">Other work: {% for p in prog.also %}{% if forloop.last %}and {% endif %}<a href="{{ p.href }}" target="_blank" rel="noopener">{{ p.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}.</p>
+    <p class="areas__also">Other research: {% for p in prog.also %}{% if forloop.last %}and {% endif %}<a href="{{ p.href }}" target="_blank" rel="noopener">{{ p.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}.</p>
   </section>
 
   <section class="band story" id="adaptive">
-    <div class="head"><h2>Segmentation that adapts during treatment</h2><p>{{ prog.lead }}</p></div>
+    <div class="head"><h2>Segmentation across treatment sessions</h2><p>{{ prog.lead }}</p></div>
     <div class="story__in">
       <div class="story__fig">
         <canvas id="story" data-src="{{ '/assets/anatomy/' | relative_url }}" width="1200" height="860" role="img" aria-label="One CT slice through the abdomen, shown at each of the five steps."></canvas>

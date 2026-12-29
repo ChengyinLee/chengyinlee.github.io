@@ -7,7 +7,7 @@
   authors: "Chengyin Li, Qisheng He, Doris N. Rusu, Rafi Ibn Sultan, Anna Lavrova, Anthony Doemer, Eric A. Mellon, Dongxiao Zhu, Kundan S. Thind"
   venue: "AAAI 2027, to appear"
   role: "First and co-corresponding author"
-  claim: "Earlier contours help, but models need safeguards"
+  claim: "Earlier contours can help or hurt segmentation"
   result: "We compare three ways to add an earlier contour to a network. The two designs that can reduce its influence showed no meaningful drop below the image-only model, even when the contour was shifted or missing."
   image: "/images/papers/prioradapt.webp"
   image_size: [2400, 591]
@@ -30,8 +30,8 @@
   authors: "Chengyin Li, Doris N. Rusu, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Anthony Doemer, Dongxiao Zhu, Parag J. Parikh, Kundan Thind"
   venue: "Medical Physics 2026"
   role: "First author"
-  claim: "Earlier treatment sessions improve today’s segmentation"
-  result: "The network uses an earlier scan and its contours to segment abdominal organs on today’s MR scan. It takes under 1.6 seconds and needs no retraining for each patient."
+  claim: "Scans from earlier sessions improve organ segmentation on MR"
+  result: "The network also takes an earlier scan and its contours as input. This helped both network types we tested, and it needs no retraining for each patient."
   image: "/images/papers/crossfraction.webp"
   image_size: [2000, 991]
   alt: "Method diagram: the current scan and the supporting scan with its contours follow two paths through a U-shaped network, joined by fusion blocks at every level."
@@ -55,7 +55,7 @@
   venue: "WACV 2025"
   role: "First author"
   claim: "One model can segment CT and MR without paired scans"
-  result: "Text prompts tell the network which type of scan it is seeing, and training alternates between CT and MR."
+  result: "A text embedding tells the network which type of scan it is seeing, and training alternates between unpaired CT and MR scans."
   image: "/images/papers/mulmodseg.webp"
   thumb: "/images/papers/mulmodseg-part.webp"   # the part shown on the card; a click opens the whole figure
   thumb_size: [890, 600]

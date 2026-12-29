@@ -1,5 +1,5 @@
 # Research program: the treatment-day figure and the future directions on the home page.
-lead: "Radiotherapy is often given over several sessions, and organs move and change shape between them. I study how earlier scans and contours can guide the segmentation of each new scan, and how to limit their influence when they no longer match."
+lead: "Radiotherapy is often given over several sessions, and organs move and change shape between them. The question is how much a model should rely on the earlier contours when it segments a new scan."
 steps:
   - art: prior
     title: "Start from an earlier session"
@@ -23,14 +23,14 @@ steps:
 loop: "The approved contours can then guide the next session"
 directions:
   - title: "Generalization across hospitals"
-    text: "Validate models on new scanners, hospitals and tumor sites, and train across institutions without moving patient data."
+    text: "How well do models work on new scanners, hospitals and tumor sites, and how can hospitals train them together without sharing patient data?"
   - title: "Support for treatment decisions"
-    text: "Combine imaging with clinical and molecular data to help guide treatment."
-  - title: "More focused clinician review"
-    text: "Show reviewers which contours need a closer look, and why."
+    text: "How can imaging be combined with clinical and molecular data to help guide treatment?"
+  - title: "Clinician review of AI contours"
+    text: "How can a model show clinicians which contours need a closer look, and why?"
 # One line under the three research questions: work outside radiotherapy.
 also:
-  - { name: "miRNA biomarkers in pediatrics", href: "https://doi.org/10.1038/s41390-022-02206-5" }
-  - { name: "COVID-19 triage from chest X-rays", href: "https://doi.org/10.1109/BIBM49941.2020.9313217" }
+  - { name: "a review of miRNA biomarkers in pediatrics", href: "https://doi.org/10.1038/s41390-022-02206-5" }
+  - { name: 'COVID-19 triage from chest <span style="white-space:nowrap">X-rays</span>', href: "https://doi.org/10.1109/BIBM49941.2020.9313217" }
   - { name: "spatial reasoning in vision-language models", href: "https://arxiv.org/abs/2609.38716" }
   - { name: "federated learning", href: "https://openreview.net/forum?id=4uRlbSNevR" }

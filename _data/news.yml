@@ -13,7 +13,7 @@
   text: "<strong>PriorAdapt</strong> accepted to <strong>AAAI 2027</strong>."
   card: "AAAI 2027"
   art: contour
-  short: "PriorAdapt accepted: safer use of earlier contours in segmentation."
+  short: "PriorAdapt accepted: when earlier contours help segmentation, and when they hurt."
   links: [{ name: "PriorAdapt", href: "#paper-prioradapt" }]
 - date: "2026.08"
   text: "<strong>MedPlex</strong> accepted to <strong>BMVC 2026</strong>."

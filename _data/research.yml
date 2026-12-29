@@ -1,19 +1,19 @@
 - area: "Medical imaging and foundation models"
-  title: "Can one model segment many organs on both CT and MR?"
-  text: "Transformer and foundation-model methods for 2D and 3D scans."
+  title: "How can one model segment organs on CT and MR?"
+  text: "Transformers and foundation models that learn from unpaired scans, automatic prompts and organ boundaries."
   papers:
-    - { name: "FocalUNETR", href: "#paper-focalunetr" }
     - { name: "MulModSeg", href: "#paper-mulmodseg" }
     - { name: "AutoProSAM", href: "#paper-autoprosam" }
+    - { name: "FocalUNETR", href: "#paper-focalunetr" }
 - area: "AI for radiotherapy"
-  title: "How can a model use earlier scans safely?"
-  text: "Use them when they match today’s anatomy, and rely on today’s scan when they do not."
+  title: "When should a model rely on a patient’s earlier scans?"
+  text: "Networks that use earlier scans and contours, and designs that reduce their influence when they are unreliable."
   papers:
     - { name: "PriorAdapt", href: "#paper-prioradapt" }
     - { name: "Cross-Fraction", href: "#paper-cross-fraction" }
 - area: "Trustworthy AI"
-  title: "Can we explain a model’s predictions and test whether they are fair?"
-  text: "Explainability and fairness methods for transformers."
+  title: "How can we explain a model’s predictions and reduce its bias?"
+  text: "Attribution methods for transformers, and debiased self-attention for fairer predictions."
   papers:
-    - { name: "FairViT", href: "https://arxiv.org/abs/2301.13803" }
     - { name: "AttCAT", href: "https://proceedings.neurips.cc/paper_files/paper/2022/file/20e45668fefa793bd9f2edf19be12c4b-Paper-Conference.pdf" }
+    - { name: "FairViT", href: "https://arxiv.org/abs/2301.13803" }
