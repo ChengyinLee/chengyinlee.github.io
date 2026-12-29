@@ -82,7 +82,7 @@
   function at(e) { var b = cv.getBoundingClientRect(), k = b.width / W * cam.s; return { x: cam.x + (e.clientX - b.left - b.width / 2) / k, y: cam.y + (e.clientY - b.top - b.height / 2) / k }; }
 
   Promise.all([fetch(base + 'slice.json').then(function (r) { return r.json(); }), new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = base + 'slice.webp'; })]).then(function (r) {
-    img = r[1];
+    img = r[1]; list.classList.add('is-live');
     parts = r[0].parts.map(function (p, k) { var c = centre(p.p), len = 0; for (var i = 0; i < p.p.length; i += 2) len += Math.hypot(p.p[(i + 2) % p.p.length] - p.p[i], p.p[(i + 3) % p.p.length] - p.p[i + 1]); return { n: p.n, a: p.a, k: k, c: c, len: len, col: COL[p.n] || '#ccc', bone: p.n === 'spine' || p.n === 'ribs', path: smooth(p.p), old: smooth(earlier(p.p, k + 1)), raw: p.p }; });
     kid = parts.filter(function (p) { return p.n === 'kidneys'; }).sort(function (a, b) { return b.c[0] - a.c[0]; })[0]; kid.dense = dense(kid.raw, 7);
     // attention-like patches: strongest along the liver and kidney edges

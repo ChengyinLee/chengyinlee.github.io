@@ -47,16 +47,10 @@
   </script>
 </head>
 <body>
-{% capture ic_mail %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>{% endcapture %}
-{% capture ic_scholar %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/></svg>{% endcapture %}
-{% capture ic_linkedin %}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>{% endcapture %}
-{% capture ic_github %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>{% endcapture %}
-{% capture ic_cv %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>{% endcapture %}
-{% capture ic_dblp %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h13M4 12h16M4 18h10"/></svg>{% endcapture %}
 
 <a class="skip" href="#about">Skip to content</a>
 <header class="rail" id="rail">
-  <a class="rail__id" href="#top"><img src="{{ author.avatar | relative_url }}" alt="" width="52" height="52"><span><strong>{{ author.name }}</strong><small>Henry Ford Health</small></span></a>
+  <a class="rail__id" href="#top"><img src="{{ author.avatar | relative_url }}" alt="" width="44" height="44"><strong>{{ author.name }}</strong></a>
   <nav class="rail__nav" id="navlinks" aria-label="Sections">
     <span class="rail__mark" id="railMark" aria-hidden="true"></span>
     <a href="#top">Home</a>
@@ -70,9 +64,6 @@
     <a href="#contact">Contact</a>
   </nav>
   <div class="rail__foot">
-    <a href="{{ author.googlescholar }}" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar">{{ ic_scholar }}</a>
-    <a href="https://github.com/{{ author.github }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">{{ ic_github }}</a>
-    <a href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">{{ ic_linkedin }}</a>
     <button class="theme" id="themeToggle" type="button" aria-label="Switch between light and dark" title="Light or dark">
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
@@ -88,23 +79,13 @@
       <h1>{{ author.name }}{% if author.name_cn %} <span lang="zh">{{ author.name_cn }}</span>{% endif %}</h1>
       <p class="hero__title">{{ author.title }}</p>
       <p class="hero__aff">{{ author.affiliation }}</p>
-      <p class="hero__blurb">{{ author.blurb }}</p>
       {% if author.availability and author.availability != "" %}<p class="hero__avail">{{ author.availability }}</p>{% endif %}
       <div class="links">
-        <a class="pill pill--main" href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">{{ ic_cv }}Curriculum Vitae</a>
-        <a class="pill" href="mailto:{{ author.email }}">{{ ic_mail }}Email</a>
-        <a class="pill" href="{{ author.googlescholar }}" target="_blank" rel="noopener">{{ ic_scholar }}Google Scholar</a>
-        {% if author.github %}<a class="pill" href="https://github.com/{{ author.github }}" target="_blank" rel="noopener">{{ ic_github }}GitHub</a>{% endif %}
-        <a class="pill" href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener">{{ ic_linkedin }}LinkedIn</a>
-        {% if author.dblp %}<a class="pill" href="{{ author.dblp }}" target="_blank" rel="noopener">{{ ic_dblp }}DBLP</a>{% endif %}
-        {% if author.orcid %}<a class="pill" href="{{ author.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}
+        <a class="pill pill--main" href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">Curriculum Vitae</a>
+        <a class="pill" href="mailto:{{ author.email }}">Email</a>
       </div>
-      {% if m.show %}<dl class="stats">
-        <div><dd id="total_cit">{{ m.citations }}</dd><dt>citations</dt></div>
-        <div><dd>{{ m.hindex }}</dd><dt>h-index</dt></div>
-        <div><dd>{{ m.i10index }}</dd><dt>i10-index</dt></div>
-        <p>Google Scholar, {{ m.updated }}</p>
-      </dl>{% endif %}
+      <p class="more"><a href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>{% if author.github %}<a href="https://github.com/{{ author.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}<a href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></p>
+      {% if m.show %}<p class="stats"><span><b id="total_cit">{{ m.citations }}</b> citations</span> <span>h-index <b>{{ m.hindex }}</b></span> <span>i10-index <b>{{ m.i10index }}</b></span><br>Google Scholar, {{ m.updated }}</p>{% endif %}
     </div>
     <div class="scene">
       <div class="atlas" id="atlas" data-src="{{ '/assets/anatomy/' | relative_url }}">
@@ -113,35 +94,35 @@
       </div>
       <div class="scene__side">
         <div class="organs" id="atlasLegend" role="group" aria-label="Show one organ">
-          {% assign organs = "Lungs|lungs airway|8cc6e2,Heart|heart|e07f87,Arteries|arteries|e58a84,Veins|veins|7f9edb,Liver|liver|ea917b,Spleen|spleen|b085bc,Stomach|stomach esophagus|f0a3b3,Pancreas|pancreas|e0c566,Kidneys|kidneys adrenals|eeb565,Colon|colon|6fbcb1,Small bowel|bowel|9ed3c6,Bladder|bladder|82bbe0" | split: "," %}
+          {% assign organs = "Lungs|lungs airway|8cc6e2,Heart|heart|e07f87,Liver|liver|ea917b,Spleen|spleen|b085bc,Stomach|stomach esophagus|f0a3b3,Pancreas|pancreas|e0c566,Kidneys|kidneys adrenals|eeb565,Colon|colon|6fbcb1,Bladder|bladder|82bbe0" | split: "," %}
           {% for o in organs %}{% assign q = o | split: "|" %}<button type="button" data-parts="{{ q[1] }}" aria-pressed="false" style="--c:#{{ q[2] }}">{{ q[0] }}</button>{% endfor %}
         </div>
         <input type="range" id="atlasSlice" min="0" max="405" value="250" aria-label="Scan position, from hips to neck">
       </div>
-      <p class="scene__note"><button type="button" id="atlasPlay" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M4 2.5v11l9-5.5z"/></svg><span>Pause</span></button> A real CT scan. Drag to turn it, or pick an organ. <a href="#credits">Source</a></p>
+      <p class="scene__note"><button type="button" id="atlasPlay" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M4 2.5v11l9-5.5z"/></svg><span>Pause</span></button> A real CT scan. Drag to turn it. <a href="#credits">Source</a></p>
     </div>
   </section>
 
-  <section class="band about" id="about">
-    <img class="about__photo" src="{{ author.avatar | relative_url }}" alt="Portrait of {{ author.name }}" width="280" height="280">
-    <div class="about__text"><h2>About</h2>{{ content }}</div>
+  <section class="band split about" id="about">
+    <div class="split__side"><h2>About</h2><img class="about__photo" src="{{ author.avatar | relative_url }}" alt="Portrait of {{ author.name }}" width="148" height="148"></div>
+    <div class="about__text">{{ content }}</div>
   </section>
 
   {% assign prog = site.data.program %}
-  <section class="story" id="research">
+  <section class="band story" id="research">
+    <div class="head"><h2>One treatment, many scans</h2><p>{{ prog.lead }}</p></div>
     <div class="story__in">
-      <div class="story__head"><h2>One treatment, many scans</h2><p>{{ prog.lead }}</p></div>
       <div class="story__fig">
         <canvas id="story" data-src="{{ '/assets/anatomy/' | relative_url }}" width="1200" height="860" role="img" aria-label="One CT slice through the abdomen, shown at each of the five steps."></canvas>
         <div class="story__trust" id="trust" hidden><label for="trustShift">Move the earlier contour</label><input type="range" id="trustShift" min="-100" max="100" value="34"><p id="trustText" role="status"></p></div>
       </div>
       <ol class="steps" id="steps">
         {% for s in prog.steps %}
-        <li data-step="{{ s.art }}"{% if forloop.first %} class="is-on"{% endif %}><h3><button type="button"{% if forloop.first %} aria-current="step"{% endif %}>{{ s.title }}</button></h3><p>{{ s.text }}{% if s.papers %} <span class="refs">{% for p in s.papers %}<a href="{{ p.href }}"{% unless p.href contains '#' %} target="_blank" rel="noopener"{% endunless %}>{{ p.name }}</a>{% endfor %}</span>{% endif %}</p></li>
+        <li data-step="{{ s.art }}"{% if forloop.first %} class="is-on"{% endif %}><h3><button type="button"{% if forloop.first %} aria-current="step"{% endif %}>{{ s.title }}</button></h3><p><span class="steps__in">{{ s.text }}{% if s.papers %} <span class="refs">{% for p in s.papers %}<a href="{{ p.href }}"{% unless p.href contains '#' %} target="_blank" rel="noopener"{% endunless %}>{{ p.name }}</a>{% endfor %}</span>{% endif %}</span></p></li>
         {% endfor %}
       </ol>
-      <p class="story__note">{{ prog.loop }}. This figure illustrates the idea on a public CT scan; it does not show results from my models.</p>
     </div>
+    <p class="story__note">{{ prog.loop }}. This figure illustrates the idea on a public CT scan; it does not show results from my models.</p>
   </section>
 
   <section class="band areas" id="areas">
@@ -152,14 +133,14 @@
         <div class="area__art area__art--{{ forloop.index }}"><img src="{{ '/assets/anatomy/area' | append: forloop.index | append: '.webp' | relative_url }}" alt="" loading="lazy" width="800" height="560"></div>
         <h3>{{ r.title }}</h3>
         <p>{{ r.text }}</p>
-        {% if r.papers %}<p class="refs">{% for p in r.papers %}<a href="{{ p.href }}"{% unless p.href contains '#' %} target="_blank" rel="noopener"{% endunless %}>{{ p.name }}</a>{% endfor %}</p>{% endif %}
       </article>
       {% endfor %}
     </div>
-    <div class="next">
-      <h2>Where this is going</h2>
-      <ul>{% for d in prog.directions %}<li><h3>{{ d.title }}</h3><p>{{ d.text }}</p></li>{% endfor %}</ul>
-    </div>
+  </section>
+
+  <section class="band next">
+    <h2>Where this is going</h2>
+    <ul>{% for d in prog.directions %}<li><h3>{{ d.title }}</h3><p>{{ d.text }}</p></li>{% endfor %}</ul>
   </section>
 
   <section class="band papers" id="papers">
@@ -177,9 +158,9 @@
           <p>{{ f.result }}</p>
           <p class="feat__authors">{{ f.authors | replace: 'Chengyin Li', '<strong class="me">Chengyin Li</strong>' }}</p>
           <div class="links">
-            {% if f.paper %}<a class="pill pill--s" href="{{ f.paper }}" target="_blank" rel="noopener" aria-label="Paper: {{ f.name }}">Paper</a>{% endif %}
-            {% if f.code %}<a class="pill pill--s" href="{{ f.code }}" target="_blank" rel="noopener" aria-label="Code: {{ f.name }}">Code</a>{% endif %}
-            <button class="pill pill--s" type="button" data-bib="bib-{{ f.id }}" aria-expanded="false" aria-controls="bib-{{ f.id }}" aria-label="BibTeX: {{ f.name }}">BibTeX</button>
+            {% if f.paper %}<a class="tl" href="{{ f.paper }}" target="_blank" rel="noopener" aria-label="Paper: {{ f.name }}">Paper</a>{% endif %}
+            {% if f.code %}<a class="tl" href="{{ f.code }}" target="_blank" rel="noopener" aria-label="Code: {{ f.name }}">Code</a>{% endif %}
+            <button class="tl" type="button" data-bib="bib-{{ f.id }}" aria-expanded="false" aria-controls="bib-{{ f.id }}" aria-label="BibTeX: {{ f.name }}">BibTeX</button>
           </div>
           <div class="bib" id="bib-{{ f.id }}" hidden>
             <pre tabindex="0">{{ f.bibtex | escape }}</pre>
@@ -195,13 +176,13 @@
     <h2>News</h2>
     <div>
       <ul class="news">
-        {% for item in site.data.news limit:6 %}<li><time>{{ item.date }}</time><span>{{ item.text }}</span></li>{% endfor %}
+        {% for item in site.data.news limit:4 %}<li><time>{{ item.date }}</time><span>{{ item.text }}</span></li>{% endfor %}
       </ul>
-      {% if site.data.news.size > 6 %}
+      {% if site.data.news.size > 4 %}
       <ul class="news" id="newsMore" hidden>
-        {% for item in site.data.news offset:6 %}<li><time>{{ item.date }}</time><span>{{ item.text }}</span></li>{% endfor %}
+        {% for item in site.data.news offset:4 %}<li><time>{{ item.date }}</time><span>{{ item.text }}</span></li>{% endfor %}
       </ul>
-      <button class="textbtn" type="button" data-more="newsMore" aria-expanded="false" aria-controls="newsMore" data-less="Show the latest six">Show all {{ site.data.news.size }} updates</button>
+      <button class="textbtn" type="button" data-more="newsMore" aria-expanded="false" aria-controls="newsMore" data-less="Show fewer">Show all {{ site.data.news.size }} updates</button>
       {% endif %}
     </div>
   </section>
@@ -240,6 +221,7 @@
         </div>
         {% endfor %}
       </div>
+      <button class="textbtn" type="button" id="pubAll" aria-expanded="false" aria-controls="fullList" hidden>Show all {{ n }} papers</button>
     </div>
   </section>
 
@@ -276,17 +258,10 @@
 
   <footer class="foot" id="contact">
     <div class="foot__in">
-      <div>
-        <p class="foot__lead">{{ author.contact_line | default: "Contact" }}</p>
-        <p class="foot__mail"><a href="mailto:{{ author.email }}">{{ author.email }}</a>{% if author.email_personal %}<a href="mailto:{{ author.email_personal }}">{{ author.email_personal }}</a>{% endif %}</p>
-        <div class="links">
-          <a class="pill" href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">{{ ic_cv }}CV</a>
-          <a class="pill" href="{{ author.googlescholar }}" target="_blank" rel="noopener">{{ ic_scholar }}Google Scholar</a>
-          {% if author.github %}<a class="pill" href="https://github.com/{{ author.github }}" target="_blank" rel="noopener">{{ ic_github }}GitHub</a>{% endif %}
-          <a class="pill" href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener">{{ ic_linkedin }}LinkedIn</a>
-          {% if author.dblp %}<a class="pill" href="{{ author.dblp }}" target="_blank" rel="noopener">{{ ic_dblp }}DBLP</a>{% endif %}
-        </div>
-      </div>
+      <h2>Contact</h2>
+      <p class="foot__lead">{{ author.contact_line | default: "" }}</p>
+      <p class="foot__mail"><a href="mailto:{{ author.email }}">{{ author.email }}</a>{% if author.email_personal %}<a href="mailto:{{ author.email_personal }}">{{ author.email_personal }}</a>{% endif %}</p>
+      <p class="more"><a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">CV</a><a href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>{% if author.github %}<a href="https://github.com/{{ author.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}<a href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% if author.dblp %}<a href="{{ author.dblp }}" target="_blank" rel="noopener">DBLP</a>{% endif %}{% if author.orcid %}<a href="{{ author.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}</p>
       <p class="foot__fine" id="credits">CT scan and organ outlines: one anonymous case from the public <a href="https://doi.org/10.5281/zenodo.10047263" target="_blank" rel="noopener">TotalSegmentator dataset</a> (Wasserthal et al., <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), cropped to the trunk and turned into 3D surfaces. The outlines are the dataset’s own labels.<br>© {{ site.time | date: '%Y' }} {{ author.name }}, {{ author.location }}. Updated {{ m.updated }}.</p>
     </div>
   </footer>

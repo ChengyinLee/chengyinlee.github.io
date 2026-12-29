@@ -66,18 +66,28 @@
       years.hidden=false;
     }
     var hit=function(li,f){return f==='all'||li.getAttribute('data-topics').split(' ').indexOf(f)>-1;};
-    var btns=[].slice.call(bar.querySelectorAll('[data-filter]'));
+    var btns=[].slice.call(bar.querySelectorAll('[data-filter]')), more=document.getElementById('pubAll'), open=false, now='all', FEW=6;
+    var show=function(){ // the full list stays folded until someone asks for it
+      var n=0;
+      pubs.forEach(function(li){var on=hit(li,now);li.hidden=!on||(now==='all'&&!open&&n>=FEW);if(on)n++;});
+      dots.forEach(function(d){d[0].classList.toggle('is-off',!hit(d[1],now));});
+      document.querySelectorAll('#fullList .pubgroup').forEach(function(g){g.hidden=!g.querySelector('.pub:not([hidden])');});
+      status.textContent=now==='all'?'':'Showing '+n+' of '+pubs.length+' papers';
+      if(more){more.hidden=now!=='all'||open;more.setAttribute('aria-expanded',open?'true':'false');}
+    };
+    var unfold=function(){open=true;show();};
     btns.forEach(function(b){
       var f=b.getAttribute('data-filter');
       b.appendChild(document.createTextNode(' ('+pubs.filter(function(li){return hit(li,f);}).length+')'));
       b.addEventListener('click',function(){
         btns.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
-        var n=0;
-        pubs.forEach(function(li){var on=hit(li,f);li.hidden=!on;if(on)n++;});dots.forEach(function(d){d[0].classList.toggle('is-off',!hit(d[1],f));});
-        document.querySelectorAll('#fullList .pubgroup').forEach(function(g){g.hidden=!g.querySelector('.pub:not([hidden])');});
-        status.textContent=f==='all'?'':'Showing '+n+' of '+pubs.length+' papers';
+        now=f;show();
       });
     });
+    dots.forEach(function(d){d[0].addEventListener('click',function(){if(d[1].hidden){now='all';btns.forEach(function(o,i){o.setAttribute('aria-pressed',i?'false':'true');});unfold();}});});
+    if(more)more.addEventListener('click',unfold);
+    addEventListener('beforeprint',unfold);
+    if(/^#pub-/.test(location.hash)){unfold();var to=document.getElementById(location.hash.slice(1));if(to)to.scrollIntoView();}else show();
     bar.hidden=false;
   }
 
