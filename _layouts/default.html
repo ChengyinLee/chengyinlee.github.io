@@ -277,7 +277,7 @@
       {% if author.bio %}<div class="bio">
         <h3 class="sub">Short bio for talks</h3>
         <p class="plain" id="bio">{{ author.bio }}</p>
-        <p class="more"><button class="tl" type="button" data-copy="bio">Copy bio</button><a href="{{ '/images/chengyin_web.png' | relative_url }}" download="chengyin_li.png">Download photo</a></p>
+        <p class="more"><button class="tl" type="button" data-copy="bio">Copy bio</button></p>
       </div>{% endif %}
       </div>
       <p class="foot__fine" id="credits">CT scan and organ outlines: one anonymous case from the public <a href="https://doi.org/10.5281/zenodo.10047263" target="_blank" rel="noopener">TotalSegmentator dataset</a> (Wasserthal et al., <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), cropped to the trunk and turned into 3D surfaces. The outlines are the dataset’s own labels.<br>© {{ site.time | date: '%Y' }} {{ author.name }}, {{ author.location }}. Updated {{ m.updated }}.</p>
