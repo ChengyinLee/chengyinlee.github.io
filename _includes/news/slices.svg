@@ -1,0 +1,5 @@
+<svg class="art" viewBox="0 0 360 170" aria-hidden="true" focusable="false">
+<g class="art__now"><path class="art__plate" d="M172,81Q180,77 188,81L290,115Q299,119 290,123L188,157Q180,161 172,157L70,123Q61,119 70,115Z"/><ellipse class="o1" cx="138" cy="119" rx="32" ry="13"/><ellipse class="o2" cx="216" cy="111" rx="23" ry="9"/><ellipse class="o3" cx="190" cy="137" rx="16" ry="7"/></g>
+<path class="art__dash" d="M138,55V119M216,47V111M190,73V137"/>
+<g class="art__before"><path class="art__plate" d="M172,17Q180,13 188,17L290,51Q299,55 290,59L188,93Q180,97 172,93L70,59Q61,55 70,51Z"/><ellipse class="o1" cx="138" cy="55" rx="32" ry="13"/><ellipse class="o2" cx="216" cy="47" rx="23" ry="9"/><ellipse class="o3" cx="190" cy="73" rx="16" ry="7"/></g>
+</svg>

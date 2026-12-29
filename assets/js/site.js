@@ -40,9 +40,10 @@
     });
   });
   document.querySelectorAll('[data-copy]').forEach(function(btn){
+    var label=btn.textContent;
     btn.addEventListener('click',function(){
-      var pre=document.getElementById(btn.getAttribute('data-copy')).querySelector('pre');
-      function say(t){btn.textContent=t;setTimeout(function(){btn.textContent='Copy BibTeX';},2500);}
+      var box=document.getElementById(btn.getAttribute('data-copy')), pre=box.querySelector('pre')||box;
+      function say(t){btn.textContent=t;setTimeout(function(){btn.textContent=label;},2500);}
       function pick(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);say('Selected. Press copy.');}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pre.textContent.trim()).then(function(){say('Copied');},pick);}else{pick();}
     });

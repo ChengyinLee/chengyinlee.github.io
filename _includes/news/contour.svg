@@ -1,0 +1,4 @@
+<svg class="art" viewBox="0 0 360 170" aria-hidden="true" focusable="false">
+<ellipse class="art__body" cx="180" cy="87" rx="140" ry="70"/><ellipse class="art__soft" cx="98" cy="84" rx="27" ry="34"/><ellipse class="art__soft" cx="274" cy="92" rx="18" ry="26"/>
+<path class="art__organ" d="M150,96C146,70 170,50 200,52C228,53 246,70 243,92C240,112 222,120 204,117C190,115 186,124 172,122C160,120 152,110 150,96Z"/><path class="art__dash art__prior" d="M150,96C146,70 170,50 200,52C228,53 246,70 243,92C240,112 222,120 204,117C190,115 186,124 172,122C160,120 152,110 150,96Z"/>
+</svg>

@@ -106,7 +106,8 @@
     {% assign cards = site.data.news | where_exp: "x", "x.card" %}
     <div class="cards">
       {% for c in cards limit:3 %}
-      <article class="card card--{{ c.topic }}">
+      <article class="card card--{{ forloop.index }}">
+        {% if c.art %}{% capture art %}news/{{ c.art }}.svg{% endcapture %}{% include {{ art }} %}{% endif %}
         <time>{{ c.date }}</time>
         <h3>{{ c.card }}</h3>
         <p>{{ c.short }}</p>
@@ -261,10 +262,19 @@
 
   <footer class="foot" id="contact">
     <div class="foot__in">
+      <div class="contact">
+      <div>
       <h2>Contact</h2>
       <p class="foot__lead">{{ author.contact_line | default: "" }}</p>
       <p class="foot__mail"><a href="mailto:{{ author.email }}">{{ author.email }}</a>{% if author.email_personal %}<a href="mailto:{{ author.email_personal }}">{{ author.email_personal }}</a>{% endif %}</p>
       <p class="more"><a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">CV</a><a href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>{% if author.github %}<a href="https://github.com/{{ author.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}<a href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% if author.dblp %}<a href="{{ author.dblp }}" target="_blank" rel="noopener">DBLP</a>{% endif %}{% if author.orcid %}<a href="{{ author.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}</p>
+      </div>
+      {% if author.bio %}<div class="bio">
+        <h3 class="sub">Short bio for talks</h3>
+        <p class="plain" id="bio">{{ author.bio }}</p>
+        <p class="more"><button class="tl" type="button" data-copy="bio">Copy bio</button><a href="{{ '/images/chengyin_web.png' | relative_url }}" download="chengyin_li.png">Download photo</a></p>
+      </div>{% endif %}
+      </div>
       <p class="foot__fine" id="credits">CT scan and organ outlines: one anonymous case from the public <a href="https://doi.org/10.5281/zenodo.10047263" target="_blank" rel="noopener">TotalSegmentator dataset</a> (Wasserthal et al., <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), cropped to the trunk and turned into 3D surfaces. The outlines are the dataset’s own labels.<br>© {{ site.time | date: '%Y' }} {{ author.name }}, {{ author.location }}. Updated {{ m.updated }}.</p>
     </div>
   </footer>

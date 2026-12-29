@@ -1,26 +1,27 @@
 # Reverse-chronological news feed. `text` may contain inline HTML.
-# An item with `card` is shown as a large card at the top (use three): the card name, one short line, and links.
+# An item with `card` is shown as a large card at the top (use three): the card name, one short line, links,
+# and `art`, a drawing from _includes/news (blocks, contour or slices).
 - date: "2026.12"
   icon: "🎉"
   text: "Two papers accepted to <strong>ICLR 2027</strong>: SpatialCORE and Soft Spatial Reasoning."
   card: "ICLR 2027"
+  art: blocks
   short: "Two papers accepted, on spatial reasoning in vision-language models."
-  topic: foundation
   links: [{ name: "SpatialCORE", href: "https://arxiv.org/abs/2609.38716" }, { name: "Soft Spatial Reasoning", href: "https://arxiv.org/abs/2609.38717" }]
 - date: "2026.12"
   icon: "🎉"
   text: "<strong>PriorAdapt</strong> accepted to <strong>AAAI 2027</strong>."
   card: "AAAI 2027"
+  art: contour
   short: "PriorAdapt accepted: how a network can use an earlier contour safely."
-  topic: medical
   links: [{ name: "PriorAdapt", href: "#paper-prioradapt" }]
 - date: "2026.08"
   text: "<strong>MedPlex</strong> accepted to <strong>BMVC 2026</strong>."
 - date: "2026.08"
   text: "Paper accepted to <strong>Medical Physics</strong>: Cross-Fraction Prior Learning for organ-at-risk segmentation in abdominal MR-guided radiotherapy."
   card: "Medical Physics"
+  art: slices
   short: "Two papers accepted: organs for MR-guided treatment, and a heart artery in 3D."
-  topic: medical
   links: [{ name: "Cross-Fraction", href: "#paper-cross-fraction" }, { name: "Heart artery", href: "https://doi.org/10.1002/mp.70653" }]
 - date: "2026.08"
   text: "Paper accepted to <strong>Medical Physics</strong>: a Neighborhood Attention Transformer for 3D segmentation of the left anterior descending artery."
