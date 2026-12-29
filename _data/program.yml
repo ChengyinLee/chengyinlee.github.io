@@ -28,3 +28,9 @@ directions:
     text: "Combine imaging with clinical and molecular data to help guide treatment."
   - title: "More focused clinician review"
     text: "Show reviewers which contours need a closer look, and why."
+# One line under the three research questions: work outside radiotherapy.
+also:
+  - { name: "miRNA biomarkers in pediatrics", href: "https://doi.org/10.1038/s41390-022-02206-5" }
+  - { name: "COVID-19 triage from chest X-rays", href: "https://doi.org/10.1109/BIBM49941.2020.9313217" }
+  - { name: "spatial reasoning in vision-language models", href: "https://arxiv.org/abs/2609.38716" }
+  - { name: "federated learning", href: "https://openreview.net/forum?id=4uRlbSNevR" }

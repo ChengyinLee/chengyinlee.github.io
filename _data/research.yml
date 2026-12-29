@@ -1,11 +1,11 @@
-- area: "Segmentation and foundation models"
+- area: "Medical imaging and foundation models"
   title: "Can one model segment many organs on both CT and MR?"
   text: "Transformer and foundation-model methods for 2D and 3D scans."
   papers:
     - { name: "FocalUNETR", href: "#paper-focalunetr" }
     - { name: "MulModSeg", href: "#paper-mulmodseg" }
     - { name: "AutoProSAM", href: "#paper-autoprosam" }
-- area: "Adaptive radiotherapy"
+- area: "AI for radiotherapy"
   title: "How can a model use earlier scans safely?"
   text: "Use them when they match today’s anatomy, and rely on today’s scan when they do not."
   papers:

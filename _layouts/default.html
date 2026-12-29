@@ -43,7 +43,7 @@
       "worksFor": { "@type": "Organization", "name": "Henry Ford Health", "department": { "@type": "Organization", "name": "Department of Radiation Oncology" } },
       "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ ed.org | jsonify }} },
       "award": {{ award.title | jsonify }},
-      "knowsAbout": ["Medical image segmentation", "Adaptive radiotherapy", "Medical foundation models", "Trustworthy AI"],
+      "knowsAbout": ["AI in healthcare", "Medical image segmentation", "Adaptive radiotherapy", "Medical foundation models", "Trustworthy AI"],
       "sameAs": [{{ author.googlescholar | jsonify }}, {{ "https://www.linkedin.com/in/" | append: author.linkedin | jsonify }}, {{ "https://github.com/" | append: author.github | jsonify }}, {{ author.dblp | jsonify }}{% if author.orcid %}, {{ author.orcid | jsonify }}{% endif %}],
       "subjectOf": [{% for f in site.data.featured %}{ "@type": "ScholarlyArticle", "headline": {{ f.title | jsonify }}, "author": [{% assign names = f.authors | split: ", " %}{% for a in names %}{ "@type": "Person", "name": {{ a | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if f.paper %}, "url": {{ f.paper | jsonify }}{% endif %} }{% unless forloop.last %}, {% endunless %}{% endfor %}]
     }
@@ -131,7 +131,23 @@
   </section>
 
   {% assign prog = site.data.program %}
-  <section class="band story" id="research">
+  <section class="band areas" id="research">
+    <h2>Research questions</h2>
+    <div class="areas__grid">
+      {% for r in site.data.research %}
+      <article class="area">
+        <div class="area__art area__art--{{ forloop.index }}"><img src="{{ '/assets/anatomy/area' | append: forloop.index | append: '.webp' | relative_url }}" alt="" loading="lazy" width="640" height="448"></div>
+        <p class="eyebrow">{{ r.area }}</p>
+        <h3>{{ r.title }}</h3>
+        <p>{{ r.text }}</p>
+        <p class="refs">{% for p in r.papers %}<a href="{{ p.href }}"{% unless p.href contains '#' %} target="_blank" rel="noopener"{% endunless %}>{{ p.name }}</a>{% endfor %}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="areas__also">Other work: {% for p in prog.also %}{% if forloop.last %}and {% endif %}<a href="{{ p.href }}" target="_blank" rel="noopener">{{ p.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}.</p>
+  </section>
+
+  <section class="band story" id="adaptive">
     <div class="head"><h2>Segmentation that adapts during treatment</h2><p>{{ prog.lead }}</p></div>
     <div class="story__in">
       <div class="story__fig">
@@ -145,21 +161,6 @@
       </ol>
     </div>
     <p class="story__note">{{ prog.loop }}. This figure is an illustration on a public CT scan, not output from my models.</p>
-  </section>
-
-  <section class="band areas" id="areas">
-    <h2>Research questions</h2>
-    <div class="areas__grid">
-      {% for r in site.data.research %}
-      <article class="area">
-        <div class="area__art area__art--{{ forloop.index }}"><img src="{{ '/assets/anatomy/area' | append: forloop.index | append: '.webp' | relative_url }}" alt="" loading="lazy" width="640" height="448"></div>
-        <p class="eyebrow">{{ r.area }}</p>
-        <h3>{{ r.title }}</h3>
-        <p>{{ r.text }}</p>
-        <p class="refs">{% for p in r.papers %}<a href="{{ p.href }}"{% unless p.href contains '#' %} target="_blank" rel="noopener"{% endunless %}>{{ p.name }}</a>{% endfor %}</p>
-      </article>
-      {% endfor %}
-    </div>
   </section>
 
   <section class="band next">

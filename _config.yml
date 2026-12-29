@@ -1,7 +1,7 @@
 # Site Settings
 title                    : "Chengyin Li"
 seo_title                : "Chengyin Li · AI Researcher, Radiation Oncology, Henry Ford Health"   # browser tab and search results
-description              : "Chengyin Li develops reliable AI for medical image segmentation and adaptive radiotherapy. AI Researcher, Department of Radiation Oncology, Henry Ford Health."
+description              : "Chengyin Li develops reliable AI for healthcare, with a focus on medical imaging and radiotherapy. AI Researcher, Department of Radiation Oncology, Henry Ford Health."
 url                      : "https://chengyinlee.github.io"
 repository               : "ChengyinLee/chengyinlee.github.io"
 lang                     : "en"
@@ -17,9 +17,9 @@ author:
   location         : "Detroit, MI, USA"
   avatar           : "/images/chengyin_portrait.webp"
   avatar_small     : "/images/chengyin_portrait-280.webp"   # same picture, 280 px, for the menu and About
-  blurb            : "I develop reliable AI for medical image segmentation and adaptive radiotherapy."   # the one sentence under the name
+  blurb            : "I develop reliable AI for healthcare, with a focus on medical imaging and radiotherapy."   # the one sentence under the name
   contact_line     : "I welcome questions about my work and ideas for collaboration."
-  bio              : "Chengyin Li, Ph.D., is an AI Researcher in the Department of Radiation Oncology at Henry Ford Health. Dr. Li develops deep learning methods for medical image segmentation and adaptive radiotherapy, with a focus on making reliable use of a patient’s earlier scans. This research also covers medical foundation models and the fairness and explainability of deep networks, with papers at AAAI, ICLR, CVPR, NeurIPS, ECCV and MICCAI, and in Medical Physics. Dr. Li received a Ph.D. in Computer Science from Wayne State University in 2024 and was honored that year with the Michael E. Conrad Award, the department’s highest honor."   # shown next to Contact, for talk hosts
+  bio              : "Chengyin Li, Ph.D., is an AI Researcher in the Department of Radiation Oncology at Henry Ford Health. Dr. Li develops reliable AI for healthcare, with a focus on medical imaging and radiotherapy. This research covers image segmentation, medical foundation models, vision-language models, and the fairness and explainability of deep networks, with papers at AAAI, ICLR, CVPR, NeurIPS, ECCV and MICCAI, and in Medical Physics. Dr. Li received a Ph.D. in Computer Science from Wayne State University in 2024 and was honored that year with the Michael E. Conrad Award, the department’s highest honor."   # shown next to Contact, for talk hosts
   availability     : ""   # one extra line under the title; empty hides it
   email            : "cli6@hfhs.org"
   email_personal   : "li.chengyin.csphd@gmail.com"
