@@ -195,7 +195,7 @@
     {% assign n = 0 %}{% for g in site.data.publications %}{% assign n = n | plus: g.items.size %}{% endfor %}
     <div class="split__side">
       <h2>All {{ n }} papers</h2>
-      <p>Each block is one paper. My name is shown in <span class="me">red</span>. See also <a href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a> and my <a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">CV</a>.</p>
+      <p>Each block in the chart is one paper. My name is in <span class="me">red</span>. See also <a href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a> and my <a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">CV</a>.</p>
     </div>
     <div>
       <div class="years" id="years" hidden></div>
@@ -203,7 +203,7 @@
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="first" aria-pressed="false">First author</button>
         <button type="button" data-filter="medical" aria-pressed="false" class="t-medical">Medical AI</button>
-        <button type="button" data-filter="foundation" aria-pressed="false" class="t-foundation">Foundation and vision-language models</button>
+        <button type="button" data-filter="foundation" aria-pressed="false" class="t-foundation">Foundation models</button>
         <button type="button" data-filter="trust" aria-pressed="false" class="t-trust">Trustworthy AI</button>
       </div>
       <p class="filters__status" id="pubStatus" role="status"></p>
@@ -214,10 +214,11 @@
           <ol class="pubs">
             {% for pub in g.items %}{% assign lead_author = pub.authors | split: ', ' | first %}
             <li class="pub" id="pub-{{ g.tag }}{{ forloop.index }}" data-year="{{ pub.year }}" data-topics="{{ pub.topics }}{% if lead_author == author.name %} first{% endif %}">
-              <span class="pub__tag">{{ g.tag }}{{ forloop.index }}</span>
+              <p class="pub__venue"><strong>{{ pub.short | default: pub.venue }}</strong> {{ pub.year }}</p>
               <div>
                 <h4>{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h4>
-                <p>{{ pub.authors | replace: 'Chengyin Li', '<strong class="me">Chengyin Li</strong>' }}. <em>{{ pub.venue }}</em>, {{ pub.year }}.{% if pub.note %} <b>{{ pub.note }}</b>{% endif %}{% if pub.preprint %} <a href="{{ pub.preprint }}" target="_blank" rel="noopener" aria-label="arXiv: {{ pub.title | escape }}">arXiv</a>{% endif %}{% if pub.code %} <a href="{{ pub.code }}" target="_blank" rel="noopener" aria-label="Code: {{ pub.title | escape }}">Code</a>{% endif %}</p>
+                <p>{{ pub.authors | replace: 'Chengyin Li', '<strong class="me">Chengyin Li</strong>' }}.{% if pub.short %} <em>{{ pub.venue }}</em>.{% endif %}</p>
+                {% if pub.note or pub.url or pub.preprint or pub.code %}<p class="pub__links">{% if pub.note %}<b>{{ pub.note }}</b>{% endif %}{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener" aria-label="Paper: {{ pub.title | escape }}">Paper</a>{% endif %}{% if pub.preprint %}<a href="{{ pub.preprint }}" target="_blank" rel="noopener" aria-label="arXiv: {{ pub.title | escape }}">arXiv</a>{% endif %}{% if pub.code %}<a href="{{ pub.code }}" target="_blank" rel="noopener" aria-label="Code: {{ pub.title | escape }}">Code</a>{% endif %}</p>{% endif %}
               </div>
             </li>
             {% endfor %}

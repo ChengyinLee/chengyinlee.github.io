@@ -1,4 +1,5 @@
 # Full categorized publication list (matches CV, newest-first within each group).
+# `short` is the label in the left column; add it when `venue` is long, and the full venue is then shown after the authors.
 # `topics` drives the filter buttons: medical, foundation, trust, other (space-separated).
 - group: "Peer-Reviewed Conferences & Proceedings"
   tag: "C"
@@ -63,6 +64,7 @@
       topics: "medical"
       authors: "Chengyin Li, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Yao Qiang, Kundan Thind, Dongxiao Zhu, Indrin Chetty"
       venue: "Int'l Conf. on Computers in Radiation Therapy (ICCR)"
+      short: "ICCR"
       year: 2024
       url: "https://www.iccr2024.org/papers/526351.pdf"
     - title: "FocalUNETR: A Focal Transformer for Boundary-aware Prostate Segmentation using CT Images"
@@ -142,6 +144,7 @@
       topics: "trust"
       authors: "Prashant Khanduri, Chengyin Li, Rafi Ibn Sultan, Aditi Sarker, Yao Qiang, Joerg Kliewer, Dongxiao Zhu"
       venue: "Transactions on Machine Learning Research (TMLR)"
+      short: "TMLR"
       year: 2026
       url: "https://openreview.net/pdf/5bbd1c8d4dc901aad896d7da28ad0eaf531efb4e.pdf"
     - title: "Enhancing CT Image Segmentation Accuracy Through Ensemble Loss Function Optimization"
@@ -169,11 +172,13 @@
       topics: "trust"
       authors: "Prashant Khanduri, Chengyin Li, Rafi Ibn Sultan, Yao Qiang, Joerg Kliewer, Dongxiao Zhu"
       venue: "ICML New Frontiers in Adversarial ML Workshop"
+      short: "ICML Workshop"
       year: 2023
     - title: "Saliency-guided Adversarial Training for Learning Generalizable Features with Applications to Medical Imaging Classification"
       topics: "medical trust"
       authors: "Xin Li, Yao Qiang, Chengyin Li, Sijia Liu, Dongxiao Zhu"
       venue: "ICML New Frontiers in Adversarial ML Workshop"
+      short: "ICML Workshop"
       year: 2022
 - group: "Conference Abstracts"
   tag: "A"
@@ -182,22 +187,26 @@
       topics: "medical"
       authors: "Chengyin Li, Rafi Ibn Sultan, Doris N. Rusu, Hassan Bagher-Ebadian, Anthony J. Doemer, Dongxiao Zhu, Parag Parikh, Kundan S. Thind"
       venue: "Joint AAPM | COMP Annual Meeting"
+      short: "AAPM | COMP"
       year: 2026
       note: "Snap Oral"
     - title: "Enhancing Adaptive Radiotherapy Segmentation with a 3D U-Net Framework and Prior Fraction Information"
       topics: "medical"
       authors: "Chengyin Li, Doris N. Rusu, Jennifer L. Dolan, Parag J. Parikh, Kundan S. Thind"
       venue: "AAPM Annual Meeting · Medical Physics 52(10)"
+      short: "AAPM"
       year: 2025
     - title: "NA-UNETR: A Neighborhood Attention Transformer Network for Enhanced 3D Segmentation of the Left Anterior Descending Artery"
       topics: "medical"
       authors: "Rafi Ibn Sultan, Chengyin Li, Ahmed I. Ghanem, Joshua P. Kim, Hassan Bagher-Ebadian, Dongxiao Zhu, Kundan S. Thind"
       venue: "AAPM Annual Meeting · Medical Physics 52(10)"
+      short: "AAPM"
       year: 2025
     - title: "Leveraging Prior Fractions to Improve Segmentation in Fractionated Adaptive Radiotherapy"
       topics: "medical"
       authors: "Chengyin Li, Doris Rusu, Jennifer Dolan, Parag J. Parikh, Kundan Thind"
       venue: "COMP Annual Scientific Meeting (ASM)"
+      short: "COMP"
       year: 2025
       note: "Oral"
 - group: "Preprints"
@@ -207,5 +216,6 @@
       topics: "medical foundation"
       authors: "Rafi Ibn Sultan, Hui Zhu, Chengyin Li, Dongxiao Zhu"
       venue: "arXiv:2503.23534"
+      short: "arXiv"
       year: 2025
       url: "https://arxiv.org/abs/2503.23534"
