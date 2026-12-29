@@ -47,14 +47,17 @@
     var d = Math.min(devicePixelRatio || 1, 2), r = cv.clientWidth, pw = Math.round(r * d), ph = Math.round(pw * .7167); if (cv.width !== pw) { cv.width = pw; cv.height = ph; }
     var k = cv.width / W * cam.s; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, cv.width, cv.height);
     g.setTransform(k, 0, 0, k, cv.width / 2 - cam.x * k, cv.height / 2 - cam.y * k); g.lineJoin = g.lineCap = 'round';
-    g.globalAlpha = w.ct; g.drawImage(img, 0, 0, W, H);
+    // the scan is dimmed inside the body only, so it looks the same on a light and on a dark panel
+    g.drawImage(img, 0, 0, W, H); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = 1 - w.ct; g.fillStyle = '#10171b'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
     var age = still ? 9 : (now - t0) / 1000;
     if (w.fill > .01) parts.forEach(function (p) { g.globalAlpha = w.fill * (p.bone ? .35 : 1) * Math.min(1, Math.max(0, age - .4 - p.k * .05)); g.fillStyle = p.col; g.fill(p.path); });
     if (w.seg > .01) parts.forEach(function (p) {
       var f = step === 'segment' ? Math.min(1, Math.max(0, age * .9 - p.k * .05)) : 1; if (!f) return;
       g.setLineDash([p.len * f, p.len]); stroke(p.path, p.col, p.bone ? 2.5 : 4.5, w.seg * (p.bone ? .55 : 1)); g.setLineDash([]);
     });
+    g.globalCompositeOperation = 'source-atop'; // the heat map stays inside the body
     if (w.heat > .01) heat.forEach(function (c) { var q = Math.min(1, Math.max(0, age * 1.6 - c.d * .0016)); g.globalAlpha = w.heat * q * c.v * .82; g.fillStyle = c.c; g.fillRect(c.x + 1.5, c.y + 1.5, 33, 33); });
+    g.globalCompositeOperation = 'source-over';
     if (w.prior > .01) { g.setLineDash([15 / cam.s, 11 / cam.s]); g.lineDashOffset = still ? 0 : -now * .012; parts.forEach(function (p) { if (!p.bone) stroke(p.old, AMBER, 4.5, w.prior); }); g.setLineDash([]); }
     if (w.check > .01) {
       g.globalAlpha = w.check * .16; g.fillStyle = kid.col; g.fill(kid.path); stroke(kid.path, '#ffffff', 4, w.check * .95);
@@ -62,12 +65,15 @@
       for (var i = 0; i < q.length; i += 4) { var x = q[i] + shift.x, y = q[i + 1] + shift.y, ok = Math.exp(-Math.pow(edge(kid.dense, x, y) / 17, 2)), j = (i + 2) % q.length; g.globalAlpha = w.check * (.45 + .55 * ok); g.strokeStyle = ok > .5 ? AMBER : '#93a1a7'; g.beginPath(); g.moveTo(x, y); g.lineTo(q[j] + shift.x, q[j + 1] + shift.y); g.stroke(); }
     }
     if (w.tag > .01) {
-      g.font = '600 ' + Math.max(25, 13 * W / Math.max(r, 1)) + 'px "Instrument Sans",sans-serif'; g.textBaseline = 'middle'; var done = {};
+      g.font = '600 ' + Math.max(25, 13 * W / Math.max(r, 1)) + 'px "Instrument Sans",sans-serif'; g.textBaseline = 'middle'; var done = {}, put = [];
       parts.forEach(function (p) {
         var n = NAME[p.n]; if (!n || p.a < 5000 || (done[p.n] && p.n !== 'kidneys')) return; done[p.n] = 1; var a = w.tag * Math.min(1, Math.max(0, age * 1.4 - .3 - p.k * .06)), x = p.c[0], y = p.c[1], tw = g.measureText(n).width, fs = parseFloat(g.font.slice(4)), bh = fs * 1.55, bw = tw + fs * 2.1; if (p.n === 'arteries') y -= 78;
+        // when a name would cover another one (on phones), only the check mark is drawn, on the organ itself
+        var clash = put.some(function (o) { return Math.abs(o.x - x) < (o.w + bw) / 2 - fs * .9 && Math.abs(o.y - y) < bh * .7; });
+        if (clash) { x = p.c[0]; y = p.c[1]; bw = bh; } put.push({ x: x, y: y, w: bw });
         g.globalAlpha = a; g.fillStyle = 'rgba(8,13,15,.86)'; g.beginPath(); g.roundRect(x - bw / 2, y - bh / 2, bw, bh, bh / 2); g.fill();
-        g.strokeStyle = '#7fe0a4'; g.lineWidth = fs * .13; g.beginPath(); var cx = x - bw / 2 + fs * .72; g.moveTo(cx - fs * .2, y); g.lineTo(cx - fs * .02, y + fs * .19); g.lineTo(cx + fs * .3, y - fs * .22); g.stroke();
-        g.fillStyle = '#fff'; g.fillText(n, x - bw / 2 + fs * 1.32, y + fs * .04);
+        g.strokeStyle = '#7fe0a4'; g.lineWidth = fs * .13; g.beginPath(); var cx = clash ? x - fs * .05 : x - bw / 2 + fs * .72; g.moveTo(cx - fs * .2, y); g.lineTo(cx - fs * .02, y + fs * .19); g.lineTo(cx + fs * .3, y - fs * .22); g.stroke();
+        g.fillStyle = '#fff'; if (!clash) g.fillText(n, x - bw / 2 + fs * 1.32, y + fs * .04);
       });
     }
     g.globalAlpha = 1;
