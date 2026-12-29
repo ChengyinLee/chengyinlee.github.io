@@ -13,16 +13,14 @@
   <meta property="og:title" content="{{ site.title }} · {{ author.title }}">
   <meta property="og:description" content="{{ site.description }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ author.avatar | absolute_url }}">
-  <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:image" content="{{ '/images/share.jpg' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ '/images/favicon-16x16.png' | relative_url }}">
   <link rel="manifest" href="{{ '/images/site.webmanifest' | relative_url }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="preload" href="{{ '/assets/fonts/instrument-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   {% if site.google_analytics_id %}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics_id }}"></script>
@@ -49,7 +47,6 @@
   </script>
 </head>
 <body>
-
 {% capture ic_mail %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>{% endcapture %}
 {% capture ic_scholar %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/></svg>{% endcapture %}
 {% capture ic_linkedin %}<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>{% endcapture %}
@@ -57,291 +54,247 @@
 {% capture ic_cv %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>{% endcapture %}
 {% capture ic_dblp %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h13M4 12h16M4 18h10"/></svg>{% endcapture %}
 
-<header class="nav" id="nav">
-  <div class="container nav__inner">
-    <a class="nav__brand" href="#top"><img class="nav__avatar" src="{{ author.avatar | relative_url }}" alt="" width="104" height="104"><span>{{ author.name }}</span></a>
-    <p class="nav__role">AI for medical imaging<br>Henry Ford Health</p>
-    <nav class="nav__links" id="navlinks">
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#papers">Papers</a>
-      <a href="#news">News</a>
-      <a href="#publications">Publications</a>
-      <a href="#service">Talks and service</a>
-      <a href="#background">Background</a>
-      <a class="nav__cv" href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">CV</a>
-    </nav>
-    <div class="nav__icons">
-      <a href="mailto:{{ author.email }}" aria-label="Email" title="Email">{{ ic_mail }}</a>
-      <a href="{{ author.googlescholar }}" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar">{{ ic_scholar }}</a>
-      <a href="https://github.com/{{ author.github }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">{{ ic_github }}</a>
-      <a href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">{{ ic_linkedin }}</a>
-      <a href="{{ author.dblp }}" target="_blank" rel="noopener" aria-label="DBLP" title="DBLP">{{ ic_dblp }}</a>
-    </div>
-    <div class="nav__actions">
-      <button class="iconbtn theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
-      </button>
-      <button class="iconbtn nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
-    </div>
+<a class="skip" href="#about">Skip to content</a>
+<header class="rail" id="rail">
+  <a class="rail__id" href="#top"><img src="{{ author.avatar | relative_url }}" alt="" width="52" height="52"><span><strong>{{ author.name }}</strong><small>Henry Ford Health</small></span></a>
+  <nav class="rail__nav" id="navlinks" aria-label="Sections">
+    <span class="rail__mark" id="railMark" aria-hidden="true"></span>
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#papers">Papers</a>
+    <a href="#news">News</a>
+    <a href="#publications">Publications</a>
+    <a href="#service">Talks</a>
+    <a href="#background">Background</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="rail__foot">
+    <a href="{{ author.googlescholar }}" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar">{{ ic_scholar }}</a>
+    <a href="https://github.com/{{ author.github }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">{{ ic_github }}</a>
+    <a href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">{{ ic_linkedin }}</a>
+    <button class="theme" id="themeToggle" type="button" aria-label="Switch between light and dark" title="Light or dark">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+    </button>
+    <button class="menu" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
 
 <main id="top">
 
   <section class="hero">
-    <div class="container hero__inner">
-      <div class="hero__text">
-        <p class="eyebrow">{{ author.affiliation }}</p>
-        <h1 class="hero__name">{{ author.name }}{% if author.name_cn %} <span class="hero__cn">{{ author.name_cn }}</span>{% endif %}</h1>
-        <p class="hero__title">{{ author.title }}</p>
-        <p class="hero__blurb">{{ author.blurb }}</p>
-        {% if author.availability and author.availability != "" %}<p class="hero__avail">{{ author.availability }}</p>{% endif %}
-        <div class="hero__links">
-          <a class="hlink hlink--cv" href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">{{ ic_cv }}<span>Curriculum Vitae</span></a>
-          <a class="hlink" href="mailto:{{ author.email }}">{{ ic_mail }}<span>Email</span></a>
-          <a class="hlink" href="{{ author.googlescholar }}" target="_blank" rel="noopener">{{ ic_scholar }}<span>Google Scholar</span></a>
-          {% if author.github %}<a class="hlink" href="https://github.com/{{ author.github }}" target="_blank" rel="noopener">{{ ic_github }}<span>GitHub</span></a>{% endif %}
-          <a class="hlink" href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener">{{ ic_linkedin }}<span>LinkedIn</span></a>
-          {% if author.dblp %}<a class="hlink" href="{{ author.dblp }}" target="_blank" rel="noopener">{{ ic_dblp }}<span>DBLP</span></a>{% endif %}
-          {% if author.orcid %}<a class="hlink" href="{{ author.orcid }}" target="_blank" rel="noopener"><span>ORCID</span></a>{% endif %}
+    <div class="hero__text">
+      <h1>{{ author.name }}{% if author.name_cn %} <span lang="zh">{{ author.name_cn }}</span>{% endif %}</h1>
+      <p class="hero__title">{{ author.title }}</p>
+      <p class="hero__aff">{{ author.affiliation }}</p>
+      <p class="hero__blurb">{{ author.blurb }}</p>
+      {% if author.availability and author.availability != "" %}<p class="hero__avail">{{ author.availability }}</p>{% endif %}
+      <div class="links">
+        <a class="pill pill--main" href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">{{ ic_cv }}Curriculum Vitae</a>
+        <a class="pill" href="mailto:{{ author.email }}">{{ ic_mail }}Email</a>
+        <a class="pill" href="{{ author.googlescholar }}" target="_blank" rel="noopener">{{ ic_scholar }}Google Scholar</a>
+        {% if author.github %}<a class="pill" href="https://github.com/{{ author.github }}" target="_blank" rel="noopener">{{ ic_github }}GitHub</a>{% endif %}
+        <a class="pill" href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener">{{ ic_linkedin }}LinkedIn</a>
+        {% if author.dblp %}<a class="pill" href="{{ author.dblp }}" target="_blank" rel="noopener">{{ ic_dblp }}DBLP</a>{% endif %}
+        {% if author.orcid %}<a class="pill" href="{{ author.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}
+      </div>
+      {% if m.show %}<dl class="stats">
+        <div><dd id="total_cit">{{ m.citations }}</dd><dt>citations</dt></div>
+        <div><dd>{{ m.hindex }}</dd><dt>h-index</dt></div>
+        <div><dd>{{ m.i10index }}</dd><dt>i10-index</dt></div>
+        <p>Google Scholar, {{ m.updated }}</p>
+      </dl>{% endif %}
+    </div>
+    <div class="scene">
+      <div class="atlas" id="atlas" data-src="{{ '/assets/anatomy/' | relative_url }}">
+        <img class="atlas__still" src="{{ '/assets/anatomy/still.webp' | relative_url }}" alt="A real CT scan shown in 3D: below the scan plane the organs are solid and coloured, on the plane lies the CT slice with each organ outlined, and above it the lungs and heart are still faint." width="760" height="900">
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <div class="scene__side">
+        <div class="organs" id="atlasLegend" role="group" aria-label="Show one organ">
+          {% assign organs = "Lungs|lungs airway|8cc6e2,Heart|heart|e07f87,Arteries|arteries|e58a84,Veins|veins|7f9edb,Liver|liver|ea917b,Spleen|spleen|b085bc,Stomach|stomach esophagus|f0a3b3,Pancreas|pancreas|e0c566,Kidneys|kidneys adrenals|eeb565,Colon|colon|6fbcb1,Small bowel|bowel|9ed3c6,Bladder|bladder|82bbe0" | split: "," %}
+          {% for o in organs %}{% assign q = o | split: "|" %}<button type="button" data-parts="{{ q[1] }}" aria-pressed="false" style="--c:#{{ q[2] }}">{{ q[0] }}</button>{% endfor %}
         </div>
-        {% if m.show %}<div class="stats"><dl>
-          <div><dt>Citations</dt><dd id="total_cit">{{ m.citations }}</dd></div>
-          <div><dt>h-index</dt><dd>{{ m.hindex }}</dd></div>
-          <div><dt>i10-index</dt><dd>{{ m.i10index }}</dd></div>
-          </dl><p>Google Scholar, {{ m.updated }}</p>
-        </div>{% endif %}
-        {% if author.contact_line %}<p class="hero__contact">{{ author.contact_line }} <a href="mailto:{{ author.email }}">{{ author.email }}</a>{% if author.email_personal %} or <a href="mailto:{{ author.email_personal }}">{{ author.email_personal }}</a>{% endif %}</p>{% endif %}
+        <input type="range" id="atlasSlice" min="0" max="405" value="250" aria-label="Scan position, from hips to neck">
       </div>
-      <div class="hero__avatar">
-        <img src="{{ author.avatar | relative_url }}" alt="{{ author.name }}" width="200" height="200">
-      </div>
+      <p class="scene__note"><button type="button" id="atlasPlay" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M4 2.5v11l9-5.5z"/></svg><span>Pause</span></button> A real CT scan. Drag to turn it, or pick an organ. <a href="#credits">Source</a></p>
     </div>
   </section>
 
-
-  <section class="section" id="about">
-    <div class="container narrow">
-      <p class="eyebrow">About</p>
-      <div class="prose">{{ content }}</div>
-    </div>
+  <section class="band about" id="about">
+    <img class="about__photo" src="{{ author.avatar | relative_url }}" alt="Portrait of {{ author.name }}" width="280" height="280">
+    <div class="about__text"><h2>About</h2>{{ content }}</div>
   </section>
 
-  <section class="section alt" id="research">
-    <div class="container">
-      <p class="eyebrow">Research</p>
-      {% assign prog = site.data.program %}
-      <h2 class="section__title">One treatment, many scans</h2>
-      <p class="section__lead">{{ prog.lead }}</p>
-      <figure class="flow">
-        <ol class="flow__steps">
-          {% for s in prog.steps %}
-          <li class="flow__step">
-            <svg class="flow__art" viewBox="0 0 120 84" aria-hidden="true">
-              <ellipse class="a-body" cx="60" cy="42" rx="52" ry="35"/><circle class="a-bone" cx="60" cy="64" r="6"/>
-              {% case s.art %}
-              {% when 'prior' %}<path class="a-prior" d="M34 34c5-11 21-12 27-4 5 7 1 18-9 20-11 2-22-5-18-16Z"/><path class="a-prior" d="M76 40c4-7 14-6 16 1 2 8-5 13-11 11-6-1-8-7-5-12Z"/>
-              {% when 'check' %}<path class="a-organ" d="M34 34c5-11 21-12 27-4 5 7 1 18-9 20-11 2-22-5-18-16Z"/><path class="a-prior" d="M43 27c5-11 21-12 27-4 5 7 1 18-9 20-11 2-22-5-18-16Z"/><path class="a-organ" d="M76 40c4-7 14-6 16 1 2 8-5 13-11 11-6-1-8-7-5-12Z"/><text class="a-q" x="84" y="50" text-anchor="middle">?</text>
-              {% when 'segment' %}<path class="a-seg" d="M34 34c5-11 21-12 27-4 5 7 1 18-9 20-11 2-22-5-18-16Z"/><path class="a-seg" d="M76 40c4-7 14-6 16 1 2 8-5 13-11 11-6-1-8-7-5-12Z"/>
-              {% when 'explain' %}<g class="a-heat"><circle cx="48" cy="38" r="19"/><circle cx="50" cy="37" r="13"/><circle cx="52" cy="36" r="7"/></g><path class="a-line" d="M34 34c5-11 21-12 27-4 5 7 1 18-9 20-11 2-22-5-18-16Z"/><path class="a-line" d="M76 40c4-7 14-6 16 1 2 8-5 13-11 11-6-1-8-7-5-12Z"/>
-              {% when 'review' %}<path class="a-seg" d="M34 34c5-11 21-12 27-4 5 7 1 18-9 20-11 2-22-5-18-16Z"/><path class="a-seg" d="M76 40c4-7 14-6 16 1 2 8-5 13-11 11-6-1-8-7-5-12Z"/><circle class="a-ok" cx="100" cy="66" r="13"/><path class="a-tick" d="m94 66 4.5 4.5 8-9"/>
-              {% endcase %}
-            </svg>
-            <h3 class="flow__title">{{ s.title }}</h3>
-            <p class="flow__text">{{ s.text }}</p>
-            {% if s.papers %}<p class="flow__papers">{% for p in s.papers %}<a href="{{ p.href }}"{% unless p.href contains '#' %} target="_blank" rel="noopener"{% endunless %}>{{ p.name }}</a>{% endfor %}</p>{% endif %}
-          </li>
-          {% endfor %}
-        </ol>
-        <p class="flow__loop"><span>{{ prog.loop }}</span></p>
-        <figcaption>Schematic. Dashed line: contour from an earlier session. Solid fill: today’s contour.</figcaption>
-      </figure>
-      <h3 class="subhead">Areas of focus</h3>
-      <div class="rgrid">
-        {% for r in site.data.research %}
-        <div class="rcard">
-          <span class="rcard__idx">{{ forloop.index | prepend: '0' }}</span>
-          <h4 class="rcard__title">{{ r.title }}</h4>
-          <p class="rcard__text">{{ r.text }}</p>
-          {% if r.papers %}<p class="rcard__papers">{% for p in r.papers %}<a href="{{ p.href }}"{% unless p.href contains '#' %} target="_blank" rel="noopener"{% endunless %}>{{ p.name }}</a>{% endfor %}</p>{% endif %}
-        </div>
+  {% assign prog = site.data.program %}
+  <section class="story" id="research">
+    <div class="story__in">
+      <div class="story__head"><h2>One treatment, many scans</h2><p>{{ prog.lead }}</p></div>
+      <div class="story__fig">
+        <canvas id="story" data-src="{{ '/assets/anatomy/' | relative_url }}" width="1200" height="860" role="img" aria-label="One CT slice through the abdomen, shown at each of the five steps."></canvas>
+        <div class="story__trust" id="trust" hidden><label for="trustShift">Move the earlier contour</label><input type="range" id="trustShift" min="-100" max="100" value="34"><p id="trustText" role="status"></p></div>
+      </div>
+      <ol class="steps" id="steps">
+        {% for s in prog.steps %}
+        <li data-step="{{ s.art }}"{% if forloop.first %} class="is-on"{% endif %}><h3><button type="button"{% if forloop.first %} aria-current="step"{% endif %}>{{ s.title }}</button></h3><p>{{ s.text }}{% if s.papers %} <span class="refs">{% for p in s.papers %}<a href="{{ p.href }}"{% unless p.href contains '#' %} target="_blank" rel="noopener"{% endunless %}>{{ p.name }}</a>{% endfor %}</span>{% endif %}</p></li>
         {% endfor %}
-      </div>
-      <h3 class="subhead">Where this is going</h3>
-      <ul class="dirs">
-        {% for d in prog.directions %}<li><strong>{{ d.title }}.</strong> {{ d.text }}</li>
-        {% endfor %}
-      </ul>
+      </ol>
+      <p class="story__note">{{ prog.loop }}. This figure illustrates the idea on a public CT scan; it does not show results from my models.</p>
     </div>
   </section>
 
-  <section class="section" id="papers">
-    <div class="container">
-      <p class="eyebrow">Papers</p>
-      <h2 class="section__title">Selected papers</h2>
-      <div class="feats">
-        {% for f in site.data.featured %}
-        <article class="feat" id="paper-{{ f.id }}">
-          <figure class="feat__fig">
-            <button class="feat__plate" type="button" data-zoom aria-label="Enlarge figure: {{ f.name }}"><img src="{{ f.image | relative_url }}" alt="{{ f.alt }}" loading="lazy"></button>
-            <figcaption>{{ f.caption }}</figcaption>
-          </figure>
-          <p class="feat__meta"><span class="feat__venue">{{ f.venue }}</span><span class="feat__role">{{ f.role }}</span></p>
-          <h3 class="feat__title">{{ f.title }}</h3>
-          <p class="feat__result">{{ f.result }}</p>
+  <section class="band areas" id="areas">
+    <h2>Areas of focus</h2>
+    <div class="areas__grid">
+      {% for r in site.data.research %}
+      <article class="area">
+        <div class="area__art area__art--{{ forloop.index }}"><img src="{{ '/assets/anatomy/area' | append: forloop.index | append: '.webp' | relative_url }}" alt="" loading="lazy" width="800" height="560"></div>
+        <h3>{{ r.title }}</h3>
+        <p>{{ r.text }}</p>
+        {% if r.papers %}<p class="refs">{% for p in r.papers %}<a href="{{ p.href }}"{% unless p.href contains '#' %} target="_blank" rel="noopener"{% endunless %}>{{ p.name }}</a>{% endfor %}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    <div class="next">
+      <h2>Where this is going</h2>
+      <ul>{% for d in prog.directions %}<li><h3>{{ d.title }}</h3><p>{{ d.text }}</p></li>{% endfor %}</ul>
+    </div>
+  </section>
+
+  <section class="band papers" id="papers">
+    <h2>Selected papers</h2>
+    <div class="feats">
+      {% for f in site.data.featured %}
+      <article class="feat{% if forloop.index <= 2 %} feat--wide{% endif %}" id="paper-{{ f.id }}">
+        <figure>
+          <button class="plate" type="button" data-zoom aria-label="Enlarge figure: {{ f.name }}"><img src="{{ f.image | relative_url }}" alt="{{ f.alt }}" loading="lazy" width="{{ f.image_size[0] }}" height="{{ f.image_size[1] }}" style="--ratio:{{ f.image_size[0] }}/{{ f.image_size[1] }}"></button>
+          <figcaption>{{ f.caption }}</figcaption>
+        </figure>
+        <div class="feat__body">
+          <p class="feat__meta"><strong>{{ f.venue }}</strong> {{ f.role }}</p>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.result }}</p>
           <p class="feat__authors">{{ f.authors | replace: 'Chengyin Li', '<strong class="me">Chengyin Li</strong>' }}</p>
-          <div class="feat__links">
-            {% if f.paper %}<a class="btn" href="{{ f.paper }}" target="_blank" rel="noopener" aria-label="Paper: {{ f.name }}">Paper</a>{% endif %}
-            {% if f.code %}<a class="btn" href="{{ f.code }}" target="_blank" rel="noopener" aria-label="Code: {{ f.name }}">Code</a>{% endif %}
-            <button class="btn" type="button" data-bib="bib-{{ f.id }}" aria-expanded="false" aria-controls="bib-{{ f.id }}" aria-label="BibTeX: {{ f.name }}">BibTeX</button>
+          <div class="links">
+            {% if f.paper %}<a class="pill pill--s" href="{{ f.paper }}" target="_blank" rel="noopener" aria-label="Paper: {{ f.name }}">Paper</a>{% endif %}
+            {% if f.code %}<a class="pill pill--s" href="{{ f.code }}" target="_blank" rel="noopener" aria-label="Code: {{ f.name }}">Code</a>{% endif %}
+            <button class="pill pill--s" type="button" data-bib="bib-{{ f.id }}" aria-expanded="false" aria-controls="bib-{{ f.id }}" aria-label="BibTeX: {{ f.name }}">BibTeX</button>
           </div>
           <div class="bib" id="bib-{{ f.id }}" hidden>
             <pre tabindex="0">{{ f.bibtex | escape }}</pre>
             <button class="textbtn" type="button" data-copy="bib-{{ f.id }}">Copy BibTeX</button>
           </div>
-        </article>
-        {% endfor %}
-      </div>
+        </div>
+      </article>
+      {% endfor %}
     </div>
   </section>
 
-  <section class="section alt" id="news">
-    <div class="container narrow">
-      <p class="eyebrow">News</p>
-      <h2 class="section__title">Recent updates</h2>
-      <div class="news">
-        {% for item in site.data.news limit:5 %}
-        <div class="news__item"><span class="news__date">{{ item.date }}</span><span class="news__text">{{ item.text }}</span></div>
-        {% endfor %}
-      </div>
-      {% if site.data.news.size > 5 %}
-      <div class="news" id="newsMore" hidden>
-        {% for item in site.data.news offset:5 %}
-        <div class="news__item"><span class="news__date">{{ item.date }}</span><span class="news__text">{{ item.text }}</span></div>
-        {% endfor %}
-      </div>
-      <button class="textbtn" type="button" data-more="newsMore" aria-expanded="false" aria-controls="newsMore" data-less="Show the latest five">Show all {{ site.data.news.size }} updates</button>
+  <section class="band split" id="news">
+    <h2>News</h2>
+    <div>
+      <ul class="news">
+        {% for item in site.data.news limit:6 %}<li><time>{{ item.date }}</time><span>{{ item.text }}</span></li>{% endfor %}
+      </ul>
+      {% if site.data.news.size > 6 %}
+      <ul class="news" id="newsMore" hidden>
+        {% for item in site.data.news offset:6 %}<li><time>{{ item.date }}</time><span>{{ item.text }}</span></li>{% endfor %}
+      </ul>
+      <button class="textbtn" type="button" data-more="newsMore" aria-expanded="false" aria-controls="newsMore" data-less="Show the latest six">Show all {{ site.data.news.size }} updates</button>
       {% endif %}
     </div>
   </section>
 
-  <section class="section" id="publications">
-    <div class="container narrow">
-      <p class="eyebrow">Publications</p>
-      {% assign n = 0 %}{% for g in site.data.publications %}{% assign n = n | plus: g.items.size %}{% endfor %}<h2 class="section__title">Full list of papers ({{ n }})</h2>
-      <p class="section__lead">My name is shown in <span class="me-inline">red</span>. See also <a href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a> and my <a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">CV</a>.</p>
-
+  <section class="band split pubs-sec" id="publications">
+    {% assign n = 0 %}{% for g in site.data.publications %}{% assign n = n | plus: g.items.size %}{% endfor %}
+    <div class="split__side">
+      <h2>All {{ n }} papers</h2>
+      <p>Each block is one paper. My name is shown in <span class="me">red</span>. See also <a href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a> and my <a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">CV</a>.</p>
+    </div>
+    <div>
+      <div class="years" id="years" hidden></div>
       <div class="filters" id="pubFilters" role="group" aria-label="Filter papers" hidden>
-        <button class="btn" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="btn" type="button" data-filter="first" aria-pressed="false">First author</button>
-        <button class="btn" type="button" data-filter="medical" aria-pressed="false">Medical AI</button>
-        <button class="btn" type="button" data-filter="foundation" aria-pressed="false">Foundation and vision-language models</button>
-        <button class="btn" type="button" data-filter="trust" aria-pressed="false">Trustworthy AI</button>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="first" aria-pressed="false">First author</button>
+        <button type="button" data-filter="medical" aria-pressed="false" class="t-medical">Medical AI</button>
+        <button type="button" data-filter="foundation" aria-pressed="false" class="t-foundation">Foundation and vision-language models</button>
+        <button type="button" data-filter="trust" aria-pressed="false" class="t-trust">Trustworthy AI</button>
       </div>
       <p class="filters__status" id="pubStatus" role="status"></p>
       <div id="fullList">
-          {% for g in site.data.publications %}
-          <div class="pubgroup">
-            <h3 class="pubgroup__h">{{ g.group }}</h3>
-            <ol class="pubs">
-              {% for pub in g.items %}
-              {% assign lead_author = pub.authors | split: ', ' | first %}<li class="pub" data-topics="{{ pub.topics }}{% if lead_author == author.name %} first{% endif %}">
-                <span class="pub__tag">{{ g.tag }}{{ forloop.index }}</span>
-                <div class="pub__body">
-                  <span class="pub__title">{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</span>
-                  <span class="pub__cite">{{ pub.authors | replace: 'Chengyin Li', '<strong class="me">Chengyin Li</strong>' }}. <span class="pub__venue">{{ pub.venue }}</span>, {{ pub.year }}.{% if pub.note %} <span class="pub__note">{{ pub.note }}</span>{% endif %}</span>
-                  {% if pub.code or pub.preprint %}<span class="pub__links">{% if pub.preprint %}<a href="{{ pub.preprint }}" target="_blank" rel="noopener" aria-label="arXiv: {{ pub.title | escape }}">arXiv</a>{% endif %}{% if pub.code %}<a href="{{ pub.code }}" target="_blank" rel="noopener" aria-label="Code: {{ pub.title | escape }}">Code</a>{% endif %}</span>{% endif %}
-                </div>
-              </li>
-              {% endfor %}
-            </ol>
-          </div>
-          {% endfor %}
+        {% for g in site.data.publications %}
+        <div class="pubgroup">
+          <h3>{{ g.group }}</h3>
+          <ol class="pubs">
+            {% for pub in g.items %}{% assign lead_author = pub.authors | split: ', ' | first %}
+            <li class="pub" id="pub-{{ g.tag }}{{ forloop.index }}" data-year="{{ pub.year }}" data-topics="{{ pub.topics }}{% if lead_author == author.name %} first{% endif %}">
+              <span class="pub__tag">{{ g.tag }}{{ forloop.index }}</span>
+              <div>
+                <h4>{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h4>
+                <p>{{ pub.authors | replace: 'Chengyin Li', '<strong class="me">Chengyin Li</strong>' }}. <em>{{ pub.venue }}</em>, {{ pub.year }}.{% if pub.note %} <b>{{ pub.note }}</b>{% endif %}{% if pub.preprint %} <a href="{{ pub.preprint }}" target="_blank" rel="noopener" aria-label="arXiv: {{ pub.title | escape }}">arXiv</a>{% endif %}{% if pub.code %} <a href="{{ pub.code }}" target="_blank" rel="noopener" aria-label="Code: {{ pub.title | escape }}">Code</a>{% endif %}</p>
+              </div>
+            </li>
+            {% endfor %}
+          </ol>
+        </div>
+        {% endfor %}
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="awards">
-    <div class="container narrow">
-      <p class="eyebrow">Honors</p>
-      <h2 class="section__title">Awards &amp; recognition</h2>
-      <ul class="awards">
-        {% for a in site.data.awards %}
-        <li class="award">
-          <span class="award__year">{{ a.year }}</span>
-          <span class="award__body"><span class="award__title">{{ a.title }}</span>{% if a.note %}<span class="award__note">{{ a.note }}</span>{% endif %}</span>
-        </li>
-        {% endfor %}
-      </ul>
-    </div>
+  <section class="band split" id="awards">
+    <h2>Awards</h2>
+    <ul class="rows">
+      {% for a in site.data.awards %}<li><time>{{ a.year }}</time><div><h3>{{ a.title }}</h3>{% if a.note %}<p>{{ a.note }}</p>{% endif %}</div></li>{% endfor %}
+    </ul>
   </section>
 
-  <section class="section" id="service">
-    <div class="container narrow">
-      <p class="eyebrow">Talks and service</p>
-      <h2 class="section__title">Talks, teaching and service</h2>
-      <ul class="talks">
-        {% for t in site.data.talks %}<li><span class="badge">{% if t.kind == 'invited' %}Invited talk{% else %}Oral{% endif %}</span><div><span class="talks__title">{{ t.title }}</span><span class="talks__host">{{ t.host }}, {{ t.year }}</span></div></li>
-        {% endfor %}
+  <section class="band split" id="service">
+    <h2>Talks, teaching and service</h2>
+    <div>
+      <ul class="rows">
+        {% assign talks = site.data.talks | sort: 'year' | reverse %}{% for t in talks %}<li><time>{{ t.year }}</time><div><h3>{{ t.title }}</h3><p>{% if t.kind == 'invited' %}Invited talk{% else %}Oral{% endif %}, {{ t.host }}</p></div></li>{% endfor %}
       </ul>
       <dl class="service">
-        {% if site.data.service.teaching %}<dt>Teaching</dt>
-        <dd>{% for t in site.data.service.teaching %}{{ t }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd>{% endif %}
-        <dt>Editorial</dt>
-        <dd>{% for e in site.data.service.editor %}{{ e }}{% unless forloop.last %}; {% endunless %}{% endfor %}</dd>
-        <dt>Program Committee &amp; Conference Reviewer</dt>
-        <dd>{% for p in site.data.service.program_committee %}{{ p.venue }} <span class="yr">{{ p.years }}</span>{% unless forloop.last %}<span class="sep">·</span>{% endunless %}{% endfor %}</dd>
-        <dt>Journal Reviewer</dt>
-        <dd>{% for j in site.data.service.journals %}{{ j.venue }} <span class="yr">{{ j.years }}</span>{% unless forloop.last %}<span class="sep">·</span>{% endunless %}{% endfor %}</dd>
+        {% if site.data.service.teaching %}<dt>Teaching</dt><dd>{% for t in site.data.service.teaching %}{{ t }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd>{% endif %}
+        <dt>Editorial</dt><dd>{% for e in site.data.service.editor %}{{ e }}{% unless forloop.last %}; {% endunless %}{% endfor %}</dd>
+        <dt>Program committee and conference reviewer</dt><dd class="tags">{% for p in site.data.service.program_committee %}<span>{{ p.venue }} <small>{{ p.years }}</small></span>{% endfor %}</dd>
+        <dt>Journal reviewer</dt><dd class="tags">{% for j in site.data.service.journals %}<span>{{ j.venue }} <small>{{ j.years }}</small></span>{% endfor %}</dd>
       </dl>
     </div>
   </section>
 
-  <section class="section alt" id="background">
-    <div class="container two-col">
-      <div>
-        <p class="eyebrow">Education</p>
-        <ul class="timeline">
-          {% for ed in site.data.education %}
-          <li class="tl"><span class="tl__period">{{ ed.period }}</span><span class="tl__main">{{ ed.degree }}</span><span class="tl__org">{{ ed.org }}</span>{% if ed.extra %}<span class="tl__extra">{{ ed.extra }}</span>{% endif %}{% if ed.thesis %}<span class="tl__extra">Dissertation: “{{ ed.thesis }}”</span>{% endif %}</li>
-          {% endfor %}
-        </ul>
-      </div>
-      <div>
-        <p class="eyebrow">Experience</p>
-        <ul class="timeline">
-          {% for ex in site.data.experience %}
-          <li class="tl"><span class="tl__period">{{ ex.period }}</span><span class="tl__main">{{ ex.role }}</span><span class="tl__org">{{ ex.org }}</span>{% if ex.extra %}<span class="tl__extra">{{ ex.extra }}</span>{% endif %}</li>
-          {% endfor %}
-        </ul>
-      </div>
+  <section class="band back" id="background">
+    <div><h2>Experience</h2>
+      <ol class="path">{% for ex in site.data.experience %}<li><time>{{ ex.period }}</time><h3>{{ ex.role }}</h3><p>{{ ex.org }}{% if ex.extra %}<br><small>{{ ex.extra }}</small>{% endif %}</p></li>{% endfor %}</ol>
+    </div>
+    <div><h2>Education</h2>
+      <ol class="path">{% for ed in site.data.education %}<li><time>{{ ed.period }}</time><h3>{{ ed.degree }}</h3><p>{{ ed.org }}{% if ed.extra %}<br><small>{{ ed.extra }}</small>{% endif %}{% if ed.thesis %}<br><small>Dissertation: “{{ ed.thesis }}”</small>{% endif %}</p></li>{% endfor %}</ol>
     </div>
   </section>
 
-  <footer class="footer" id="contact">
-    <div class="container footer__inner">
+  <footer class="foot" id="contact">
+    <div class="foot__in">
       <div>
-        <h2 class="footer__name">{{ author.name }}{% if author.name_cn %} <span class="hero__cn">{{ author.name_cn }}</span>{% endif %}</h2>
-        <p class="footer__sub">{{ author.title }} · {{ author.location }}</p>
+        <p class="foot__lead">{{ author.contact_line | default: "Contact" }}</p>
+        <p class="foot__mail"><a href="mailto:{{ author.email }}">{{ author.email }}</a>{% if author.email_personal %}<a href="mailto:{{ author.email_personal }}">{{ author.email_personal }}</a>{% endif %}</p>
+        <div class="links">
+          <a class="pill" href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">{{ ic_cv }}CV</a>
+          <a class="pill" href="{{ author.googlescholar }}" target="_blank" rel="noopener">{{ ic_scholar }}Google Scholar</a>
+          {% if author.github %}<a class="pill" href="https://github.com/{{ author.github }}" target="_blank" rel="noopener">{{ ic_github }}GitHub</a>{% endif %}
+          <a class="pill" href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener">{{ ic_linkedin }}LinkedIn</a>
+          {% if author.dblp %}<a class="pill" href="{{ author.dblp }}" target="_blank" rel="noopener">{{ ic_dblp }}DBLP</a>{% endif %}
+        </div>
       </div>
-      <div class="footer__links">
-        <a href="mailto:{{ author.email }}" aria-label="Email">{{ ic_mail }}</a>
-        <a href="{{ author.googlescholar }}" target="_blank" rel="noopener" aria-label="Google Scholar">{{ ic_scholar }}</a>
-        {% if author.github %}<a href="https://github.com/{{ author.github }}" target="_blank" rel="noopener" aria-label="GitHub">{{ ic_github }}</a>{% endif %}
-        <a href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ ic_linkedin }}</a>
-        {% if author.dblp %}<a href="{{ author.dblp }}" target="_blank" rel="noopener" aria-label="DBLP">{{ ic_dblp }}</a>{% endif %}
-        <a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener" aria-label="CV">{{ ic_cv }}</a>
-      </div>
+      <p class="foot__fine" id="credits">CT scan and organ outlines: one anonymous case from the public <a href="https://doi.org/10.5281/zenodo.10047263" target="_blank" rel="noopener">TotalSegmentator dataset</a> (Wasserthal et al., <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), cropped to the trunk and turned into 3D surfaces. The outlines are the dataset’s own labels.<br>© {{ site.time | date: '%Y' }} {{ author.name }}, {{ author.location }}. Updated {{ m.updated }}.</p>
     </div>
-    <p class="footer__fine container">© {{ site.time | date: '%Y' }} {{ author.name }} · Built with Jekyll &amp; GitHub Pages · Updated {{ m.updated }}</p>
   </footer>
 
 </main>
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure"><button class="zoom__close" type="button" autofocus>Close</button><div class="zoom__scroll"><img alt=""></div></dialog>
 <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/atlas.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/story.js' | relative_url }}" defer></script>
 </body>
 </html>

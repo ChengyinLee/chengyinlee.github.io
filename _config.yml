@@ -14,7 +14,7 @@ author:
   title            : "AI Researcher in Medical Imaging, Adaptive Radiotherapy, and Foundation Models"
   affiliation      : "Department of Radiation Oncology, Henry Ford Health"
   location         : "Detroit, MI, USA"
-  avatar           : "/images/chengyin_close.jpg"
+  avatar           : "/images/chengyin_portrait.webp"
   blurb            : "I develop reliable deep-learning methods for medical image segmentation and adaptive radiotherapy, with first-author papers at AAAI, MICCAI, WACV and Medical Physics."
   contact_line     : "I’m glad to talk about research and collaboration:"
   availability     : ""   # e.g. "I am looking for faculty positions starting in fall 2027." Leave empty to hide.
@@ -44,6 +44,7 @@ include:
   - files
 exclude:
   - docs
+  - tools
   - google_scholar_crawler
   - "*.sublime-project"
   - "*.sublime-workspace"

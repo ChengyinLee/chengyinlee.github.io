@@ -15,24 +15,6 @@
     nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');nBtn.setAttribute('aria-expanded','false');});});
   }
 
-  var mBtn=document.getElementById('metricsToggle'), mPanel=document.getElementById('metricsPanel');
-  if(mBtn&&mPanel){
-    mBtn.addEventListener('click',function(){
-      var hidden=mPanel.hasAttribute('hidden');
-      if(hidden){mPanel.removeAttribute('hidden');mBtn.setAttribute('aria-expanded','true');mBtn.classList.add('open');}
-      else{mPanel.setAttribute('hidden','');mBtn.setAttribute('aria-expanded','false');mBtn.classList.remove('open');}
-    });
-  }
-
-  document.querySelectorAll('.disclosure__h').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var body=document.getElementById(btn.getAttribute('data-target'));
-      if(!body)return;
-      if(body.hasAttribute('hidden')){body.removeAttribute('hidden');btn.setAttribute('aria-expanded','true');}
-      else{body.setAttribute('hidden','');btn.setAttribute('aria-expanded','false');}
-    });
-  });
-
   document.querySelectorAll('[data-more]').forEach(function(btn){
     var all=btn.textContent;
     btn.addEventListener('click',function(){
@@ -69,15 +51,29 @@
   var bar=document.getElementById('pubFilters');
   if(bar){
     var pubs=[].slice.call(document.querySelectorAll('#fullList .pub')), status=document.getElementById('pubStatus');
+    var years=document.getElementById('years'), dots=[];
+    if(years){
+      var by={},ys=pubs.map(function(li){return +li.getAttribute('data-year');}),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
+      pubs.forEach(function(li){var y=li.getAttribute('data-year');(by[y]=by[y]||[]).push(li);});
+      var ord=['medical','foundation','trust','other'];
+      for(var y=y0;y<=y1;y++){
+        var col=document.createElement('div');
+        (by[y]||[]).map(function(li){var t=ord.filter(function(k){return li.getAttribute('data-topics').split(' ').indexOf(k)>-1;})[0]||'other';return [ord.indexOf(t),t,li];}).sort(function(a,b){return b[0]-a[0];}).forEach(function(q){
+          var a=document.createElement('a');a.href='#'+q[2].id;a.className='t-'+q[1];a.title=q[2].querySelector('h4').textContent.trim();a.setAttribute('aria-label',y+': '+a.title);a.tabIndex=-1;col.appendChild(a);dots.push([a,q[2]]);
+        });
+        var s=document.createElement('span');s.textContent=y;col.appendChild(s);years.appendChild(col);
+      }
+      years.hidden=false;
+    }
     var hit=function(li,f){return f==='all'||li.getAttribute('data-topics').split(' ').indexOf(f)>-1;};
     var btns=[].slice.call(bar.querySelectorAll('[data-filter]'));
     btns.forEach(function(b){
       var f=b.getAttribute('data-filter');
-      b.textContent+=' ('+pubs.filter(function(li){return hit(li,f);}).length+')';
+      b.appendChild(document.createTextNode(' ('+pubs.filter(function(li){return hit(li,f);}).length+')'));
       b.addEventListener('click',function(){
         btns.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
         var n=0;
-        pubs.forEach(function(li){var on=hit(li,f);li.hidden=!on;if(on)n++;});
+        pubs.forEach(function(li){var on=hit(li,f);li.hidden=!on;if(on)n++;});dots.forEach(function(d){d[0].classList.toggle('is-off',!hit(d[1],f));});
         document.querySelectorAll('#fullList .pubgroup').forEach(function(g){g.hidden=!g.querySelector('.pub:not([hidden])');});
         status.textContent=f==='all'?'':'Showing '+n+' of '+pubs.length+' papers';
       });
@@ -85,19 +81,21 @@
     bar.hidden=false;
   }
 
-  try{
-    var links={},secs=[];
-    document.querySelectorAll('.nav__links a[href^="#"]').forEach(function(a){
-      var id=a.getAttribute('href').slice(1);
-      if(id){links[id]=a;var el=document.getElementById(id);if(el)secs.push(el);}
-    });
-    if('IntersectionObserver' in window && secs.length){
-      var obs=new IntersectionObserver(function(entries){
-        entries.forEach(function(en){if(en.isIntersecting){for(var k in links){links[k].classList.remove('active');}if(links[en.target.id])links[en.target.id].classList.add('active');}});
-      },{rootMargin:'-45% 0px -50% 0px',threshold:0});
-      secs.forEach(function(s){obs.observe(s);});
-    }
-  }catch(e){}
+  // left rail: the red mark moves to the current section
+  var line=document.getElementById('railMark'), marks=[];
+  if(nav){
+    nav.querySelectorAll('a[href^="#"]').forEach(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)marks.push([a,el]);});
+    var queued=false, place=function(){
+      queued=false;
+      var mid=scrollY+innerHeight*.35, end=document.documentElement.scrollHeight-innerHeight, tops=marks.map(function(m){return m[1].id==='top'?0:m[1].getBoundingClientRect().top+scrollY;}), i=0;
+      while(i<marks.length-1&&tops[i+1]<=mid)i++;
+      if(scrollY>=end-4)i=marks.length-1;
+      marks.forEach(function(m,k){m[0].classList.toggle('active',k===i);if(k===i)m[0].setAttribute('aria-current','true');else m[0].removeAttribute('aria-current');});
+      if(line&&line.offsetParent){var at=marks[i][0];line.style.transform='translateY('+(at.offsetTop+(at.offsetHeight-line.offsetHeight)/2)+'px)';}
+    };
+    var ask=function(){if(!queued){queued=true;requestAnimationFrame(place);}};
+    addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);place();
+  }
 
   try{
     var repo='ChengyinLee/chengyinlee.github.io';
