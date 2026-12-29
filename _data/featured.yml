@@ -101,22 +101,25 @@
       year      = {2023},
       doi       = {10.1007/978-3-031-43898-1_57}
     }
-- id: walkgpt
-  name: "WalkGPT"
-  title: "WalkGPT: Grounded Vision–Language Conversation with Depth-Aware Segmentation for Pedestrian Navigation"
-  authors: "Rafi Ibn Sultan, Hui Zhu, Xiangyu Zhou, Chengyin Li, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu"
-  venue: "CVPR 2026"
-  role: "Co-author"
-  result: "Answers a pedestrian’s question about a street photo, marking safe and harmful features and how far away they are. It comes with PAVE, a benchmark of 41,000 images."
-  image: "/images/papers/walkgpt.webp"
-  alt: "Method diagram: a pixel encoder, a multi-scale query projector and a large language model turn a street photo and a question into an answer, while a calibrated text projector and pixel decoder draw the matching masks."
-  caption: "Figure 2 from the paper. Photo: <a href=\"https://google-research-datasets.github.io/sanpo_dataset/\">SANPO</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>"
-  paper: "https://arxiv.org/abs/2603.10703"
-  code: "https://github.com/rafiibnsultan/WalkGPT"
+- id: swinattunet
+  name: "SwinAttUNet"
+  title: "A New Architecture Combining Convolutional and Transformer-Based Networks for Automatic 3D Multi-Organ Segmentation on CT Images"
+  authors: "Chengyin Li, Hassan Bagher-Ebadian, Rafi Ibn Sultan, Mohamed Elshaikh, Benjamin Movsas, Dongxiao Zhu, Indrin J. Chetty"
+  venue: "Medical Physics 2023"
+  role: "First author"
+  result: "Pairs a convolutional network, which sees fine local detail, with a transformer, which sees the wider scan. Together they outline organs on 3D CT, from the prostate, bladder and rectum to the lungs, liver and kidneys."
+  image: "/images/papers/swinattunet.webp"
+  alt: "Method diagram: a CT volume passes through convolutional and transformer encoders side by side, then through a decoder whose skip connections are filtered by attention gates, giving a 3D organ mask."
+  caption: "Figure 1(a) from the paper"
+  paper: "https://doi.org/10.1002/mp.16750"
   bibtex: |
-    @inproceedings{sultan2026walkgpt,
-      title     = {{WalkGPT}: Grounded Vision--Language Conversation with Depth-Aware Segmentation for Pedestrian Navigation},
-      author    = {Sultan, Rafi Ibn and Zhu, Hui and Zhou, Xiangyu and Li, Chengyin and Khanduri, Prashant and Brocanelli, Marco and Zhu, Dongxiao},
-      booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-      year      = {2026}
+    @article{li2023swinattunet,
+      title   = {A New Architecture Combining Convolutional and Transformer-Based Networks for Automatic {3D} Multi-Organ Segmentation on {CT} Images},
+      author  = {Li, Chengyin and Bagher-Ebadian, Hassan and Sultan, Rafi Ibn and Elshaikh, Mohamed and Movsas, Benjamin and Zhu, Dongxiao and Chetty, Indrin J.},
+      journal = {Medical Physics},
+      volume  = {50},
+      number  = {11},
+      pages   = {6990--7002},
+      year    = {2023},
+      doi     = {10.1002/mp.16750}
     }
