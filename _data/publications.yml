@@ -175,12 +175,14 @@
       venue: "ICML New Frontiers in Adversarial ML Workshop"
       short: "ICML Workshop"
       year: 2023
-    - title: "Saliency-guided Adversarial Training for Learning Generalizable Features with Applications to Medical Imaging Classification"
+      url: "https://openreview.net/forum?id=a7pK9UK4kB"
+    - title: "Saliency Guided Adversarial Training for Learning Generalizable Features with Applications to Medical Imaging Classification System"
       topics: "medical trust"
       authors: "Xin Li, Yao Qiang, Chengyin Li, Sijia Liu, Dongxiao Zhu"
       venue: "ICML New Frontiers in Adversarial ML Workshop"
       short: "ICML Workshop"
       year: 2022
+      url: "https://arxiv.org/abs/2209.04326"
 - group: "Conference Abstracts"
   tag: "A"
   items:
