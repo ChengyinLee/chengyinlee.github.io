@@ -1,6 +1,6 @@
 - area: "Segmentation and foundation models"
   title: "Can one model outline many organs, on CT and MR?"
-  text: "Transformers and SAM-style models for 2D and 3D scans."
+  text: "Transformers and promptable foundation models for 2D and 3D scans."
   papers:
     - { name: "FocalUNETR", href: "#paper-focalunetr" }
     - { name: "MulModSeg", href: "#paper-mulmodseg" }

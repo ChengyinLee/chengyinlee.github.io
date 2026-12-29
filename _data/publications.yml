@@ -67,6 +67,7 @@
       short: "ICCR"
       year: 2024
       url: "https://www.iccr2024.org/papers/526351.pdf"
+      preprint: "https://doi.org/10.2139/ssrn.4700911"
     - title: "FocalUNETR: A Focal Transformer for Boundary-aware Prostate Segmentation using CT Images"
       code: "https://github.com/ChengyinLee/FocalUNETR"
       topics: "medical"
@@ -146,7 +147,7 @@
       venue: "Transactions on Machine Learning Research (TMLR)"
       short: "TMLR"
       year: 2026
-      url: "https://openreview.net/pdf/5bbd1c8d4dc901aad896d7da28ad0eaf531efb4e.pdf"
+      url: "https://openreview.net/forum?id=4uRlbSNevR"
     - title: "Enhancing CT Image Segmentation Accuracy Through Ensemble Loss Function Optimization"
       topics: "medical"
       authors: "Chengyin Li, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Yao Qiang, Kundan Thind, Dongxiao Zhu, Indrin J. Chetty"

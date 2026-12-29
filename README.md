@@ -40,6 +40,7 @@ Almost all content lives in plain data files — no need to touch HTML/CSS to up
 | `assets/fonts/instrument-sans*` | The typeface, served from this site (SIL Open Font License) |
 
 When you add a selected paper, give its picture's width and height in `image_size`, so the page does not jump while it loads.
+A wide diagram is hard to read on a small card: `thumb` and `thumb_size` show one part of it, and a click still opens the whole figure.
 
 ## Run locally
 ```bash

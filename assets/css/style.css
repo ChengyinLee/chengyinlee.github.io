@@ -207,7 +207,8 @@ input[type=range]::-moz-range-track{background:var(--rule);border-radius:9px;hei
 .rows p{color:var(--muted);margin-top:4px;font-size:15px}
 .rows time{line-height:1.5}
 
-.years{display:flex;align-items:flex-end;gap:clamp(6px,1.4vw,20px);max-width:520px;margin-bottom:36px}
+.years{display:flex;align-items:flex-end;gap:clamp(6px,1.4vw,20px);max-width:520px;margin-bottom:20px}
+.years__note{font-size:14px;line-height:1.55;color:var(--faint);margin-bottom:32px}
 .years div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
 .years a{display:block;width:100%;max-width:36px;height:13px;border-radius:4px;background:var(--other);transition:opacity .25s}
 .years .t-medical{background:var(--medical)}.years .t-foundation{background:var(--foundation)}.years .t-trust{background:var(--trust)}
@@ -322,7 +323,7 @@ input[type=range]::-moz-range-track{background:var(--rule);border-radius:9px;hei
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{
   :root{--air:44px}
-  .rail,.scene,.story,.filters,.years,.textbtn,.bio .more,.feat .links button{display:none!important}
+  .rail,.scene,.story,.filters,.years,.years__note,.textbtn,.bio .more,.feat .links button{display:none!important}
   main{margin:0;max-width:none}.hero{display:block;min-height:0;padding:0 0 12px}
   h2,.pubgroup>h3,.sub{break-after:avoid}
   .card,.feat,.area,.pub,.next li,.path li,.awards li,.rows li,.bio,.foot__in{break-inside:avoid}

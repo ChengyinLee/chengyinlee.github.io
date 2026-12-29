@@ -28,7 +28,7 @@
   if(zoom&&zoom.showModal){
     var zImg=zoom.querySelector('img');
     document.querySelectorAll('[data-zoom]').forEach(function(btn){
-      btn.addEventListener('click',function(){var i=btn.querySelector('img');zImg.src=i.currentSrc||i.src;zImg.alt=i.alt;zoom.showModal();});
+      btn.addEventListener('click',function(){var i=btn.querySelector('img');zImg.src=btn.getAttribute('data-zoom')||i.src;zImg.alt=i.alt;zoom.showModal();});
     });
     zoom.addEventListener('click',function(e){if(e.target===zoom||e.target.closest('.zoom__close'))zoom.close();});
   }
@@ -64,7 +64,7 @@
         });
         var s=document.createElement('span');s.textContent=y;col.appendChild(s);years.appendChild(col);
       }
-      years.hidden=false;
+      years.hidden=false;var yn=document.getElementById('yearsNote');if(yn)yn.hidden=false;
     }
     var hit=function(li,f){return f==='all'||li.getAttribute('data-topics').split(' ').indexOf(f)>-1;};
     var btns=[].slice.call(bar.querySelectorAll('[data-filter]')), more=document.getElementById('pubAll'), open=false, now='all', FEW=6;
@@ -73,7 +73,7 @@
       pubs.forEach(function(li){var on=hit(li,now);li.hidden=!on||(now==='all'&&!open&&n>=FEW);if(on)n++;});
       dots.forEach(function(d){d[0].classList.toggle('is-off',!hit(d[1],now));});
       document.querySelectorAll('#fullList .pubgroup').forEach(function(g){g.hidden=!g.querySelector('.pub:not([hidden])');});
-      status.textContent=now==='all'?'':'Showing '+n+' of '+pubs.length+' papers';
+      status.textContent=now==='all'?'':'Showing '+n+' of '+pubs.length+' publications';
       if(more){more.hidden=now!=='all'||open;more.setAttribute('aria-expanded',open?'true':'false');}
     };
     var unfold=function(){open=true;show();};

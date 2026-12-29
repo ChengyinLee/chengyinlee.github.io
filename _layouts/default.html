@@ -173,7 +173,7 @@
       {% for f in site.data.featured %}
       <article class="feat{% if forloop.index <= 2 %} feat--wide{% endif %}" id="paper-{{ f.id }}">
         <figure>
-          <button class="plate" type="button" data-zoom aria-label="Enlarge figure: {{ f.name }}"><img src="{{ f.image | relative_url }}" alt="{{ f.alt }}" loading="lazy" width="{{ f.image_size[0] }}" height="{{ f.image_size[1] }}" style="--ratio:{{ f.image_size[0] }}/{{ f.image_size[1] }}"></button>
+          {% assign pic = f.thumb | default: f.image %}{% assign size = f.thumb_size | default: f.image_size %}<button class="plate" type="button" data-zoom="{{ f.image | relative_url }}" aria-label="Open the whole figure: {{ f.name }}"><img src="{{ pic | relative_url }}" alt="{{ f.alt }}" loading="lazy" width="{{ size[0] }}" height="{{ size[1] }}" style="--ratio:{{ size[0] }}/{{ size[1] }}"></button>
           <figcaption>{{ f.caption }}</figcaption>
         </figure>
         <div class="feat__body">
@@ -199,11 +199,12 @@
   <section class="band split pubs-sec" id="publications">
     {% assign n = 0 %}{% for g in site.data.publications %}{% assign n = n | plus: g.items.size %}{% endfor %}
     <div class="split__side">
-      <h2>All {{ n }} papers</h2>
-      <p>Each block in the chart is one paper. My name is in <span class="me">red</span>. See also <a href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a> and my <a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">CV</a>.</p>
+      <h2>All {{ n }} publications</h2>
+      <p>Journal and conference papers, workshop papers, abstracts and a preprint. My name is in <span class="me">red</span>. See also <a href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a> and my <a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">CV</a>.</p>
     </div>
     <div>
       <div class="years" id="years" hidden></div>
+      <p class="years__note" id="yearsNote" hidden>One block per publication, colored by its main area (gray: other). Some belong to two areas.</p>
       <div class="filters" id="pubFilters" role="group" aria-label="Filter papers" hidden>
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="first" aria-pressed="false">First author</button>
@@ -223,7 +224,7 @@
               <div>
                 <h4>{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h4>
                 <p>{{ pub.authors | replace: 'Chengyin Li', '<strong class="me">Chengyin Li</strong>' }}.{% if pub.short %} <em>{{ pub.venue }}</em>.{% endif %}</p>
-                {% if pub.note or pub.url or pub.preprint or pub.code %}<p class="pub__links">{% if pub.note %}<b>{{ pub.note }}</b>{% endif %}{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener" aria-label="Paper: {{ pub.title | escape }}">Paper</a>{% endif %}{% if pub.preprint %}<a href="{{ pub.preprint }}" target="_blank" rel="noopener" aria-label="arXiv: {{ pub.title | escape }}">arXiv</a>{% endif %}{% if pub.code %}<a href="{{ pub.code }}" target="_blank" rel="noopener" aria-label="Code: {{ pub.title | escape }}">Code</a>{% endif %}</p>{% endif %}
+                {% if pub.note or pub.url or pub.preprint or pub.code %}<p class="pub__links">{% if pub.note %}<b>{{ pub.note }}</b>{% endif %}{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener" aria-label="Paper: {{ pub.title | escape }}">Paper</a>{% endif %}{% if pub.preprint %}<a href="{{ pub.preprint }}" target="_blank" rel="noopener" aria-label="Preprint: {{ pub.title | escape }}">{% if pub.preprint contains "arxiv" %}arXiv{% else %}Preprint{% endif %}</a>{% endif %}{% if pub.code %}<a href="{{ pub.code }}" target="_blank" rel="noopener" aria-label="Code: {{ pub.title | escape }}">Code</a>{% endif %}</p>{% endif %}
               </div>
             </li>
             {% endfor %}
@@ -231,7 +232,7 @@
         </div>
         {% endfor %}
       </div>
-      <button class="textbtn" type="button" id="pubAll" aria-expanded="false" aria-controls="fullList" hidden>Show all {{ n }} papers</button>
+      <button class="textbtn" type="button" id="pubAll" aria-expanded="false" aria-controls="fullList" hidden>Show all {{ n }} publications</button>
     </div>
   </section>
 

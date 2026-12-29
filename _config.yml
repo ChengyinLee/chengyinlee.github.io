@@ -17,7 +17,7 @@ author:
   location         : "Detroit, MI, USA"
   avatar           : "/images/chengyin_portrait.webp"
   avatar_small     : "/images/chengyin_portrait-280.webp"   # same picture, 280 px, for the menu and About
-  blurb            : "I teach medical AI to use what is already known about a patient, and to notice when it is wrong."   # the one sentence under the name
+  blurb            : "I build medical AI that uses what is already known about a patient, and notices when that knowledge is wrong."   # the one sentence under the name
   contact_line     : "I’m glad to talk about research and collaboration:"
   bio              : "Chengyin Li is an AI Researcher in the Department of Radiation Oncology at Henry Ford Health. Chengyin develops medical image segmentation methods that learn from a patient’s earlier scans and stay dependable when that information is wrong or missing. A graduate of Wayne State University (Ph.D. in Computer Science, 2024), Chengyin received the department’s Michael E. Conrad Award. Publications include papers at AAAI, ICLR, CVPR, NeurIPS, ECCV and MICCAI, and in Medical Physics."   # shown next to Contact, for talk hosts
   availability     : ""   # e.g. "I am looking for faculty positions starting in fall 2027." Leave empty to hide.

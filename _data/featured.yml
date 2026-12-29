@@ -6,7 +6,7 @@
   authors: "Chengyin Li, Qisheng He, Doris N. Rusu, Rafi Ibn Sultan, Anna Lavrova, Anthony Doemer, Eric A. Mellon, Dongxiao Zhu, Kundan S. Thind"
   venue: "AAAI 2027, to appear"
   role: "First and co-corresponding author"
-  result: "An earlier contour helps only when it can be trusted. Designs that check it hold up when it is shifted or missing."
+  result: "An earlier contour helps only when it can be trusted. Networks that check it first stay reliable when it is shifted or missing."
   image: "/images/papers/prioradapt.webp"
   image_size: [2400, 591]
   alt: "Method diagram: three ways to give a segmentation network an earlier contour. The first joins it to the scan at the input, the second adds a small encoder that joins at the bottleneck, and the third also gates it voxel by voxel in the decoder."
@@ -53,9 +53,11 @@
   role: "First author"
   result: "One model learns from unpaired CT and MR scans, guided by a text prompt that names the scan type."
   image: "/images/papers/mulmodseg.webp"
+  thumb: "/images/papers/mulmodseg-part.webp"   # the part shown on the card; a click opens the whole figure
+  thumb_size: [890, 600]
   image_size: [2000, 683]
   alt: "Method diagram: a vision encoder and decoder for CT or MR input, guided by text prompts that name the scan type and organ, with training that alternates CT and MR."
-  caption: "Figure 1 from the paper"
+  caption: "Part of Figure 1"
   paper: "https://arxiv.org/abs/2411.15576"
   code: "https://github.com/ChengyinLee/MulModSeg_2024"
   bibtex: |
@@ -73,9 +75,11 @@
   role: "First author"
   result: "Brings the Segment Anything Model to 3D CT. It makes its own prompts, so nobody has to click."
   image: "/images/papers/autoprosam.webp"
+  thumb: "/images/papers/autoprosam-part.webp"   # the part shown on the card; a click opens the whole figure
+  thumb_size: [704, 526]
   image_size: [2000, 800]
   alt: "Method diagram: SAM blocks with depth adapters in four stages, an automatic prompt generator and a mask decoder."
-  caption: "Figure 2 from the paper"
+  caption: "Part of Figure 2"
   paper: "https://arxiv.org/abs/2308.14936"
   code: "https://github.com/ChengyinLee/AutoProSAM_2024"
   bibtex: |
@@ -93,9 +97,11 @@
   role: "First author"
   result: "The edge of the prostate is blurry on CT. This transformer learns that edge as a second task."
   image: "/images/papers/focalunetr.webp"
+  thumb: "/images/papers/focalunetr-part.webp"   # the part shown on the card; a click opens the whole figure
+  thumb_size: [660, 344]
   image_size: [2000, 870]
   alt: "Method diagram: a focal transformer encoder and convolutional decoder with two outputs, the prostate mask and its boundary."
-  caption: "Figure 1 from the paper"
+  caption: "Part of Figure 1"
   paper: "https://link.springer.com/chapter/10.1007/978-3-031-43898-1_57"
   code: "https://github.com/ChengyinLee/FocalUNETR"
   bibtex: |
@@ -114,9 +120,11 @@
   role: "First author"
   result: "A convolutional network sees the detail, a transformer sees the wider scan. Together they outline organs in 3D."
   image: "/images/papers/swinattunet.webp"
+  thumb: "/images/papers/swinattunet-part.webp"   # the part shown on the card; a click opens the whole figure
+  thumb_size: [678, 446]
   image_size: [2000, 999]
   alt: "Method diagram: a CT volume passes through convolutional and transformer encoders side by side, then through a decoder whose skip connections are filtered by attention gates, giving a 3D organ mask."
-  caption: "Figure 1(a) from the paper"
+  caption: "Part of Figure 1(a)"
   paper: "https://doi.org/10.1002/mp.16750"
   bibtex: |
     @article{li2023swinattunet,

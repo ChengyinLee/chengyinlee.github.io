@@ -21,7 +21,7 @@
   text: "Paper accepted to <strong>Medical Physics</strong>: Cross-Fraction Prior Learning for organ-at-risk segmentation in abdominal MR-guided radiotherapy."
   card: "Medical Physics"
   art: slices
-  short: "Two papers accepted: organs for MR-guided treatment, and a heart artery in 3D."
+  short: "Two papers accepted: outlining organs for MR-guided treatment, and a heart artery in 3D."
   links: [{ name: "Cross-Fraction", href: "#paper-cross-fraction" }, { name: "Heart artery", href: "https://doi.org/10.1002/mp.70653" }]
 - date: "2026.08"
   text: "Paper accepted to <strong>Medical Physics</strong>: a Neighborhood Attention Transformer for 3D segmentation of the left anterior descending artery."
