@@ -5,12 +5,12 @@
   var cv = document.getElementById('story'), list = document.getElementById('steps');
   if (!cv || !list) return;
   var g = cv.getContext('2d'), base = cv.getAttribute('data-src'), items = [].slice.call(list.children);
-  var box = document.getElementById('trust'), range = document.getElementById('trustShift'), say = document.getElementById('trustText');
+  var box = document.getElementById('trust'), range = document.getElementById('trustShift'), say = document.getElementById('trustText'), ask = document.getElementById('ask'), show = document.getElementById('askShow'), question = ask.innerHTML;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches, W = 1440, H = 1000;
   var COL = { liver: '#ff7657', spleen: '#c07ac3', kidneys: '#ffb443', stomach: '#ff9db0', pancreas: '#f3d14f', colon: '#4fc4b8', bowel: '#9ae0cf', arteries: '#ff5a50', veins: '#6d95f2', adrenals: '#dd9850', spine: '#e6dcc6', ribs: '#e6dcc6' };
   var NAME = { liver: 'Liver', spleen: 'Spleen', kidneys: 'Kidney', pancreas: 'Pancreas', arteries: 'Aorta', colon: 'Colon', stomach: 'Stomach' };
   var ORDER = ['prior', 'check', 'segment', 'explain', 'review'], AMBER = '#ffc247';
-  var img, parts, kid, heat, w = { ct: 1, prior: 1, check: 0, seg: 0, fill: 0, heat: 0, tag: 0 }, goal, cam = { x: 720, y: 510, s: 1 }, camGoal, step = 'prior', t0 = 0, auto = !still, timer, shift = { x: 0, y: 0 }, drag, raf, last = 0, seen = false, held = /[?&]step=/.test(location.search);
+  var img, parts, kid, heat, w = { ct: 1, prior: 1, find: 0, check: 0, seg: 0, fill: 0, heat: 0, tag: 0 }, goal, cam = { x: 720, y: 510, s: 1 }, camGoal, step = 'prior', t0 = 0, auto = !still, timer, shift = { x: 0, y: 0 }, asking = false, reveal, drag, raf, last = 0, seen = false, held = /[?&]step=/.test(location.search);
 
   function smooth(p) { // closed curve through edge midpoints
     var q = new Path2D(), n = p.length / 2;
@@ -26,20 +26,27 @@
   }
   function edge(p, x, y) { var m = 1e9; for (var i = 0; i < p.length; i += 2) m = Math.min(m, Math.hypot(p[i] - x, p[i + 1] - y)); return m; }
 
-  function set(name, user) {
+  function inside(p, x, y) { var c = false; for (var i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > y) !== (p[j + 1] > y) && x < (p[j] - p[i]) * (y - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) c = !c; return c; }
+  function hit(p, x, y) { return inside(p, x, y) || edge(p, x, y) < 26; }
+
+  // Step 2 first asks the reader to find the contour that no longer fits, then opens it up to be moved.
+  function set(name, user, found) {
+    asking = name === 'check' && !found; clearTimeout(reveal); if (asking) { ask.innerHTML = question; move(60); if (!user && auto && seen) reveal = setTimeout(function () { set('check', false, true); }, 4200); }
+    box.classList.toggle('is-ask', asking); box.hidden = name !== 'check';
     step = name; if (!held) t0 = performance.now(); held = false;
     items.forEach(function (li) { var on = li.getAttribute('data-step') === name; li.classList.toggle('is-on', on); var b = li.querySelector('button'); if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-    goal = { ct: name === 'check' ? .8 : name === 'explain' ? .72 : .92, prior: name === 'prior' ? 1 : 0, check: name === 'check' ? 1 : 0, seg: name === 'segment' || name === 'review' ? 1 : name === 'explain' ? .75 : 0, fill: name === 'segment' ? .5 : name === 'review' ? .3 : 0, heat: name === 'explain' ? 1 : 0, tag: name === 'review' ? 1 : 0 };
-    camGoal = name === 'check' ? { x: 900, y: 715, s: 2.2 } : { x: 720, y: 510, s: 1 };
-    box.hidden = name !== 'check';
+    goal = { ct: asking ? .95 : name === 'check' ? .8 : name === 'explain' ? .72 : .92, prior: name === 'prior' ? 1 : 0, find: asking ? 1 : 0, check: found ? 1 : 0, seg: name === 'segment' || name === 'review' ? 1 : name === 'explain' ? .75 : 0, fill: name === 'segment' ? .5 : name === 'review' ? .3 : 0, heat: name === 'explain' ? 1 : 0, tag: name === 'review' ? 1 : 0 };
+    // while asking, the scan moves aside so that the question box covers as little of it as possible (on phones the box is below)
+    camGoal = asking && getComputedStyle(box).position === 'absolute' ? { x: 545, y: 604, s: .88 } : found ? { x: 900, y: 715, s: 2.2 } : { x: 720, y: 510, s: 1 };
     if (user) auto = false;
     list.classList.toggle('is-auto', auto && seen);
     clearTimeout(timer); if (auto && seen) timer = setTimeout(function () { set(ORDER[(ORDER.indexOf(name) + 1) % 5]); }, 6500);
     if (still) { w = goal; cam = camGoal; }
     wake();
   }
+  function move(v) { range.value = v; shift = { x: v * .9, y: v * .55 }; trust(); }
   function trust() {
-    var d = Math.hypot(shift.x, shift.y); say.textContent = d < 14 ? 'It matches today’s kidney, so it is used all the way round.' : d < 75 ? 'Yellow parts still fit today’s kidney and are used. Grey parts no longer fit and are ignored.' : 'It no longer fits. It is ignored, and the scan alone decides.';
+    var d = Math.hypot(shift.x, shift.y); say.textContent = d < 14 ? 'It matches today’s kidney, so it is used all the way round.' : d < 75 ? 'Yellow parts still fit today’s kidney and are used. Gray parts no longer fit and are ignored.' : 'It no longer fits. It is ignored, and the scan alone decides.';
   }
 
   function stroke(path, col, lw, a) { g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = lw / cam.s; g.stroke(path); }
@@ -59,6 +66,7 @@
     if (w.heat > .01) heat.forEach(function (c) { var q = Math.min(1, Math.max(0, age * 1.6 - c.d * .0016)); g.globalAlpha = w.heat * q * c.v * .82; g.fillStyle = c.c; g.fillRect(c.x + 1.5, c.y + 1.5, 33, 33); });
     g.globalCompositeOperation = 'source-over';
     if (w.prior > .01) { g.setLineDash([15 / cam.s, 11 / cam.s]); g.lineDashOffset = still ? 0 : -now * .012; parts.forEach(function (p) { if (!p.bone) stroke(p.old, AMBER, 4.5, w.prior); }); g.setLineDash([]); }
+    if (w.find > .01) { g.setLineDash([15 / cam.s, 11 / cam.s]); parts.forEach(function (p) { if (p.bone || p.a < 2600) return; if (p === kid) { g.save(); g.translate(shift.x, shift.y); } stroke(p.path, AMBER, 4.5, w.find); if (p === kid) g.restore(); }); g.setLineDash([]); }
     if (w.check > .01) {
       g.globalAlpha = w.check * .16; g.fillStyle = kid.col; g.fill(kid.path); stroke(kid.path, '#ffffff', 4, w.check * .95);
       var q = kid.dense; g.lineWidth = 8 / cam.s;
@@ -96,14 +104,20 @@
     // attention-like patches: strongest along the liver and kidney edges
     var focus = parts.filter(function (p) { return p.n === 'liver' || p.n === 'kidneys'; }); focus.forEach(function (p) { p.dense = p.dense || dense(p.raw, 14); }); heat = [];
     for (var y = 72; y < 970; y += 36) for (var x = 108; x < 1310; x += 36) { var m = 1e9; focus.forEach(function (p) { m = Math.min(m, edge(p.dense, x + 18, y + 18)); }); var n = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453 % 1), v = Math.exp(-Math.pow(m / 34, 2)) * (.62 + .38 * n) + .10 * n; if (v > .05) heat.push({ x: x, y: y, v: v, d: Math.hypot(x - 330, y - 560), c: v > .72 ? '#ffe27a' : v > .5 ? '#ffab45' : v > .28 ? '#f2653f' : '#8d3f8f' }); }
-    shift = { x: 34 * .9, y: 34 * .55 }; trust();
+    move(60);
     items.forEach(function (li) { li.addEventListener('click', function (e) { if (!e.target.closest('a')) set(li.getAttribute('data-step'), true); }); });
-    range.addEventListener('input', function () { auto = false; clearTimeout(timer); list.classList.remove('is-auto'); shift = { x: range.value * .9, y: range.value * .55 }; trust(); wake(); });
-    cv.addEventListener('pointerdown', function (e) { if (step !== 'check') return; auto = false; clearTimeout(timer); list.classList.remove('is-auto'); drag = at(e); drag.sx = shift.x; drag.sy = shift.y; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
-    cv.addEventListener('pointermove', function (e) { if (step === 'check') cv.style.cursor = drag ? 'grabbing' : 'grab'; else cv.style.cursor = ''; if (!drag) return; var p = at(e); shift = { x: Math.max(-150, Math.min(150, drag.sx + p.x - drag.x)), y: Math.max(-130, Math.min(130, drag.sy + p.y - drag.y)) }; trust(); wake(); });
+    range.addEventListener('input', function () { auto = false; clearTimeout(timer); list.classList.remove('is-auto'); move(range.value); wake(); });
+    show.addEventListener('click', function () { set('check', true, true); range.focus({ preventScroll: true }); });
+    cv.addEventListener('click', function (e) {
+      if (!asking) return; var p = at(e), x = p.x, y = p.y; auto = false; clearTimeout(timer); clearTimeout(reveal); list.classList.remove('is-auto');
+      if (hit(kid.raw, x - shift.x, y - shift.y) || hit(kid.raw, x, y)) return set('check', true, true);
+      var o = parts.filter(function (q) { return !q.bone && q.a >= 2600 && hit(q.raw, x, y); })[0]; ask.innerHTML = o ? 'That one still fits. <b>Try another.</b>' : 'Tap one of the <b>yellow outlines</b>.';
+    });
+    cv.addEventListener('pointerdown', function (e) { if (step !== 'check' || asking) return; auto = false; clearTimeout(timer); list.classList.remove('is-auto'); drag = at(e); drag.sx = shift.x; drag.sy = shift.y; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+    cv.addEventListener('pointermove', function (e) { if (asking) cv.style.cursor = 'pointer'; else if (step === 'check') cv.style.cursor = drag ? 'grabbing' : 'grab'; else cv.style.cursor = ''; if (!drag) return; var p = at(e); shift = { x: Math.max(-150, Math.min(150, drag.sx + p.x - drag.x)), y: Math.max(-130, Math.min(130, drag.sy + p.y - drag.y)) }; trust(); wake(); });
     ['pointerup', 'pointercancel'].forEach(function (k) { cv.addEventListener(k, function () { drag = null; cv.style.cursor = ''; }); });
     addEventListener('resize', wake);
-    new IntersectionObserver(function (e) { var on = e[0].isIntersecting; if (on === seen) return; seen = on; if (on) set(step); else { clearTimeout(timer); list.classList.remove('is-auto'); } }, { threshold: .25 }).observe(cv);
-    var q = /[?&]step=(\w+)/.exec(location.search); set(q ? q[1] : 'prior', !!q); if (q) { w = JSON.parse(JSON.stringify(goal)); cam = { x: camGoal.x, y: camGoal.y, s: camGoal.s }; t0 = -1e5; held = true; } draw(performance.now()); if (document.fonts) document.fonts.ready.then(wake);
+    new IntersectionObserver(function (e) { var on = e[0].isIntersecting; if (on === seen) return; seen = on; if (on) set(step, false, step === 'check' && !asking); else { clearTimeout(timer); clearTimeout(reveal); list.classList.remove('is-auto'); } }, { threshold: .25 }).observe(cv);
+    var q = /[?&]step=(\w+)/.exec(location.search); set(q ? q[1] : 'prior', !!q, !!q && q[1] === 'check'); if (q) { w = JSON.parse(JSON.stringify(goal)); cam = { x: camGoal.x, y: camGoal.y, s: camGoal.s }; t0 = -1e5; held = true; } draw(performance.now()); if (document.fonts) document.fonts.ready.then(wake);
   }).catch(function (e) { list.classList.remove('is-live'); if (window.console) console.warn('Research figure not available', e); });
 })();

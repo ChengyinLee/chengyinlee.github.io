@@ -136,7 +136,7 @@
     <div class="story__in">
       <div class="story__fig">
         <canvas id="story" data-src="{{ '/assets/anatomy/' | relative_url }}" width="1200" height="860" role="img" aria-label="One CT slice through the abdomen, shown at each of the five steps."></canvas>
-        <div class="story__trust" id="trust" hidden><label for="trustShift">Move the earlier contour</label><input type="range" id="trustShift" min="-100" max="100" value="34"><p id="trustText" role="status"></p></div>
+        <div class="story__trust" id="trust" hidden><p class="story__ask" id="ask" role="status">Most earlier contours fit today’s scan. One does not. <b>Can you find it?</b></p><button type="button" id="askShow">Show me</button><label for="trustShift">Move the earlier contour</label><input type="range" id="trustShift" min="-100" max="100" value="34"><p id="trustText" role="status"></p></div>
       </div>
       <ol class="steps" id="steps">
         {% for s in prog.steps %}
@@ -177,12 +177,12 @@
           <figcaption>{{ f.caption }}</figcaption>
         </figure>
         <div class="feat__body">
-          <p class="feat__meta"><strong>{{ f.venue }}</strong> {{ f.role }}</p>
-          <h3>{{ f.name }}</h3>
+          <p class="feat__meta"><strong>{{ f.name }}</strong> {{ f.venue }}<i>·</i>{{ f.role }}</p>
+          <h3>{{ f.claim | default: f.name }}</h3>
           <p>{{ f.result }}</p>
           <p class="feat__title">{{ f.title }}</p>
           <div class="links">
-            {% if f.paper %}<a class="tl" href="{{ f.paper }}" target="_blank" rel="noopener" aria-label="Paper: {{ f.name }}">Paper</a>{% endif %}
+            {% if f.paper %}<a class="tl" href="{{ f.paper }}" target="_blank" rel="noopener" aria-label="Read the paper: {{ f.name }}">Read the paper</a>{% endif %}
             {% if f.code %}<a class="tl" href="{{ f.code }}" target="_blank" rel="noopener" aria-label="Code: {{ f.name }}">Code</a>{% endif %}
             <button class="tl" type="button" data-bib="bib-{{ f.id }}" aria-expanded="false" aria-controls="bib-{{ f.id }}" aria-label="BibTeX: {{ f.name }}">BibTeX</button>
           </div>

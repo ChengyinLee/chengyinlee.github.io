@@ -1,12 +1,14 @@
 # Featured papers on the home page, in display order.
-# `result` says what the paper does, in plain words; `role` says what part Chengyin played.
+# `claim` is the headline: the one thing the paper shows, as a sentence. `result` adds how, in plain words.
+# `role` says what part Chengyin played.
 - id: prioradapt
   name: "PriorAdapt"
   title: "PriorAdapt: A Design Space for Reliability-Aware Prior Conditioning in Medical Image Segmentation"
   authors: "Chengyin Li, Qisheng He, Doris N. Rusu, Rafi Ibn Sultan, Anna Lavrova, Anthony Doemer, Eric A. Mellon, Dongxiao Zhu, Kundan S. Thind"
   venue: "AAAI 2027, to appear"
   role: "First and co-corresponding author"
-  result: "An earlier contour helps only when it can be trusted. Networks that check it first stay reliable when it is shifted or missing."
+  claim: "An earlier contour helps only when it can be trusted"
+  result: "Networks that check it first stay reliable when it is shifted or missing."
   image: "/images/papers/prioradapt.webp"
   image_size: [2400, 591]
   alt: "Method diagram: three ways to give a segmentation network an earlier contour. The first joins it to the scan at the input, the second adds a small encoder that joins at the bottleneck, and the third also gates it voxel by voxel in the decoder."
@@ -23,12 +25,13 @@
       archivePrefix = {arXiv}
     }
 - id: cross-fraction
-  name: "Cross-Fraction Prior Learning"
+  name: "Cross-Fraction"
   title: "Cross-Fraction Prior Learning for Scalable Organ-at-Risk Segmentation in Abdominal MR-Guided Radiotherapy"
   authors: "Chengyin Li, Doris N. Rusu, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Anthony Doemer, Dongxiao Zhu, Parag J. Parikh, Kundan Thind"
   venue: "Medical Physics 2026"
   role: "First author"
-  result: "Uses the scan and contours from the previous treatment to outline today’s MR scan, in under 1.6 seconds and with no retraining for each patient."
+  claim: "The last treatment can guide today’s contours"
+  result: "Uses the previous scan and its contours to outline today’s MR scan, in under 1.6 seconds and with no retraining for each patient."
   image: "/images/papers/crossfraction.webp"
   image_size: [2000, 991]
   alt: "Method diagram: the current scan and the supporting scan with its contours follow two paths through a U-shaped network, joined by fusion blocks at every level."
@@ -51,7 +54,8 @@
   authors: "Chengyin Li, Hui Zhu, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Prashant Khanduri, Indrin Chetty, Kundan Thind, Dongxiao Zhu"
   venue: "WACV 2025"
   role: "First author"
-  result: "One model learns from unpaired CT and MR scans, guided by a text prompt that names the scan type."
+  claim: "One model can learn CT and MR without paired scans"
+  result: "A text prompt names the scan type, and training alternates between the two."
   image: "/images/papers/mulmodseg.webp"
   thumb: "/images/papers/mulmodseg-part.webp"   # the part shown on the card; a click opens the whole figure
   thumb_size: [890, 600]
@@ -73,7 +77,8 @@
   authors: "Chengyin Li, Rafi Ibn Sultan, Prashant Khanduri, Yao Qiang, Indrin Chetty, Dongxiao Zhu"
   venue: "WACV 2025"
   role: "First author"
-  result: "Brings the Segment Anything Model to 3D CT. It makes its own prompts, so nobody has to click."
+  claim: "Segment Anything can outline 3D CT without a click"
+  result: "The model makes its own prompts, so nobody has to mark the organs first."
   image: "/images/papers/autoprosam.webp"
   thumb: "/images/papers/autoprosam-part.webp"   # the part shown on the card; a click opens the whole figure
   thumb_size: [704, 526]
@@ -95,7 +100,8 @@
   authors: "Chengyin Li, Yao Qiang, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Prashant Khanduri, Indrin J. Chetty, Dongxiao Zhu"
   venue: "MICCAI 2023"
   role: "First author"
-  result: "The edge of the prostate is blurry on CT. This transformer learns that edge as a second task."
+  claim: "A blurry edge is worth learning on its own"
+  result: "The edge of the prostate is hard to see on CT. This transformer learns it as a second task."
   image: "/images/papers/focalunetr.webp"
   thumb: "/images/papers/focalunetr-part.webp"   # the part shown on the card; a click opens the whole figure
   thumb_size: [660, 344]
@@ -118,7 +124,8 @@
   authors: "Chengyin Li, Hassan Bagher-Ebadian, Rafi Ibn Sultan, Mohamed Elshaikh, Benjamin Movsas, Dongxiao Zhu, Indrin J. Chetty"
   venue: "Medical Physics 2023"
   role: "First author"
-  result: "A convolutional network sees the detail, a transformer sees the wider scan. Together they outline organs in 3D."
+  claim: "Outlining organs in 3D takes both detail and context"
+  result: "A convolutional network sees the detail, and a transformer sees the wider scan."
   image: "/images/papers/swinattunet.webp"
   thumb: "/images/papers/swinattunet-part.webp"   # the part shown on the card; a click opens the whole figure
   thumb_size: [678, 446]
