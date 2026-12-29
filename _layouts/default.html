@@ -48,15 +48,15 @@
 </head>
 <body>
 
-<a class="skip" href="#about">Skip to content</a>
+<a class="skip" href="#news">Skip to content</a>
 <header class="rail" id="rail">
   <a class="rail__id" href="#top"><img src="{{ author.avatar | relative_url }}" alt="" width="44" height="44"><strong>{{ author.name }}</strong></a>
   <nav class="rail__nav" id="navlinks" aria-label="Sections">
     <span class="rail__mark" id="railMark" aria-hidden="true"></span>
+    <a href="#news">News</a>
     <a href="#about">About</a>
     <a href="#research">Research</a>
     <a href="#papers">Publications</a>
-    <a href="#news">News</a>
     <a href="#service">Teaching</a>
     <a href="#background">Background</a>
     <a href="#contact">Contact</a>
@@ -101,6 +101,25 @@
     </div>
   </section>
 
+  <section class="band news-sec" id="news">
+    <h2>News</h2>
+    {% assign cards = site.data.news | where_exp: "x", "x.card" %}
+    <div class="cards">
+      {% for c in cards limit:3 %}
+      <article class="card card--{{ c.topic }}">
+        <time>{{ c.date }}</time>
+        <h3>{{ c.card }}</h3>
+        <p>{{ c.short }}</p>
+        <p class="refs">{% for p in c.links %}<a href="{{ p.href }}"{% unless p.href contains '#' %} target="_blank" rel="noopener"{% endunless %}>{{ p.name }}</a>{% endfor %}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <ul class="news" id="newsMore" hidden>
+      {% for item in site.data.news %}<li><time>{{ item.date }}</time><span>{{ item.text }}</span></li>{% endfor %}
+    </ul>
+    <button class="textbtn" type="button" data-more="newsMore" aria-expanded="false" aria-controls="newsMore" data-less="Show fewer">All {{ site.data.news.size }} updates</button>
+  </section>
+
   <section class="band split about" id="about">
     <div class="split__side"><h2>About</h2><img class="about__photo" src="{{ author.avatar | relative_url }}" alt="Portrait of {{ author.name }}" width="148" height="148"></div>
     <div class="about__text">{{ content }}</div>
@@ -120,17 +139,19 @@
         {% endfor %}
       </ol>
     </div>
-    <p class="story__note">{{ prog.loop }}. This figure illustrates the idea on a public CT scan; it does not show results from my models.</p>
+    <p class="story__note">{{ prog.loop }}. The figure is an illustration on a public CT scan, not a result from my models.</p>
   </section>
 
   <section class="band areas" id="areas">
-    <h2>Areas of focus</h2>
+    <h2>Questions I work on</h2>
     <div class="areas__grid">
       {% for r in site.data.research %}
       <article class="area">
         <div class="area__art area__art--{{ forloop.index }}"><img src="{{ '/assets/anatomy/area' | append: forloop.index | append: '.webp' | relative_url }}" alt="" loading="lazy" width="800" height="560"></div>
+        <p class="eyebrow">{{ r.area }}</p>
         <h3>{{ r.title }}</h3>
         <p>{{ r.text }}</p>
+        <p class="refs">{% for p in r.papers %}<a href="{{ p.href }}"{% unless p.href contains '#' %} target="_blank" rel="noopener"{% endunless %}>{{ p.name }}</a>{% endfor %}</p>
       </article>
       {% endfor %}
     </div>
@@ -152,9 +173,9 @@
         </figure>
         <div class="feat__body">
           <p class="feat__meta"><strong>{{ f.venue }}</strong> {{ f.role }}</p>
-          <h3>{{ f.title }}</h3>
+          <h3>{{ f.name }}</h3>
           <p>{{ f.result }}</p>
-          <p class="feat__authors">{{ f.authors | replace: 'Chengyin Li', '<strong class="me">Chengyin Li</strong>' }}</p>
+          <p class="feat__title">{{ f.title }}</p>
           <div class="links">
             {% if f.paper %}<a class="tl" href="{{ f.paper }}" target="_blank" rel="noopener" aria-label="Paper: {{ f.name }}">Paper</a>{% endif %}
             {% if f.code %}<a class="tl" href="{{ f.code }}" target="_blank" rel="noopener" aria-label="Code: {{ f.name }}">Code</a>{% endif %}
@@ -208,21 +229,6 @@
     </div>
   </section>
 
-  <section class="band split" id="news">
-    <h2>News</h2>
-    <div>
-      <ul class="news">
-        {% for item in site.data.news limit:4 %}<li><time>{{ item.date }}</time><span>{{ item.text }}</span></li>{% endfor %}
-      </ul>
-      {% if site.data.news.size > 4 %}
-      <ul class="news" id="newsMore" hidden>
-        {% for item in site.data.news offset:4 %}<li><time>{{ item.date }}</time><span>{{ item.text }}</span></li>{% endfor %}
-      </ul>
-      <button class="textbtn" type="button" data-more="newsMore" aria-expanded="false" aria-controls="newsMore" data-less="Show fewer">Show all {{ site.data.news.size }} updates</button>
-      {% endif %}
-    </div>
-  </section>
-
   <section class="band split" id="service">
     <h2>Teaching, talks and service</h2>
     <div>
@@ -234,8 +240,8 @@
       </ul>
       <dl class="service">
         <dt>Editorial</dt><dd>{% for e in site.data.service.editor %}{{ e }}{% unless forloop.last %}; {% endunless %}{% endfor %}</dd>
-        <dt>Program committee and conference reviewer</dt><dd class="tags">{% for p in site.data.service.program_committee %}<span>{{ p.venue }} <small>{{ p.years }}</small></span>{% endfor %}</dd>
-        <dt>Journal reviewer</dt><dd class="tags">{% for j in site.data.service.journals %}<span>{{ j.venue }} <small>{{ j.years }}</small></span>{% endfor %}</dd>
+        <dt>Reviewer</dt><dd>{{ site.data.service.program_committee.size }} conferences: {% for p in site.data.service.program_committee %}{{ p.venue }}{% unless forloop.last %}, {% endunless %}{% endfor %}.</dd>
+        <dd>{{ site.data.service.journals.size }} journals: {% for j in site.data.service.journals %}{{ j.venue }}{% unless forloop.last %}, {% endunless %}{% endfor %}.</dd>
       </dl>
     </div>
   </section>
@@ -247,13 +253,9 @@
     <div><h2>Education</h2>
       <ol class="path">{% for ed in site.data.education %}<li><time>{{ ed.period }}</time><h3>{{ ed.degree }}</h3><p>{{ ed.org }}{% if ed.extra %}<br><small>{{ ed.extra }}</small>{% endif %}{% if ed.thesis %}<br><small>Dissertation: “{{ ed.thesis }}”</small>{% endif %}</p></li>{% endfor %}</ol>
     </div>
-  </section>
-
-  <section class="band split" id="awards">
-    <h2>Awards</h2>
-    <ul class="rows">
-      {% for a in site.data.awards %}<li><time>{{ a.year }}</time><div><h3>{{ a.title }}</h3>{% if a.note %}<p>{{ a.note }}</p>{% endif %}</div></li>{% endfor %}
-    </ul>
+    <div class="back__wide" id="awards"><h2>Awards</h2>
+      <ol class="awards">{% for a in site.data.awards %}<li><time>{{ a.year }}</time><div><h3>{{ a.title }}</h3>{% if a.org %}<p>{{ a.org }}</p>{% endif %}</div></li>{% endfor %}</ol>
+    </div>
   </section>
 
   <footer class="foot" id="contact">

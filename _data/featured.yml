@@ -6,7 +6,7 @@
   authors: "Chengyin Li, Qisheng He, Doris N. Rusu, Rafi Ibn Sultan, Anna Lavrova, Anthony Doemer, Eric A. Mellon, Dongxiao Zhu, Kundan S. Thind"
   venue: "AAAI 2027, to appear"
   role: "First and co-corresponding author"
-  result: "An earlier contour helps only when it can be trusted. This paper studies how a network can use one safely, and shows that designs which check the contour hold up when it is shifted or missing."
+  result: "An earlier contour helps only when it can be trusted. Designs that check it hold up when it is shifted or missing."
   image: "/images/papers/prioradapt.webp"
   image_size: [2400, 591]
   alt: "Method diagram: three ways to give a segmentation network an earlier contour. The first joins it to the scan at the input, the second adds a small encoder that joins at the bottleneck, and the third also gates it voxel by voxel in the decoder."
@@ -28,7 +28,7 @@
   authors: "Chengyin Li, Doris N. Rusu, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Anthony Doemer, Dongxiao Zhu, Parag J. Parikh, Kundan Thind"
   venue: "Medical Physics 2026"
   role: "First author"
-  result: "Uses the scan and contours from a patient’s previous treatment to outline organs on today’s MR scan, in under 1.6 seconds a case and with no retraining for each patient."
+  result: "Uses the scan and contours from the previous treatment to outline today’s MR scan, in under 1.6 seconds and with no retraining for each patient."
   image: "/images/papers/crossfraction.webp"
   image_size: [2000, 991]
   alt: "Method diagram: the current scan and the supporting scan with its contours follow two paths through a U-shaped network, joined by fusion blocks at every level."
@@ -51,7 +51,7 @@
   authors: "Chengyin Li, Hui Zhu, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Prashant Khanduri, Indrin Chetty, Kundan Thind, Dongxiao Zhu"
   venue: "WACV 2025"
   role: "First author"
-  result: "One model learns from unpaired CT and MR scans. A text prompt tells it the scan type, and training alternates between the two."
+  result: "One model learns from unpaired CT and MR scans, guided by a text prompt that names the scan type."
   image: "/images/papers/mulmodseg.webp"
   image_size: [2000, 683]
   alt: "Method diagram: a vision encoder and decoder for CT or MR input, guided by text prompts that name the scan type and organ, with training that alternates CT and MR."
@@ -71,7 +71,7 @@
   authors: "Chengyin Li, Rafi Ibn Sultan, Prashant Khanduri, Yao Qiang, Indrin Chetty, Dongxiao Zhu"
   venue: "WACV 2025"
   role: "First author"
-  result: "Adapts the Segment Anything Model to 3D CT. It generates its own prompts, so nobody has to draw points or boxes by hand."
+  result: "Brings the Segment Anything Model to 3D CT. It makes its own prompts, so nobody has to click."
   image: "/images/papers/autoprosam.webp"
   image_size: [2000, 800]
   alt: "Method diagram: SAM blocks with depth adapters in four stages, an automatic prompt generator and a mask decoder."
@@ -91,7 +91,7 @@
   authors: "Chengyin Li, Yao Qiang, Rafi Ibn Sultan, Hassan Bagher-Ebadian, Prashant Khanduri, Indrin J. Chetty, Dongxiao Zhu"
   venue: "MICCAI 2023"
   role: "First author"
-  result: "The edge of the prostate is blurry on CT. This transformer learns that boundary as a second task, alongside the organ itself."
+  result: "The edge of the prostate is blurry on CT. This transformer learns that edge as a second task."
   image: "/images/papers/focalunetr.webp"
   image_size: [2000, 870]
   alt: "Method diagram: a focal transformer encoder and convolutional decoder with two outputs, the prostate mask and its boundary."
@@ -112,7 +112,7 @@
   authors: "Chengyin Li, Hassan Bagher-Ebadian, Rafi Ibn Sultan, Mohamed Elshaikh, Benjamin Movsas, Dongxiao Zhu, Indrin J. Chetty"
   venue: "Medical Physics 2023"
   role: "First author"
-  result: "Pairs a convolutional network, which sees fine local detail, with a transformer, which sees the wider scan. Together they outline organs on 3D CT, from the prostate, bladder and rectum to the lungs, liver and kidneys."
+  result: "A convolutional network sees the detail, a transformer sees the wider scan. Together they outline organs in 3D."
   image: "/images/papers/swinattunet.webp"
   image_size: [2000, 999]
   alt: "Method diagram: a CT volume passes through convolutional and transformer encoders side by side, then through a decoder whose skip connections are filtered by attention gates, giving a 3D organ mask."

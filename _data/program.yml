@@ -1,5 +1,5 @@
 # Research program: the treatment-day figure and the future directions on the home page.
-lead: "Radiotherapy is often given over several sessions, and organs move between them. My work follows one question through that process: how can a model use what is already known about a patient, and stay safe when that knowledge is wrong?"
+lead: "Radiotherapy is often given over several sessions, and organs move in between. How can a model learn from the last scan, and stay safe when that scan misleads it?"
 steps:
   - art: prior
     title: "Start from earlier sessions"
@@ -23,8 +23,8 @@ steps:
 loop: "Today’s approved contours become the starting point for the next session"
 directions:
   - title: "Reliable across hospitals"
-    text: "Test prior-aware segmentation on new scanners, hospitals and tumor sites, and train across hospitals without moving patient data."
+    text: "Test on new scanners, hospitals and tumor sites, and train across hospitals without moving patient data."
   - title: "From contours to decisions"
-    text: "Combine imaging with clinical and molecular data, so that models can support treatment decisions as well as contouring."
+    text: "Combine imaging with clinical and molecular data to support treatment decisions."
   - title: "Models clinicians can question"
-    text: "Build explanation and fairness checks into segmentation tools, so a reviewer can see when an outline needs a closer look."
+    text: "Show a reviewer which outlines need a closer look, and why."

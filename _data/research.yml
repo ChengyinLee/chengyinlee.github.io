@@ -1,16 +1,19 @@
-- title: "Medical Image Segmentation &amp; Foundation Models"
-  text: "2D and 3D multi-organ segmentation across CT and MR, with transformers and SAM-style foundation models."
+- area: "Segmentation and foundation models"
+  title: "Can one model outline many organs, on CT and MR?"
+  text: "Transformers and SAM-style models for 2D and 3D scans."
   papers:
     - { name: "FocalUNETR", href: "#paper-focalunetr" }
     - { name: "MulModSeg", href: "#paper-mulmodseg" }
     - { name: "AutoProSAM", href: "#paper-autoprosam" }
-- title: "Adaptive Radiotherapy &amp; Clinical AI"
-  text: "Using a patient’s earlier scans and contours to outline organs before each treatment, and staying dependable when that information is wrong or missing."
+- area: "Adaptive radiotherapy"
+  title: "How can a model use an earlier scan safely?"
+  text: "Learn from it when it helps. Ignore it when it is wrong or missing."
   papers:
     - { name: "PriorAdapt", href: "#paper-prioradapt" }
-    - { name: "Cross-Fraction Prior Learning", href: "#paper-cross-fraction" }
-- title: "Robust &amp; Reliable Deep Learning"
-  text: "Fairness, explainability and robustness methods that help deep models stay dependable in practice."
+    - { name: "Cross-Fraction", href: "#paper-cross-fraction" }
+- area: "Reliable deep learning"
+  title: "Can we see why a model decided, and whether it is fair?"
+  text: "Explanation and fairness methods for transformers."
   papers:
     - { name: "FairViT", href: "https://arxiv.org/abs/2301.13803" }
     - { name: "AttCAT", href: "https://proceedings.neurips.cc/paper_files/paper/2022/file/20e45668fefa793bd9f2edf19be12c4b-Paper-Conference.pdf" }
