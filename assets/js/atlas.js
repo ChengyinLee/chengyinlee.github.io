@@ -1,6 +1,6 @@
 /* The interactive CT on the home page. Plain WebGL2, no library.
    Organs below the scan plane are solid, organs above it are still points; the plane shows the real CT slice.
-   Data: assets/anatomy (see CREDITS.md there). */
+   Data: assets/anatomy (see CREDITS.txt there). */
 (function () {
   'use strict';
   var host = document.getElementById('atlas');
@@ -87,7 +87,7 @@
   function parse(buf) {
     var hl = new DataView(buf).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), at = 4 + hl;
     var ao = at; head.parts.forEach(function (p) { ao += p.v * 6 + p.t * 6; });
-    return head.parts.map(function (p) {
+    var list = [], one = function (p) {
       var n = p.v, d = new Int16Array(buf.slice(at, at + n * 6)), P = new Float32Array(n * 3), k, i; at += n * 6;
       for (k = 0; k < 3; k++) { var acc = 0; for (i = 0; i < n; i++) { acc += d[k * n + i]; P[i * 3 + k] = acc / head.scale; } }
       var di = new Int16Array(buf.slice(at, at + p.t * 6)), I = new Uint16Array(p.t * 3); at += p.t * 6;
@@ -108,6 +108,10 @@
       [[bufs[0], 3, 1], [bufs[1], 3, 1], [corner, 2, 0]].forEach(function (s, j) { gl.bindBuffer(gl.ARRAY_BUFFER, s[0]); gl.enableVertexAttribArray(j); gl.vertexAttribPointer(j, s[1], gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(j, s[2]); });
       gl.bindVertexArray(null);
       return { n: p.n, P: P, I: I, vao: vao, dot: dot, count: I.length, verts: n, c: rgb(COL[p.n]), dim: 0 };
+    };
+    // a few organs at a time, with short breaks, so the page stays responsive on a slow phone
+    return new Promise(function (ok, no) {
+      (function next(k) { var t = performance.now(); try { while (k < head.parts.length && performance.now() - t < 24) list.push(one(head.parts[k++])); } catch (e) { return no(e); } if (k < head.parts.length) setTimeout(next, 0, k); else ok(list); })(0);
     });
   }
 
@@ -209,8 +213,8 @@
   Promise.all([
     fetch(base + 'organs.bin').then(function (r) { if (!r.ok) throw 0; return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }),
     image(base + 'ct.webp'), image(base + 'labels.webp')
-  ]).then(function (r) {
-    parts = parse(r[0]); texture(r[1], 0); texture(r[2], 1);
+  ]).then(function (r) { return parse(r[0]).then(function (list) { return [list, r[1], r[2]]; }); }).then(function (r) {
+    parts = r[0]; texture(r[1], 0); texture(r[2], 1);
     quad = gl.createVertexArray(); gl.bindVertexArray(quad); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     seg = gl.createVertexArray(); gl.bindVertexArray(seg); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, -1, 1, -1, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     segBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, segBuf);

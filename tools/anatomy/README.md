@@ -12,4 +12,4 @@ python img.py 215      # out/ct.webp, labels.webp, slice.webp, slice.json
 ```
 
 `area1.webp` to `area3.webp`, `still.webp` and `images/share.jpg` are screenshots of the finished page.
-Source and licence: `assets/anatomy/CREDITS.md`.
+Source and licence: `assets/anatomy/CREDITS.txt`.

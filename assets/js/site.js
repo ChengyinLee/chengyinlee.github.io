@@ -108,11 +108,7 @@
     addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);place();
   }
 
-  try{
-    var repo='ChengyinLee/chengyinlee.github.io';
-    fetch('https://raw.githubusercontent.com/'+repo+'/google-scholar-stats/gs_data.json',{cache:'no-cache'})
-      .then(function(r){return r.ok?r.json():null;})
-      .then(function(d){if(d&&d.citedby!=null){var el=document.getElementById('total_cit');if(el)el.textContent=d.citedby;}})
-      .catch(function(){});
-  }catch(e){}
+  // citation count, only when it is switched on in _config.yml
+  var cit=document.getElementById('total_cit'), from=cit&&cit.getAttribute('data-src');
+  if(from)fetch(from).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.citedby!=null)cit.textContent=d.citedby;}).catch(function(){});
 })();

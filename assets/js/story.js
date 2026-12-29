@@ -81,8 +81,10 @@
   function wake() { if (!raf && img && goal) raf = requestAnimationFrame(frame); }
   function at(e) { var b = cv.getBoundingClientRect(), k = b.width / W * cam.s; return { x: cam.x + (e.clientX - b.left - b.width / 2) / k, y: cam.y + (e.clientY - b.top - b.height / 2) / k }; }
 
-  Promise.all([fetch(base + 'slice.json').then(function (r) { return r.json(); }), new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = base + 'slice.webp'; })]).then(function (r) {
-    img = r[1]; list.classList.add('is-live');
+  list.classList.add('is-live');
+  // the figure is below the first screen, so its picture loads when the reader comes near
+  new Promise(function (go) { if (/[?&]step=/.test(location.search)) return go(); var near = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { near.disconnect(); go(); } }, { rootMargin: '1200px' }); near.observe(cv); }).then(function () { return Promise.all([fetch(base + 'slice.json').then(function (r) { return r.json(); }), new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = base + 'slice.webp'; })]); }).then(function (r) {
+    img = r[1];
     parts = r[0].parts.map(function (p, k) { var c = centre(p.p), len = 0; for (var i = 0; i < p.p.length; i += 2) len += Math.hypot(p.p[(i + 2) % p.p.length] - p.p[i], p.p[(i + 3) % p.p.length] - p.p[i + 1]); return { n: p.n, a: p.a, k: k, c: c, len: len, col: COL[p.n] || '#ccc', bone: p.n === 'spine' || p.n === 'ribs', path: smooth(p.p), old: smooth(earlier(p.p, k + 1)), raw: p.p }; });
     kid = parts.filter(function (p) { return p.n === 'kidneys'; }).sort(function (a, b) { return b.c[0] - a.c[0]; })[0]; kid.dense = dense(kid.raw, 7);
     // attention-like patches: strongest along the liver and kidney edges
@@ -97,5 +99,5 @@
     addEventListener('resize', wake);
     new IntersectionObserver(function (e) { var on = e[0].isIntersecting; if (on === seen) return; seen = on; if (on) set(step); else { clearTimeout(timer); list.classList.remove('is-auto'); } }, { threshold: .25 }).observe(cv);
     var q = /[?&]step=(\w+)/.exec(location.search); set(q ? q[1] : 'prior', !!q); if (q) { w = JSON.parse(JSON.stringify(goal)); cam = { x: camGoal.x, y: camGoal.y, s: camGoal.s }; t0 = -1e5; held = true; } draw(performance.now()); if (document.fonts) document.fonts.ready.then(wake);
-  }).catch(function (e) { if (window.console) console.warn('Research figure not available', e); });
+  }).catch(function (e) { list.classList.remove('is-live'); if (window.console) console.warn('Research figure not available', e); });
 })();

@@ -1,5 +1,6 @@
 # Site Settings
 title                    : "Chengyin Li"
+seo_title                : "Chengyin Li · AI Researcher, Radiation Oncology, Henry Ford Health"   # browser tab and search results
 description              : "Researcher in AI for medical imaging, focusing on segmentation, adaptive radiotherapy, and foundation models. Department of Radiation Oncology, Henry Ford Health."
 url                      : "https://chengyinlee.github.io"
 repository               : "ChengyinLee/chengyinlee.github.io"
@@ -15,6 +16,7 @@ author:
   affiliation      : "Department of Radiation Oncology, Henry Ford Health"
   location         : "Detroit, MI, USA"
   avatar           : "/images/chengyin_portrait.webp"
+  avatar_small     : "/images/chengyin_portrait-280.webp"   # same picture, 280 px, for the menu and About
   blurb            : "I teach medical AI to use what is already known about a patient, and to notice when it is wrong."   # the one sentence under the name
   contact_line     : "I’m glad to talk about research and collaboration:"
   bio              : "Chengyin Li is an AI Researcher in the Department of Radiation Oncology at Henry Ford Health. Chengyin develops medical image segmentation methods that learn from a patient’s earlier scans and stay dependable when that information is wrong or missing. A graduate of Wayne State University (Ph.D. in Computer Science, 2024), Chengyin received the department’s Michael E. Conrad Award. Publications include papers at AAAI, ICLR, CVPR, NeurIPS, ECCV and MICCAI, and in Medical Physics."   # shown next to Contact, for talk hosts
@@ -37,6 +39,7 @@ metrics:
   i10index         : 14
   publications     : "20+"
   updated          : "December 2026"
+  auto             : false   # true: read the citation count from the google-scholar-stats branch (see README)
 
 # Reading Files
 include:

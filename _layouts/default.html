@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% assign author = site.author %}
   {% assign m = site.metrics %}
-  <title>{{ site.title }} · {{ author.title }}</title>
+  <title>{{ site.seo_title | default: site.title }}</title>
   <meta name="description" content="{{ site.description }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.title }}">
-  <meta property="og:title" content="{{ site.title }} · {{ author.title }}">
+  <meta property="og:title" content="{{ site.seo_title | default: site.title }}">
   <meta property="og:description" content="{{ site.description }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ '/images/share.jpg' | absolute_url }}">
@@ -27,22 +27,26 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ site.google_analytics_id }}');</script>
   {% endif %}
   <script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  {% assign ed = site.data.education | first %}{% assign award = site.data.awards | first %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "{{ author.name }}",
-    "url": "{{ site.url }}",
-    "image": "{{ author.avatar | absolute_url }}",
-    "jobTitle": "{{ author.title }}",
-    "worksFor": { "@type": "Organization", "name": "{{ author.affiliation }}" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Wayne State University" },
-    "sameAs": [
-      "{{ author.googlescholar }}",
-      "https://www.linkedin.com/in/{{ author.linkedin }}",
-      "https://github.com/{{ author.github }}",
-      "{{ author.dblp }}"
-    ]
+    "@type": "ProfilePage",
+    "url": {{ page.url | absolute_url | jsonify }},
+    "mainEntity": {
+      "@type": "Person",
+      "name": {{ author.name | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "image": {{ author.avatar | absolute_url | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "jobTitle": "AI Researcher",
+      "worksFor": { "@type": "Organization", "name": "Henry Ford Health", "department": { "@type": "Organization", "name": "Department of Radiation Oncology" } },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ ed.org | jsonify }} },
+      "award": {{ award.title | jsonify }},
+      "knowsAbout": ["Medical image segmentation", "Adaptive radiotherapy", "Medical foundation models", "Trustworthy AI"],
+      "sameAs": [{{ author.googlescholar | jsonify }}, {{ "https://www.linkedin.com/in/" | append: author.linkedin | jsonify }}, {{ "https://github.com/" | append: author.github | jsonify }}, {{ author.dblp | jsonify }}{% if author.orcid %}, {{ author.orcid | jsonify }}{% endif %}],
+      "subjectOf": [{% for f in site.data.featured %}{ "@type": "ScholarlyArticle", "headline": {{ f.title | jsonify }}, "author": [{% assign names = f.authors | split: ", " %}{% for a in names %}{ "@type": "Person", "name": {{ a | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if f.paper %}, "url": {{ f.paper | jsonify }}{% endif %} }{% unless forloop.last %}, {% endunless %}{% endfor %}]
+    }
   }
   </script>
 </head>
@@ -50,7 +54,7 @@
 
 <a class="skip" href="#news">Skip to content</a>
 <header class="rail" id="rail">
-  <a class="rail__id" href="#top"><img src="{{ author.avatar | relative_url }}" alt="" width="44" height="44"><strong>{{ author.name }}</strong></a>
+  <a class="rail__id" href="#top"><img src="{{ author.avatar_small | relative_url }}" alt="" width="44" height="44"><strong>{{ author.name }}</strong></a>
   <nav class="rail__nav" id="navlinks" aria-label="Sections">
     <span class="rail__mark" id="railMark" aria-hidden="true"></span>
     <a href="#news">News</a>
@@ -83,11 +87,11 @@
         <a class="pill" href="mailto:{{ author.email }}">Email</a>
       </div>
       <p class="more"><a href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>{% if author.github %}<a href="https://github.com/{{ author.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}<a href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></p>
-      {% if m.show %}<p class="stats"><span><b id="total_cit">{{ m.citations }}</b> citations</span> <span>h-index <b>{{ m.hindex }}</b></span> <span>i10-index <b>{{ m.i10index }}</b></span><br>Google Scholar, {{ m.updated }}</p>{% endif %}
+      {% if m.show %}<p class="stats"><span><b id="total_cit"{% if m.auto %} data-src="https://raw.githubusercontent.com/{{ site.repository }}/google-scholar-stats/gs_data.json"{% endif %}>{{ m.citations }}</b> citations</span> <span>h-index <b>{{ m.hindex }}</b></span> <span>i10-index <b>{{ m.i10index }}</b></span><br>Google Scholar, {{ m.updated }}</p>{% endif %}
     </div>
     <div class="scene">
       <div class="atlas" id="atlas" data-src="{{ '/assets/anatomy/' | relative_url }}">
-        <img class="atlas__still" src="{{ '/assets/anatomy/still.webp' | relative_url }}" alt="A real CT scan shown in 3D: below the scan plane the organs are solid and coloured, on the plane lies the CT slice with each organ outlined, and above it the lungs and heart are still faint." width="760" height="900">
+        <img class="atlas__still" src="{{ '/assets/anatomy/still.webp' | relative_url }}" srcset="{{ '/assets/anatomy/still-507.webp' | relative_url }} 507w, {{ '/assets/anatomy/still.webp' | relative_url }} 760w" sizes="(max-width:680px) 370px, 450px" fetchpriority="high" alt="A real CT scan shown in 3D: below the scan plane the organs are solid and coloured, on the plane lies the CT slice with each organ outlined, and above it the lungs and heart are still faint." width="760" height="900">
         <canvas aria-hidden="true"></canvas>
       </div>
       <div class="scene__side">
@@ -122,7 +126,7 @@
   </section>
 
   <section class="band split about" id="about">
-    <div class="split__side"><h2>About</h2><img class="about__photo" src="{{ author.avatar | relative_url }}" alt="Portrait of {{ author.name }}" width="148" height="148"></div>
+    <div class="split__side"><h2>About</h2><img class="about__photo" src="{{ author.avatar_small | relative_url }}" alt="Portrait of {{ author.name }}" width="148" height="148"></div>
     <div class="about__text">{{ content }}</div>
   </section>
 
@@ -148,7 +152,7 @@
     <div class="areas__grid">
       {% for r in site.data.research %}
       <article class="area">
-        <div class="area__art area__art--{{ forloop.index }}"><img src="{{ '/assets/anatomy/area' | append: forloop.index | append: '.webp' | relative_url }}" alt="" loading="lazy" width="800" height="560"></div>
+        <div class="area__art area__art--{{ forloop.index }}"><img src="{{ '/assets/anatomy/area' | append: forloop.index | append: '.webp' | relative_url }}" alt="" loading="lazy" width="640" height="448"></div>
         <p class="eyebrow">{{ r.area }}</p>
         <h3>{{ r.title }}</h3>
         <p>{{ r.text }}</p>
@@ -282,7 +286,8 @@
 </main>
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure"><button class="zoom__close" type="button" autofocus>Close</button><div class="zoom__scroll"><img alt=""></div></dialog>
 <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/atlas.js' | relative_url }}" defer></script>
+<script>/* the 3D view starts after the page itself is ready */
+addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){var s=document.createElement('script');s.src='{{ '/assets/js/atlas.js' | relative_url }}';document.body.appendChild(s);});});</script>
 <script src="{{ '/assets/js/story.js' | relative_url }}" defer></script>
 </body>
 </html>
