@@ -24,7 +24,7 @@ Almost all content lives in plain data files — no need to touch HTML/CSS to up
 | Education / experience | `_data/education.yml`, `_data/experience.yml` |
 | "Questions I work on" | `_data/research.yml` |
 | The five steps of the research figure, and future directions | `_data/program.yml` |
-| "Looking for positions" line (hidden when empty) | `availability` in `_config.yml` |
+| One extra line under the title (hidden when empty) | `availability` in `_config.yml` |
 | CV PDF | replace `chengyin_cv.pdf` at the repo root |
 
 ## Design files

@@ -224,7 +224,7 @@
               <div>
                 <h4>{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h4>
                 <p>{{ pub.authors | replace: 'Chengyin Li', '<strong class="me">Chengyin Li</strong>' }}.{% if pub.short %} <em>{{ pub.venue }}</em>.{% endif %}</p>
-                {% if pub.note or pub.url or pub.preprint or pub.code %}<p class="pub__links">{% if pub.note %}<b>{{ pub.note }}</b>{% endif %}{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener" aria-label="Paper: {{ pub.title | escape }}">Paper</a>{% endif %}{% if pub.preprint %}<a href="{{ pub.preprint }}" target="_blank" rel="noopener" aria-label="Preprint: {{ pub.title | escape }}">{% if pub.preprint contains "arxiv" %}arXiv{% else %}Preprint{% endif %}</a>{% endif %}{% if pub.code %}<a href="{{ pub.code }}" target="_blank" rel="noopener" aria-label="Code: {{ pub.title | escape }}">Code</a>{% endif %}</p>{% endif %}
+                {% if pub.note or pub.url or pub.preprint or pub.code %}<p class="pub__links">{% if pub.note %}<b>{{ pub.note }}</b>{% endif %}{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener" aria-label="Paper: {{ pub.title | escape }}">Paper</a>{% endif %}{% if pub.preprint %}<a href="{{ pub.preprint }}" target="_blank" rel="noopener" aria-label="{% if pub.preprint contains "arxiv" %}arXiv{% else %}Preprint{% endif %}: {{ pub.title | escape }}">{% if pub.preprint contains "arxiv" %}arXiv{% else %}Preprint{% endif %}</a>{% endif %}{% if pub.code %}<a href="{{ pub.code }}" target="_blank" rel="noopener" aria-label="Code: {{ pub.title | escape }}">Code</a>{% endif %}</p>{% endif %}
               </div>
             </li>
             {% endfor %}

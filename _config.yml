@@ -20,7 +20,7 @@ author:
   blurb            : "I build medical AI that uses what is already known about a patient, and notices when that knowledge is wrong."   # the one sentence under the name
   contact_line     : "I’m glad to talk about research and collaboration:"
   bio              : "Chengyin Li is an AI Researcher in the Department of Radiation Oncology at Henry Ford Health. Chengyin develops medical image segmentation methods that learn from a patient’s earlier scans and stay dependable when that information is wrong or missing. A graduate of Wayne State University (Ph.D. in Computer Science, 2024), Chengyin received the department’s Michael E. Conrad Award. Publications include papers at AAAI, ICLR, CVPR, NeurIPS, ECCV and MICCAI, and in Medical Physics."   # shown next to Contact, for talk hosts
-  availability     : ""   # e.g. "I am looking for faculty positions starting in fall 2027." Leave empty to hide.
+  availability     : ""   # one extra line under the title; empty hides it
   email            : "cli6@hfhs.org"
   email_personal   : "li.chengyin.csphd@gmail.com"
   googlescholar    : "https://scholar.google.com/citations?user=GeL7DtsAAAAJ&hl=en"
