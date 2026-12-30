@@ -172,7 +172,7 @@
     <h2>Selected papers</h2>
     <div class="feats">
       {% for f in site.data.featured %}
-      <article class="feat{% if forloop.index <= 2 %} feat--wide{% endif %}" id="paper-{{ f.id }}">
+      <article class="feat {% if forloop.index <= 2 %}feat--wide{% else %}feat--row{% endif %}" id="paper-{{ f.id }}">
         <figure>
           {% assign pic = f.thumb | default: f.image %}{% assign size = f.thumb_size | default: f.image_size %}<button class="plate" type="button" data-zoom="{{ f.image | relative_url }}" aria-label="Open the whole figure: {{ f.name }}"><img src="{{ pic | relative_url }}" alt="{{ f.alt }}" loading="lazy" width="{{ size[0] }}" height="{{ size[1] }}" style="--ratio:{{ size[0] }}/{{ size[1] }}"></button>
           <figcaption>{{ f.caption }}</figcaption>
@@ -181,7 +181,10 @@
           <p class="feat__meta"><strong>{{ f.name }}</strong> {{ f.venue }}<i>·</i>{{ f.role }}</p>
           <h3>{{ f.claim | default: f.name }}</h3>
           <p>{{ f.result }}</p>
-          <p class="feat__title">{{ f.title }}</p>
+          <div class="feat__cite">
+            <p class="feat__title">{% if f.paper %}<a href="{{ f.paper }}" target="_blank" rel="noopener">{{ f.title }}</a>{% else %}{{ f.title }}{% endif %}</p>
+            <p>{% capture me %}<strong class="me">{{ author.name }}</strong>{% endcapture %}{{ f.authors | replace: author.name, me }}</p>
+          </div>
           <div class="links">
             {% if f.paper %}<a class="tl" href="{{ f.paper }}" target="_blank" rel="noopener" aria-label="Read the paper: {{ f.name }}">Read the paper</a>{% endif %}
             {% if f.code %}<a class="tl" href="{{ f.code }}" target="_blank" rel="noopener" aria-label="Code: {{ f.name }}">Code</a>{% endif %}

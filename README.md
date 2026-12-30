@@ -15,7 +15,7 @@ Almost all content lives in plain data files — no need to touch HTML/CSS to up
 | Name, title, links, headline metrics | `_config.yml` (`author:` and `metrics:`) |
 | The one sentence under the name | `blurb` in `_config.yml` |
 | Short bio for talk hosts, next to Contact | `bio` in `_config.yml` |
-| Selected papers (text, figure, links; the first two get large cards) | `_data/featured.yml` |
+| Selected papers (text, authors, figure, links; the first two get large cards, the rest are rows) | `_data/featured.yml` |
 | Full publication list and filter topics | `_data/publications.yml` (`short` is the label on the left when the venue name is long) |
 | News feed | `_data/news.yml`. The three newest items with a `card` name become the large cards; give each one `short`, `links` and `art` (`blocks`, `contour` or `slices`, drawings in `_includes/news/`) |
 | Awards | `_data/awards.yml` (`title`, and `org` for the line below) |
