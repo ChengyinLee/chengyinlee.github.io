@@ -207,14 +207,12 @@
       <p>Journal and conference papers, workshop papers, abstracts and a preprint. My name is in <span class="me">red</span>. See also <a href="{{ author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a> and my <a href="{{ author.cv | relative_url }}" target="_blank" rel="noopener">CV</a>.</p>
     </div>
     <div>
-      <div class="years" id="years" hidden></div>
-      <p class="years__note" id="yearsNote" hidden>Each block is one publication, colored by its main area (gray: other). Some papers belong to two areas.</p>
       <div class="filters" id="pubFilters" role="group" aria-label="Filter papers" hidden>
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="first" aria-pressed="false">First author</button>
-        <button type="button" data-filter="medical" aria-pressed="false" class="t-medical">Medical AI</button>
-        <button type="button" data-filter="foundation" aria-pressed="false" class="t-foundation">Foundation models</button>
-        <button type="button" data-filter="trust" aria-pressed="false" class="t-trust">Trustworthy AI</button>
+        <button type="button" data-filter="medical" aria-pressed="false">Medical AI</button>
+        <button type="button" data-filter="foundation" aria-pressed="false">Foundation models</button>
+        <button type="button" data-filter="trust" aria-pressed="false">Trustworthy AI</button>
       </div>
       <p class="filters__status" id="pubStatus" role="status"></p>
       <div id="fullList">
@@ -223,7 +221,7 @@
           <h3>{{ g.group }}</h3>
           <ol class="pubs">
             {% for pub in g.items %}{% assign lead_author = pub.authors | split: ', ' | first %}
-            <li class="pub" id="pub-{{ g.tag }}{{ forloop.index }}" data-year="{{ pub.year }}" data-topics="{{ pub.topics }}{% if lead_author == author.name %} first{% endif %}">
+            <li class="pub" id="pub-{{ g.tag }}{{ forloop.index }}" data-topics="{{ pub.topics }}{% if lead_author == author.name %} first{% endif %}">
               <p class="pub__venue"><strong>{{ pub.short | default: pub.venue }}</strong> {{ pub.year }}</p>
               <div>
                 <h4>{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h4>

@@ -52,26 +52,11 @@
   var bar=document.getElementById('pubFilters');
   if(bar){
     var pubs=[].slice.call(document.querySelectorAll('#fullList .pub')), status=document.getElementById('pubStatus');
-    var years=document.getElementById('years'), dots=[];
-    if(years){
-      var by={},ys=pubs.map(function(li){return +li.getAttribute('data-year');}),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
-      pubs.forEach(function(li){var y=li.getAttribute('data-year');(by[y]=by[y]||[]).push(li);});
-      var ord=['medical','foundation','trust','other'];
-      for(var y=y0;y<=y1;y++){
-        var col=document.createElement('div');
-        (by[y]||[]).map(function(li){var t=ord.filter(function(k){return li.getAttribute('data-topics').split(' ').indexOf(k)>-1;})[0]||'other';return [ord.indexOf(t),t,li];}).sort(function(a,b){return b[0]-a[0];}).forEach(function(q){
-          var a=document.createElement('a');a.href='#'+q[2].id;a.className='t-'+q[1];a.title=q[2].querySelector('h4').textContent.trim();a.setAttribute('aria-label',y+': '+a.title);a.tabIndex=-1;col.appendChild(a);dots.push([a,q[2]]);
-        });
-        var s=document.createElement('span');s.textContent=y;col.appendChild(s);years.appendChild(col);
-      }
-      years.hidden=false;var yn=document.getElementById('yearsNote');if(yn)yn.hidden=false;
-    }
     var hit=function(li,f){return f==='all'||li.getAttribute('data-topics').split(' ').indexOf(f)>-1;};
     var btns=[].slice.call(bar.querySelectorAll('[data-filter]')), more=document.getElementById('pubAll'), open=false, now='all', FEW=6;
     var show=function(){ // the full list stays folded until someone asks for it
       var n=0;
       pubs.forEach(function(li){var on=hit(li,now);li.hidden=!on||(now==='all'&&!open&&n>=FEW);if(on)n++;});
-      dots.forEach(function(d){d[0].classList.toggle('is-off',!hit(d[1],now));});
       document.querySelectorAll('#fullList .pubgroup').forEach(function(g){g.hidden=!g.querySelector('.pub:not([hidden])');});
       status.textContent=now==='all'?'':'Showing '+n+' of '+pubs.length+' publications';
       if(more){more.hidden=now!=='all'||open;more.setAttribute('aria-expanded',open?'true':'false');}
@@ -79,13 +64,11 @@
     var unfold=function(){open=true;show();};
     btns.forEach(function(b){
       var f=b.getAttribute('data-filter');
-      b.appendChild(document.createTextNode(' ('+pubs.filter(function(li){return hit(li,f);}).length+')'));
       b.addEventListener('click',function(){
         btns.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
         now=f;show();
       });
     });
-    dots.forEach(function(d){d[0].addEventListener('click',function(){if(d[1].hidden){now='all';btns.forEach(function(o,i){o.setAttribute('aria-pressed',i?'false':'true');});unfold();}});});
     if(more)more.addEventListener('click',unfold);
     addEventListener('beforeprint',unfold);
     if(/^#pub-/.test(location.hash)){unfold();var to=document.getElementById(location.hash.slice(1));if(to)to.scrollIntoView();}else show();
