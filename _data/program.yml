@@ -24,10 +24,10 @@ loop: "The approved contours can then guide the next session"
 directions:
   - title: "Generalization across hospitals"
     text: "How well do models work on new scanners, hospitals and tumor sites, and how can hospitals train them together without sharing patient data?"
-  - title: "Support for treatment decisions"
-    text: "How can imaging be combined with clinical and molecular data to help guide treatment?"
-  - title: "Clinician review of AI contours"
-    text: "How can a model show clinicians which contours need a closer look, and why?"
+  - title: "Longitudinal, multimodal AI"
+    text: "How can a patient’s scans over time be combined with clinical text, health records and molecular data to help guide treatment?"
+  - title: "Safe use in the clinic"
+    text: "How can a model recognize when it may be wrong, and show clinicians which contours need a closer look?"
 # One line under the three research questions: work outside radiotherapy.
 also:
   - { name: "a review of miRNA biomarkers in pediatrics", href: "https://doi.org/10.1038/s41390-022-02206-5" }

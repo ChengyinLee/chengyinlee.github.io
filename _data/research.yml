@@ -1,19 +1,20 @@
-- area: "Medical imaging and foundation models"
+- area: "Vision-language and foundation models"
   title: "How can one model segment organs on CT and MR?"
-  text: "Transformers and foundation models that learn from unpaired scans, automatic prompts and organ boundaries."
+  text: "Segmentation models that learn from unpaired scans, text descriptions and automatic prompts."
   papers:
     - { name: "MulModSeg", href: "#paper-mulmodseg" }
     - { name: "AutoProSAM", href: "#paper-autoprosam" }
-    - { name: "FocalUNETR", href: "#paper-focalunetr" }
-- area: "AI for radiotherapy"
+    - { name: "MedPlex", href: "https://arxiv.org/abs/2608.13690" }
+- area: "Patient-specific AI for radiotherapy"
   title: "When should a model rely on a patient’s earlier scans?"
-  text: "Networks that use earlier scans and contours, and designs that reduce their influence when they are unreliable."
+  text: "Longitudinal models that use earlier scans and contours, and reduce their influence when they are unreliable."
   papers:
     - { name: "PriorAdapt", href: "#paper-prioradapt" }
     - { name: "Cross-Fraction", href: "#paper-cross-fraction" }
 - area: "Trustworthy AI"
-  title: "How can we explain a model’s predictions and reduce its bias?"
-  text: "Attribution methods for transformers, and debiased self-attention for fairer predictions."
+  title: "How can we make a model explainable, fair and robust?"
+  text: "Attribution methods for transformers, debiased self-attention, and training aimed at data from new hospitals."
   papers:
     - { name: "AttCAT", href: "https://proceedings.neurips.cc/paper_files/paper/2022/file/20e45668fefa793bd9f2edf19be12c4b-Paper-Conference.pdf" }
     - { name: "FairViT", href: "https://arxiv.org/abs/2301.13803" }
+    - { name: "Robust training", href: "https://arxiv.org/abs/2209.04326" }
